@@ -116,7 +116,7 @@ export default function ReadingSettingsModal() {
                     </label>
                     <div style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(2, 1fr)',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
                         gap: '10px'
                     }}>
                         {Object.values(THEME_MODES).map((theme) => {
@@ -150,7 +150,7 @@ export default function ReadingSettingsModal() {
                                         boxShadow: '0 2px 4px rgba(0,0,0,0.15)'
                                     }} />
                                     <div style={{ flex: 1, minWidth: 0 }}>
-                                        <div style={{ fontSize: '13px', fontWeight: isSelected ? '700' : '500' }}>
+                                        <div style={{ fontSize: '12.5px', fontWeight: isSelected ? '700' : '500', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                             {isZh ? theme.nameZh : theme.nameEn}
                                         </div>
                                     </div>
@@ -174,17 +174,24 @@ export default function ReadingSettingsModal() {
 
                     <div style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(4, 1fr)',
-                        gap: '8px'
+                        gridTemplateColumns: 'repeat(5, 1fr)',
+                        gap: '6px'
                     }}>
                         {Object.entries(FONT_SIZES).map(([sizeKey, sizeData]) => {
                             const isSelected = settings.fontSize === sizeKey;
+                            const sampleSizes = {
+                                xs: '12px',
+                                sm: '13.5px',
+                                base: '15.5px',
+                                lg: '18px',
+                                xl: '21px'
+                            };
                             return (
                                 <button
                                     key={sizeKey}
                                     onClick={() => setFontSize(sizeKey)}
                                     style={{
-                                        padding: '10px 4px',
+                                        padding: '10px 2px',
                                         borderRadius: '12px',
                                         border: isSelected ? '2px solid var(--primary)' : '1px solid var(--border)',
                                         background: isSelected ? 'var(--sidebar-active)' : 'transparent',
@@ -198,13 +205,13 @@ export default function ReadingSettingsModal() {
                                     }}
                                 >
                                     <span style={{
-                                        fontSize: sizeKey === 'sm' ? '13px' : sizeKey === 'base' ? '15px' : sizeKey === 'lg' ? '18px' : '21px',
-                                        fontWeight: '700',
+                                        fontSize: sampleSizes[sizeKey] || '15px',
+                                        fontWeight: '750',
                                         lineHeight: 1
                                     }}>
                                         A
                                     </span>
-                                    <span style={{ fontSize: '11px', opacity: 0.8 }}>
+                                    <span style={{ fontSize: '10.5px', opacity: 0.85, fontWeight: isSelected ? '700' : '500' }}>
                                         {sizeData.label}
                                     </span>
                                 </button>

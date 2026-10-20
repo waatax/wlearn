@@ -25,17 +25,33 @@ export const THEME_MODES = {
         id: 'warm',
         nameZh: '暖紙羊皮 (護眼)',
         nameEn: 'Warm Paper',
-        bg: '#faf6ee',
-        bgGradient: 'linear-gradient(to bottom, #fbf7ef 0%, #f3ece0 100%)',
-        cardBg: '#fffdf9',
-        text: '#2c2520',
-        textSecondary: '#5a4d43',
-        textMuted: '#8c7b6e',
-        border: '#e6dac8',
+        bg: '#fbf7ee',
+        bgGradient: 'linear-gradient(to bottom, #fcf8f0 0%, #f4eee2 100%)',
+        cardBg: '#fffdfa',
+        text: '#2c241d',
+        textSecondary: '#5c4e43',
+        textMuted: '#8d7c6f',
+        border: '#e8dcce',
         primary: '#854d0e',
         primaryLight: '#a16207',
         accent: '#c2410c',
         previewColor: '#d97706'
+    },
+    eink: {
+        id: 'eink',
+        nameZh: '水墨紙屏 (極簡)',
+        nameEn: 'E-Ink Paper',
+        bg: '#f4f4f2',
+        bgGradient: 'linear-gradient(to bottom, #f6f6f4 0%, #eaeae8 100%)',
+        cardBg: '#ffffff',
+        text: '#171717',
+        textSecondary: '#404040',
+        textMuted: '#737373',
+        border: '#d4d4d4',
+        primary: '#262626',
+        primaryLight: '#525252',
+        accent: '#525252',
+        previewColor: '#404040'
     },
     pure: {
         id: 'pure',
@@ -57,13 +73,13 @@ export const THEME_MODES = {
         id: 'night',
         nameZh: '星夜深邃 (暗黑)',
         nameEn: 'Deep Night',
-        bg: '#111815',
-        bgGradient: 'linear-gradient(to bottom, #131c17 0%, #0d1310 100%)',
-        cardBg: '#18241e',
+        bg: '#121614',
+        bgGradient: 'linear-gradient(to bottom, #141a16 0%, #0d120f 100%)',
+        cardBg: '#1a221e',
         text: '#e6ede8',
         textSecondary: '#b1c4b8',
         textMuted: '#768c7e',
-        border: '#283c30',
+        border: '#2a3b30',
         primary: '#4ade80',
         primaryLight: '#86efac',
         accent: '#fbbf24',
@@ -72,10 +88,11 @@ export const THEME_MODES = {
 };
 
 export const FONT_SIZES = {
-    sm: { id: 'sm', label: '標準小', scale: 0.92, basePx: 14.5 },
-    base: { id: 'base', label: '舒適適中', scale: 1.0, basePx: 16 },
-    lg: { id: 'lg', label: '清晰大字', scale: 1.12, basePx: 18 },
-    xl: { id: 'xl', label: '特大護眼', scale: 1.25, basePx: 20 }
+    xs: { id: 'xs', label: '緊湊', scale: 0.88, basePx: 14 },
+    sm: { id: 'sm', label: '小巧', scale: 0.94, basePx: 15 },
+    base: { id: 'base', label: '舒適', scale: 1.0, basePx: 16 },
+    lg: { id: 'lg', label: '清晰', scale: 1.14, basePx: 18.2 },
+    xl: { id: 'xl', label: '特大', scale: 1.30, basePx: 20.8 }
 };
 
 const DEFAULT_SETTINGS = {
@@ -147,6 +164,7 @@ export function ReadingSettingsProvider({ children }) {
         // Font scaling
         root.style.setProperty('--reading-font-scale', `${currentFont.scale}`);
         root.style.setProperty('--reading-font-base', `${currentFont.basePx}px`);
+        root.style.fontSize = `${currentFont.basePx}px`;
         root.style.setProperty(
             '--reading-line-height',
             settings.lineSpacing === 'relaxed' ? '1.9' : '1.68'
@@ -172,7 +190,7 @@ export function ReadingSettingsProvider({ children }) {
     };
 
     const increaseFontSize = () => {
-        const order = ['sm', 'base', 'lg', 'xl'];
+        const order = ['xs', 'sm', 'base', 'lg', 'xl'];
         const currentIdx = order.indexOf(settings.fontSize);
         if (currentIdx < order.length - 1) {
             setFontSize(order[currentIdx + 1]);
@@ -180,7 +198,7 @@ export function ReadingSettingsProvider({ children }) {
     };
 
     const decreaseFontSize = () => {
-        const order = ['sm', 'base', 'lg', 'xl'];
+        const order = ['xs', 'sm', 'base', 'lg', 'xl'];
         const currentIdx = order.indexOf(settings.fontSize);
         if (currentIdx > 0) {
             setFontSize(order[currentIdx - 1]);

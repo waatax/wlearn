@@ -730,7 +730,7 @@ export default function Home() {
                                                                     width: '26px',
                                                                     height: '26px',
                                                                     borderRadius: '8px',
-                                                                    background: isRead ? '#16a34a' : 'white',
+                                                                    background: isRead ? '#16a34a' : 'var(--card-bg)',
                                                                     color: isRead ? 'white' : 'var(--text)',
                                                                     fontSize: '11px',
                                                                     fontWeight: '900',
@@ -772,7 +772,7 @@ export default function Home() {
                     {homeTab === 'atlas' && (
                         <div style={{ animation: 'fadeInUp 0.3s ease' }}>
                             <div style={{
-                                background: 'white',
+                                background: 'var(--card-bg)',
                                 borderRadius: '20px',
                                 padding: '24px 28px',
                                 border: '1px solid var(--border-light)',
@@ -794,7 +794,7 @@ export default function Home() {
                                     <div
                                         key={domain.id}
                                         style={{
-                                            background: 'white',
+                                            background: 'var(--card-bg)',
                                             borderRadius: '20px',
                                             padding: '24px',
                                             border: '1px solid var(--border-light)',
@@ -831,7 +831,7 @@ export default function Home() {
                                                     </div>
                                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                                         {sub.concepts.map((c, cIdx) => (
-                                                            <div key={cIdx} style={{ background: 'white', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
+                                                            <div key={cIdx} style={{ background: 'var(--card-bg)', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--border-light)' }}>
                                                                 <div style={{ fontSize: '13px', fontWeight: '800', color: 'var(--text)', marginBottom: '3px' }}>
                                                                     {c.name}
                                                                 </div>
@@ -882,7 +882,7 @@ export default function Home() {
                     {homeTab === 'flashcards' && (
                         <div style={{ animation: 'fadeInUp 0.3s ease' }}>
                             <div style={{
-                                background: 'white',
+                                background: 'var(--card-bg)',
                                 borderRadius: '20px',
                                 padding: '24px 28px',
                                 border: '1px solid var(--border-light)',
@@ -919,7 +919,7 @@ export default function Home() {
                                             key={fc.id}
                                             onClick={() => handleToggleFlashcard(fc.id)}
                                             style={{
-                                                background: isFlipped ? 'linear-gradient(135deg, #0f172a, #1e1b4b)' : 'white',
+                                                background: isFlipped ? 'linear-gradient(135deg, #0f172a, #1e1b4b)' : 'var(--card-bg)',
                                                 color: isFlipped ? 'white' : 'var(--text)',
                                                 borderRadius: '20px',
                                                 padding: '24px',
@@ -1035,7 +1035,7 @@ export default function Home() {
                                 justifyContent: 'space-between',
                                 gap: '14px',
                                 marginBottom: '20px',
-                                background: 'white',
+                                background: 'var(--card-bg)',
                                 padding: '12px 18px',
                                 borderRadius: 'var(--radius-md)',
                                 border: '1px solid var(--border-light)',

@@ -29,7 +29,8 @@ import {
     Cpu,
     Timer,
     PlusCircle,
-    ChevronRight
+    ChevronRight,
+    X
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useGamification } from '../context/GamificationContext';
@@ -62,6 +63,7 @@ export default function BookDetail() {
     const [authorInfo, setAuthorInfo] = useState(null);
     const [activeSection, setActiveSection] = useState('insight');
     const [mobileTocOpen, setMobileTocOpen] = useState(false);
+    const [scrollProgress, setScrollProgress] = useState(0);
     const [localNotes, setLocalNotes] = useState({});
     const noteContent = localNotes[id] !== undefined ? localNotes[id] : (state.notes?.[id] || '');
     const setNoteContent = (val) => setLocalNotes(prev => ({ ...prev, [id]: val }));
@@ -283,7 +285,20 @@ export default function BookDetail() {
         }
     };
 
-    // Keep track of active section on scroll
+    // Table of Contents definitions
+    const tocItems = [
+        { id: 'video', label: language === 'zh' ? '影音說書' : 'Media', icon: Play },
+        { id: 'author', label: language === 'zh' ? '作者介紹' : 'Author', icon: Users },
+        { id: 'insight', label: language === 'zh' ? '核心洞察' : 'Insights', icon: BookOpen },
+        { id: 'models', label: language === 'zh' ? '🧠 心智模型' : '🧠 Mental Models', icon: Brain },
+        { id: 'synapses', label: language === 'zh' ? '🌌 跨星系共鳴' : '🌌 Cosmic Synapses', icon: Compass },
+        { id: 'notes', label: language === 'zh' ? '📝 研讀筆記' : '📝 Scholar Notes', icon: Edit3 },
+        { id: 'quotes', label: language === 'zh' ? '經典金句' : 'Quotes', icon: Quote },
+        { id: 'outline', label: language === 'zh' ? '內容大綱' : 'Outline', icon: List },
+        { id: 'purchase', label: language === 'zh' ? '書籍頁面' : 'Pages', icon: ShoppingBag },
+    ];
+
+    // Keep track of active section on scroll and compute reading scroll progress
     useEffect(() => {
         const handleScroll = () => {
             const sections = ['video', 'author', 'insight', 'models', 'synapses', 'notes', 'quotes', 'outline', 'purchase'];
@@ -300,9 +315,14 @@ export default function BookDetail() {
                     }
                 }
             }
+
+            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (totalHeight > 0) {
+                setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100)));
+            }
         };
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, [book]);
 
@@ -347,9 +367,9 @@ export default function BookDetail() {
             <div style={{
                 padding: '10px 24px',
                 borderBottom: '1px solid var(--border-light)',
-                background: 'rgba(255, 255, 255, 0.88)',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
+                background: 'var(--sidebar-bg)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -359,12 +379,23 @@ export default function BookDetail() {
                 gap: '12px',
                 flexWrap: 'wrap'
             }}>
+                {/* Real-time Reading Progress Line */}
+                <div style={{
+                    position: 'absolute',
+                    bottom: 0,
+                    left: 0,
+                    width: `${scrollProgress}%`,
+                    height: '2.5px',
+                    background: 'linear-gradient(90deg, var(--primary), var(--accent))',
+                    transition: 'width 0.1s ease-out'
+                }} />
+
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <button
                         onClick={() => navigate(-1)}
                         style={{
                             display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 14px',
-                            borderRadius: '8px', border: '1px solid var(--border)', background: 'white',
+                            borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--card-bg)',
                             cursor: 'pointer', fontSize: '13px', color: 'var(--text)', fontWeight: '650',
                             transition: 'all var(--transition-fast)',
                             boxShadow: '0 1px 4px rgba(0,0,0,0.03)'
@@ -388,6 +419,27 @@ export default function BookDetail() {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    {/* Mobile TOC Button */}
+                    <button
+                        onClick={() => setMobileTocOpen(true)}
+                        className="mobile-toc-toggle-btn"
+                        style={{
+                            alignItems: 'center',
+                            gap: '5px',
+                            padding: '6px 12px',
+                            borderRadius: '8px',
+                            border: '1px solid var(--border)',
+                            background: 'var(--card-bg)',
+                            color: 'var(--text)',
+                            fontSize: '12.5px',
+                            fontWeight: '700',
+                            cursor: 'pointer'
+                        }}
+                    >
+                        <List size={14} color="var(--primary)" />
+                        <span>{language === 'zh' ? '章節目錄' : 'TOC'}</span>
+                    </button>
+
                     <button
                         onClick={() => setIsTimerOpen(true)}
                         title={language === 'zh' ? '開啟 25 分鐘專注番茄鐘' : 'Open Deep Flow Focus Timer'}
@@ -397,21 +449,99 @@ export default function BookDetail() {
                             gap: '6px',
                             padding: '6px 14px',
                             borderRadius: '999px',
-                            border: '1px solid #86efac',
-                            background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
+                            border: '1px solid var(--border)',
+                            background: 'var(--sidebar-active)',
                             cursor: 'pointer',
                             fontSize: '12px',
-                            color: '#166534',
+                            color: 'var(--primary)',
                             fontWeight: '750',
                             transition: 'all 0.15s ease'
                         }}
                     >
-                        <Timer size={14} color="#16a34a" />
+                        <Timer size={14} color="var(--primary)" />
                         <span>{language === 'zh' ? '心流專注 (25m)' : 'Deep Flow (25m)'}</span>
                     </button>
                     <ReadingComfortControls compact />
                 </div>
             </div>
+
+            {/* Mobile Bottom Sheet TOC Drawer */}
+            {mobileTocOpen && (
+                <div
+                    style={{
+                        position: 'fixed',
+                        inset: 0,
+                        zIndex: 1000,
+                        backgroundColor: 'rgba(0, 0, 0, 0.45)',
+                        backdropFilter: 'blur(5px)',
+                        display: 'flex',
+                        alignItems: 'flex-end',
+                        justifyContent: 'center',
+                        animation: 'fadeIn 0.2s ease-out'
+                    }}
+                    onClick={() => setMobileTocOpen(false)}
+                >
+                    <div
+                        style={{
+                            width: '100%',
+                            maxWidth: '540px',
+                            background: 'var(--card-bg)',
+                            borderRadius: '24px 24px 0 0',
+                            padding: '24px 20px',
+                            paddingBottom: 'calc(24px + env(safe-area-inset-bottom))',
+                            maxHeight: '80dvh',
+                            overflowY: 'auto',
+                            boxShadow: '0 -10px 40px rgba(0,0,0,0.2)',
+                            border: '1px solid var(--border)',
+                            animation: 'fadeInUp 0.25s ease-out'
+                        }}
+                        onClick={e => e.stopPropagation()}
+                    >
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                <List size={18} color="var(--primary)" />
+                                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '800', color: 'var(--text)' }}>
+                                    {language === 'zh' ? '導讀章節目錄' : 'Table of Contents'}
+                                </h3>
+                            </div>
+                            <button
+                                onClick={() => setMobileTocOpen(false)}
+                                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '6px' }}
+                            >
+                                <X size={20} />
+                            </button>
+                        </div>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
+                            {tocItems.map(item => {
+                                const Icon = item.icon;
+                                const isAct = activeSection === item.id;
+                                return (
+                                    <button
+                                        key={item.id}
+                                        onClick={() => {
+                                            scrollToSection(item.id);
+                                            setMobileTocOpen(false);
+                                        }}
+                                        style={{
+                                            display: 'flex', alignItems: 'center', gap: '8px',
+                                            padding: '12px 14px', borderRadius: '12px',
+                                            border: isAct ? '1.5px solid var(--primary)' : '1px solid var(--border)',
+                                            background: isAct ? 'var(--sidebar-active)' : 'transparent',
+                                            color: isAct ? 'var(--primary-dark)' : 'var(--text)',
+                                            fontWeight: isAct ? '750' : '600',
+                                            fontSize: '13px', cursor: 'pointer', textAlign: 'left'
+                                        }}
+                                    >
+                                        <Icon size={15} color={isAct ? 'var(--primary)' : 'var(--text-muted)'} />
+                                        <span>{item.label}</span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* Reading Outpost layout container */}
             <div style={{
@@ -425,7 +555,7 @@ export default function BookDetail() {
                     height: 'fit-content', display: 'flex', flexDirection: 'column', gap: '16px',
                 }}>
                     <div style={{
-                        background: 'white', borderRadius: 'var(--radius-md)', padding: '20px',
+                        background: 'var(--card-bg)', borderRadius: 'var(--radius-md)', padding: '20px',
                         border: '1px solid var(--border-light)', boxShadow: 'var(--card-shadow)',
                     }}>
                         <h4 style={{
@@ -438,17 +568,7 @@ export default function BookDetail() {
                         </h4>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                            {[
-                                { id: 'video', label: language === 'zh' ? '影音說書' : 'Media', icon: Play },
-                                { id: 'author', label: language === 'zh' ? '作者介紹' : 'Author', icon: Users },
-                                { id: 'insight', label: language === 'zh' ? '核心洞察' : 'Insights', icon: BookOpen },
-                                { id: 'models', label: language === 'zh' ? '🧠 心智模型' : '🧠 Mental Models', icon: Brain },
-                                { id: 'synapses', label: language === 'zh' ? '🌌 跨星系共鳴' : '🌌 Cosmic Synapses', icon: Compass },
-                                { id: 'notes', label: language === 'zh' ? '📝 研讀筆記' : '📝 Scholar Notes', icon: Edit3 },
-                                { id: 'quotes', label: language === 'zh' ? '經典金句' : 'Quotes', icon: Quote },
-                                { id: 'outline', label: language === 'zh' ? '內容大綱' : 'Outline', icon: List },
-                                { id: 'purchase', label: language === 'zh' ? '書籍頁面' : 'Pages', icon: ShoppingBag },
-                            ].map((item) => {
+                            {tocItems.map((item) => {
                                 const Icon = item.icon;
                                 const isActive = activeSection === item.id;
                                 return (
@@ -520,7 +640,7 @@ export default function BookDetail() {
                             display: 'flex',
                             flexWrap: 'wrap',
                             gap: '12px',
-                            background: 'white',
+                            background: 'var(--card-bg)',
                             padding: '16px 20px',
                             borderRadius: '16px',
                             border: '1px solid var(--border-light)',
@@ -610,7 +730,7 @@ export default function BookDetail() {
                     {authorInfo && (
                         <section id="author" style={{ marginBottom: '40px', scrollMarginTop: '90px' }}>
                             <div style={{
-                                background: 'white', borderRadius: '18px', padding: '24px',
+                                background: 'var(--card-bg)', borderRadius: '18px', padding: '24px',
                                 border: '1px solid var(--border-light)', boxShadow: 'var(--card-shadow)',
                                 display: 'flex', gap: '20px', alignItems: 'flex-start'
                             }}>
@@ -637,7 +757,7 @@ export default function BookDetail() {
                     {/* Section 3: Core Insight, Cognitive Radar & 3-Stage Study Guide */}
                     <section id="insight" style={{ marginBottom: '40px', scrollMarginTop: '90px' }}>
                         <div style={{
-                            background: 'white', borderRadius: '20px', padding: '32px',
+                            background: 'var(--card-bg)', borderRadius: '20px', padding: '32px',
                             border: '1px solid var(--border-light)', boxShadow: 'var(--card-shadow)',
                             marginBottom: '24px'
                         }}>
@@ -655,7 +775,7 @@ export default function BookDetail() {
 
                         {/* Reading Matrix: Myth Buster vs Core Principle vs 7-Day Protocol */}
                         <div style={{
-                            background: 'white',
+                            background: 'var(--card-bg)',
                             borderRadius: '20px',
                             padding: '28px',
                             border: '1px solid var(--border-light)',
@@ -667,7 +787,7 @@ export default function BookDetail() {
                                     <span>🎯</span>
                                     <span>{language === 'zh' ? '思維破局對照與 7 天實踐協議表' : 'Cognitive Myth Buster & Action Protocol'}</span>
                                 </h3>
-                                <span style={{ fontSize: '11px', color: '#0369a1', background: '#e0f2fe', padding: '3px 8px', borderRadius: '6px', fontWeight: '800' }}>
+                                <span style={{ fontSize: '11px', color: '#0369a1', background: 'rgba(3, 105, 161, 0.1)', padding: '3px 8px', borderRadius: '6px', fontWeight: '800' }}>
                                     ACTION MATRIX
                                 </span>
                             </div>
@@ -675,25 +795,25 @@ export default function BookDetail() {
                             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
                                 <table style={{ width: '100%', minWidth: '600px', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
                                     <thead>
-                                        <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
-                                            <th style={{ padding: '12px 14px', fontWeight: '800', color: '#b91c1c', width: '32%' }}>❌ 傳統直覺誤區 (Myth)</th>
-                                            <th style={{ padding: '12px 14px', fontWeight: '800', color: '#0284c7', width: '34%' }}>💡 本書底層破局解法 (Logic)</th>
-                                            <th style={{ padding: '12px 14px', fontWeight: '800', color: '#16a34a', width: '34%' }}>🚀 7 天落地實踐協議 (Protocol)</th>
+                                        <tr style={{ background: 'var(--bg)', borderBottom: '2px solid var(--border)' }}>
+                                            <th style={{ padding: '12px 14px', fontWeight: '800', color: '#ef4444', width: '32%' }}>❌ 傳統直覺誤區 (Myth)</th>
+                                            <th style={{ padding: '12px 14px', fontWeight: '800', color: '#0ea5e9', width: '34%' }}>💡 本書底層破局解法 (Logic)</th>
+                                            <th style={{ padding: '12px 14px', fontWeight: '800', color: '#22c55e', width: '34%' }}>🚀 7 天落地實踐協議 (Protocol)</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
-                                            <td style={{ padding: '14px', color: '#991b1b', lineHeight: 1.6, background: '#fef2f2' }}>
+                                        <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                                            <td style={{ padding: '14px', color: 'var(--text)', lineHeight: 1.6, background: 'rgba(239, 68, 68, 0.08)' }}>
                                                 {language === 'zh'
                                                     ? '依賴直覺經驗或盲目嘗試；把挫折歸咎於天賦不足或運氣不佳。'
                                                     : 'Relying on raw intuition or unguided hustle; attributing setbacks to lack of innate talent.'}
                                             </td>
-                                            <td style={{ padding: '14px', color: '#0369a1', lineHeight: 1.6, background: '#f0fdf4', fontWeight: '600' }}>
+                                            <td style={{ padding: '14px', color: 'var(--text)', lineHeight: 1.6, background: 'rgba(14, 165, 233, 0.08)', fontWeight: '600' }}>
                                                 {language === 'zh'
                                                     ? '直擊事物第一性原理，建立清晰心理表徵與不對稱風險收益紀律。'
                                                     : 'Anchor on first principles; engineer clear mental models and strict risk-reward discipline.'}
                                             </td>
-                                            <td style={{ padding: '14px', color: '#166534', lineHeight: 1.6, background: '#f0fdf4', fontWeight: '600' }}>
+                                            <td style={{ padding: '14px', color: 'var(--text)', lineHeight: 1.6, background: 'rgba(34, 197, 94, 0.08)', fontWeight: '600' }}>
                                                 {language === 'zh'
                                                     ? '挑選書中 1 個核心模型，在白紙上默繪決策流程，並連續 7 天在真實工作中驗證。'
                                                     : 'Select 1 core model from this book, diagram its logic on paper, and test it daily for 7 days.'}
@@ -706,23 +826,23 @@ export default function BookDetail() {
 
                         {/* Section: 3-Stage Scientific Study Guide */}
                         <div style={{
-                            background: 'linear-gradient(135deg, #f0fdf4 0%, #e6f7ec 100%)',
+                            background: 'var(--card-bg)',
                             borderRadius: '20px',
                             padding: '28px',
-                            border: '1px solid #86efac',
+                            border: '1px solid var(--border)',
                             boxShadow: 'var(--card-shadow)'
                         }}>
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
                                 <div>
-                                    <h3 style={{ fontSize: '17px', fontWeight: '850', color: '#166534', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                        <Brain size={18} color="#16a34a" />
+                                    <h3 style={{ fontSize: '17px', fontWeight: '850', color: 'var(--text)', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                        <Brain size={18} color="var(--primary)" />
                                         <span>{language === 'zh' ? '輸學合一 · 本書 3 階深度研讀導航' : '3-Stage Scientific Study Guide'}</span>
                                     </h3>
-                                    <p style={{ fontSize: '12px', color: '#15803d', margin: 0 }}>
+                                    <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: 0 }}>
                                         {language === 'zh' ? '點擊打卡每一研讀階段，徹底告別「讀完就忘」的被動閱讀' : 'Check off each stage to compound your knowledge retention'}
                                     </p>
                                 </div>
-                                <span style={{ fontSize: '11px', color: '#166534', background: 'white', padding: '4px 10px', borderRadius: '8px', fontWeight: '800', border: '1px solid #86efac' }}>
+                                <span style={{ fontSize: '11px', color: 'var(--primary)', background: 'var(--bg)', padding: '4px 10px', borderRadius: '8px', fontWeight: '800', border: '1px solid var(--border)' }}>
                                     {completedStages.length} / 3 STAGES COMPLETED
                                 </span>
                             </div>
@@ -735,10 +855,10 @@ export default function BookDetail() {
                                             key={sIdx}
                                             onClick={() => toggleStage(sIdx)}
                                             style={{
-                                                background: isDone ? '#dcfce7' : 'white',
+                                                background: isDone ? 'rgba(16, 185, 129, 0.12)' : 'var(--bg)',
                                                 borderRadius: '14px',
                                                 padding: '18px',
-                                                border: isDone ? '1.5px solid #10b981' : '1px solid #bbf7d0',
+                                                border: isDone ? '1.5px solid #10b981' : '1px solid var(--border)',
                                                 cursor: 'pointer',
                                                 display: 'flex',
                                                 flexDirection: 'column',
@@ -748,20 +868,20 @@ export default function BookDetail() {
                                         >
                                             <div>
                                                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                                                    <span style={{ fontSize: '11px', fontWeight: '800', color: isDone ? '#065f46' : '#15803d', background: isDone ? '#bbf7d0' : '#f0fdf4', padding: '2px 8px', borderRadius: '6px' }}>
+                                                    <span style={{ fontSize: '11px', fontWeight: '800', color: isDone ? '#10b981' : 'var(--text-secondary)', background: 'var(--card-bg)', padding: '2px 8px', borderRadius: '6px', border: '1px solid var(--border-light)' }}>
                                                         {stage.stage} · {stage.ratio}
                                                     </span>
-                                                    <div style={{ color: isDone ? '#16a34a' : '#94a3b8' }}>
+                                                    <div style={{ color: isDone ? '#10b981' : 'var(--text-muted)' }}>
                                                         {isDone ? <CheckSquare size={18} /> : <Square size={18} />}
                                                     </div>
                                                 </div>
-                                                <h4 style={{ fontSize: '14px', fontWeight: '850', color: isDone ? '#065f46' : '#1e293b', margin: '0 0 10px 0' }}>
+                                                <h4 style={{ fontSize: '14px', fontWeight: '850', color: 'var(--text)', margin: '0 0 10px 0' }}>
                                                     {stage.name[language]}
                                                 </h4>
                                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                                     {stage.actions.map((act, aIdx) => (
-                                                        <div key={aIdx} style={{ fontSize: '11px', color: isDone ? '#064e3b' : '#475569', lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
-                                                            <span style={{ color: '#16a34a', fontWeight: '800' }}>•</span>
+                                                        <div key={aIdx} style={{ fontSize: '11px', color: 'var(--text-secondary)', lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
+                                                            <span style={{ color: 'var(--primary)', fontWeight: '800' }}>•</span>
                                                             <span>{act[language]}</span>
                                                         </div>
                                                     ))}
@@ -777,7 +897,7 @@ export default function BookDetail() {
                     {/* Section: Mental Models & Cognitive Toolkits (🧠 心智模型與思維工具) */}
                     <section id="models" style={{ marginBottom: '40px', scrollMarginTop: '90px' }}>
                         <div style={{
-                            background: 'white',
+                            background: 'var(--card-bg)',
                             borderRadius: '20px',
                             padding: '28px',
                             border: '1px solid var(--border-light)',
@@ -787,7 +907,7 @@ export default function BookDetail() {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                                     <div style={{
                                         width: '36px', height: '36px', borderRadius: '10px',
-                                        background: 'rgba(139, 92, 246, 0.1)', display: 'flex',
+                                        background: 'rgba(139, 92, 246, 0.12)', display: 'flex',
                                         alignItems: 'center', justifyContent: 'center', color: '#8b5cf6'
                                     }}>
                                         <Brain size={20} />
@@ -803,7 +923,7 @@ export default function BookDetail() {
                                         </p>
                                     </div>
                                 </div>
-                                <span style={{ fontSize: '11px', fontWeight: '800', color: '#8b5cf6', background: 'rgba(139, 92, 246, 0.08)', padding: '4px 10px', borderRadius: '6px' }}>
+                                <span style={{ fontSize: '11px', fontWeight: '800', color: '#8b5cf6', background: 'rgba(139, 92, 246, 0.1)', padding: '4px 10px', borderRadius: '6px' }}>
                                     {relatedModels.length} {language === 'zh' ? '個關鍵模型' : 'CORE MODELS'}
                                 </span>
                             </div>
@@ -814,7 +934,7 @@ export default function BookDetail() {
                                         key={mIdx}
                                         style={{
                                             border: `1px solid ${model.domainBorder || 'var(--border)'}`,
-                                            background: model.domainBg || '#fafafa',
+                                            background: 'var(--bg)',
                                             borderRadius: '14px',
                                             padding: '16px',
                                             display: 'flex',
@@ -829,7 +949,7 @@ export default function BookDetail() {
                                                     fontSize: '11px',
                                                     fontWeight: '750',
                                                     color: model.domainColor || '#6366f1',
-                                                    background: 'white',
+                                                    background: 'var(--card-bg)',
                                                     padding: '2px 8px',
                                                     borderRadius: '6px',
                                                     boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
@@ -855,7 +975,7 @@ export default function BookDetail() {
                                                 padding: '7px 12px',
                                                 borderRadius: '8px',
                                                 border: '1px solid var(--border)',
-                                                background: 'white',
+                                                background: 'var(--card-bg)',
                                                 color: 'var(--text)',
                                                 fontSize: '12px',
                                                 fontWeight: '650',
@@ -875,19 +995,19 @@ export default function BookDetail() {
                     {/* Section 4: Cross-Universe Synapses (🌌 跨星系共鳴) */}
                     <section id="synapses" style={{ marginBottom: '40px', scrollMarginTop: '90px' }}>
                         <div style={{
-                            background: 'linear-gradient(135deg, #f8fafc 0%, #ede9fe 100%)',
+                            background: 'var(--card-bg)',
                             borderRadius: '20px',
                             padding: '30px',
-                            border: '1px solid #ddd6fe',
-                            boxShadow: '0 8px 25px rgba(139, 92, 246, 0.08)'
+                            border: '1px solid var(--border)',
+                            boxShadow: 'var(--card-shadow)'
                         }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                                 <span style={{ fontSize: '20px' }}>🌌</span>
-                                <h2 style={{ fontSize: '19px', fontWeight: '850', color: '#4c1d95', margin: 0 }}>
+                                <h2 style={{ fontSize: '19px', fontWeight: '850', color: 'var(--text)', margin: 0 }}>
                                     {t('crossUniverseSynapses')}
                                 </h2>
                             </div>
-                            <p style={{ fontSize: '13px', color: '#6b7280', margin: '0 0 20px 0' }}>
+                            <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '0 0 20px 0' }}>
                                 {language === 'zh'
                                     ? '跨越領域邊界的知識共振！本書的核心概念與以下知識星域深度連結：'
                                     : 'Cross-domain knowledge resonance! Connect insights from this book to our cosmic study realms:'}
@@ -900,11 +1020,11 @@ export default function BookDetail() {
 
                                     return (
                                         <div key={idx} style={{
-                                            background: 'white',
+                                            background: 'var(--bg)',
                                             borderRadius: '14px',
                                             padding: '18px',
-                                            border: '1px solid rgba(139, 92, 246, 0.2)',
-                                            boxShadow: '0 4px 12px rgba(0,0,0,0.03)',
+                                            border: '1px solid var(--border)',
+                                            boxShadow: 'var(--card-shadow)',
                                             display: 'flex',
                                             flexDirection: 'column',
                                             justifyContent: 'space-between'
@@ -915,18 +1035,19 @@ export default function BookDetail() {
                                                         fontSize: '11px',
                                                         fontWeight: '800',
                                                         color: realm.color,
-                                                        background: realm.accentBg,
+                                                        background: 'var(--card-bg)',
                                                         padding: '2px 8px',
-                                                        borderRadius: '6px'
+                                                        borderRadius: '6px',
+                                                        border: '1px solid var(--border-light)'
                                                     }}>
                                                         {realm.badge}
                                                     </span>
                                                     <span style={{ fontSize: '10px', color: '#16a34a', fontWeight: '750' }}>+35 EXP</span>
                                                 </div>
-                                                <h4 style={{ fontSize: '14px', fontWeight: '750', color: '#1e293b', margin: '0 0 6px 0' }}>
+                                                <h4 style={{ fontSize: '14px', fontWeight: '750', color: 'var(--text)', margin: '0 0 6px 0' }}>
                                                     {language === 'zh' ? realm.name.zh : realm.name.en}
                                                 </h4>
-                                                <p style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.5, margin: '0 0 14px 0' }}>
+                                                <p style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 14px 0' }}>
                                                     {language === 'zh' ? item.reason.zh : item.reason.en}
                                                 </p>
                                             </div>
@@ -961,7 +1082,7 @@ export default function BookDetail() {
                     {/* Section 5: Scholar Notes (📝 研讀筆記與書摘) */}
                     <section id="notes" style={{ marginBottom: '40px', scrollMarginTop: '90px' }}>
                         <div style={{
-                            background: 'white',
+                            background: 'var(--card-bg)',
                             borderRadius: '20px',
                             padding: '28px',
                             border: '1px solid var(--border-light)',
@@ -988,8 +1109,8 @@ export default function BookDetail() {
                                 marginBottom: '12px',
                                 padding: '10px 14px',
                                 borderRadius: '12px',
-                                background: '#f8fafc',
-                                border: '1px dashed #cbd5e1'
+                                background: 'var(--bg)',
+                                border: '1px dashed var(--border)'
                             }}>
                                 <span style={{ fontSize: '12px', fontWeight: '750', color: 'var(--text-secondary)' }}>
                                     ⚡ {language === 'zh' ? '快速套用結構化筆記範本：' : 'Apply Smart Templates:'}
@@ -1002,8 +1123,8 @@ export default function BookDetail() {
                                         padding: '4px 10px',
                                         borderRadius: '6px',
                                         border: '1px solid #bfdbfe',
-                                        background: '#eff6ff',
-                                        color: '#1d4ed8',
+                                        background: 'rgba(59, 130, 246, 0.1)',
+                                        color: '#3b82f6',
                                         cursor: 'pointer',
                                         transition: 'all 0.15s ease'
                                     }}
@@ -1018,8 +1139,8 @@ export default function BookDetail() {
                                         padding: '4px 10px',
                                         borderRadius: '6px',
                                         border: '1px solid #fef08a',
-                                        background: '#fefce8',
-                                        color: '#a16207',
+                                        background: 'rgba(234, 179, 8, 0.12)',
+                                        color: '#eab308',
                                         cursor: 'pointer',
                                         transition: 'all 0.15s ease'
                                     }}
@@ -1034,8 +1155,8 @@ export default function BookDetail() {
                                         padding: '4px 10px',
                                         borderRadius: '6px',
                                         border: '1px solid #bbf7d0',
-                                        background: '#f0fdf4',
-                                        color: '#15803d',
+                                        background: 'rgba(34, 197, 94, 0.12)',
+                                        color: '#22c55e',
                                         cursor: 'pointer',
                                         transition: 'all 0.15s ease'
                                     }}
@@ -1054,6 +1175,7 @@ export default function BookDetail() {
                                     padding: '14px',
                                     borderRadius: '12px',
                                     border: '1px solid var(--border)',
+                                    background: 'var(--bg)',
                                     fontSize: '14px',
                                     lineHeight: 1.6,
                                     outline: 'none',
@@ -1079,7 +1201,7 @@ export default function BookDetail() {
                                             padding: '9px 14px',
                                             borderRadius: '10px',
                                             border: '1px solid var(--border)',
-                                            background: 'white',
+                                            background: 'var(--bg)',
                                             color: 'var(--text)',
                                             fontWeight: '700',
                                             fontSize: '13px',
@@ -1135,7 +1257,7 @@ export default function BookDetail() {
                                                 position: 'relative',
                                                 padding: '18px 20px',
                                                 borderRadius: '14px',
-                                                background: 'white',
+                                                background: 'var(--card-bg)',
                                                 border: '1px solid var(--border-light)',
                                                 borderLeft: '4px solid var(--primary)',
                                                 boxShadow: 'var(--card-shadow)',
@@ -1166,8 +1288,8 @@ export default function BookDetail() {
                                                     padding: '5px 9px',
                                                     borderRadius: '8px',
                                                     border: '1px solid var(--border)',
-                                                    background: isCopied ? '#dcfce7' : '#f8fafc',
-                                                    color: isCopied ? '#15803d' : 'var(--text-secondary)',
+                                                    background: isCopied ? 'rgba(34, 197, 94, 0.15)' : 'var(--bg)',
+                                                    color: isCopied ? '#16a34a' : 'var(--text-secondary)',
                                                     fontSize: '11px',
                                                     fontWeight: '700',
                                                     cursor: 'pointer',
@@ -1208,7 +1330,7 @@ export default function BookDetail() {
                             </div>
 
                             <div style={{
-                                background: 'white', borderRadius: '18px', padding: '20px',
+                                background: 'var(--card-bg)', borderRadius: '18px', padding: '20px',
                                 border: '1px solid var(--border-light)', boxShadow: 'var(--card-shadow)',
                                 display: 'flex', flexDirection: 'column', gap: '8px'
                             }}>
@@ -1219,11 +1341,11 @@ export default function BookDetail() {
                                     const pct = list.length > 0 ? Math.round((count / list.length) * 100) : 0;
                                     return (
                                         <div style={{ marginBottom: '12px' }}>
-                                            <div style={{ width: '100%', height: '8px', background: '#f1f5f9', borderRadius: '4px', overflow: 'hidden' }}>
+                                            <div style={{ width: '100%', height: '8px', background: 'var(--border)', borderRadius: '4px', overflow: 'hidden' }}>
                                                 <div style={{ width: `${pct}%`, height: '100%', background: 'linear-gradient(90deg, #10b981, #059669)', borderRadius: '4px', transition: 'width 0.4s ease' }} />
                                             </div>
                                             {pct === 100 && (
-                                                <div style={{ marginTop: '10px', padding: '8px 12px', background: '#dcfce7', borderRadius: '8px', color: '#166534', fontSize: '12px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                                <div style={{ marginTop: '10px', padding: '8px 12px', background: 'rgba(34, 197, 94, 0.15)', borderRadius: '8px', color: '#16a34a', fontSize: '12px', fontWeight: '800', display: 'flex', alignItems: 'center', gap: '6px' }}>
                                                     <span>🎉</span>
                                                     <span>{language === 'zh' ? '恭喜通關！您已研讀完全部章節，可至筆記區撰寫費曼輸出總結！' : 'Congratulations! All chapters completed! Time for Feynman output summary!'}</span>
                                                 </div>
@@ -1244,8 +1366,8 @@ export default function BookDetail() {
                                                 alignItems: 'center',
                                                 padding: '10px 14px',
                                                 borderRadius: '10px',
-                                                background: isDone ? '#f0fdf4' : 'transparent',
-                                                border: isDone ? '1px solid #bbf7d0' : '1px solid transparent',
+                                                background: isDone ? 'rgba(34, 197, 94, 0.1)' : 'transparent',
+                                                border: isDone ? '1px solid rgba(34, 197, 94, 0.3)' : '1px solid transparent',
                                                 cursor: 'pointer',
                                                 transition: 'all 0.15s ease'
                                             }}
@@ -1258,7 +1380,7 @@ export default function BookDetail() {
                                                     cursor: 'pointer',
                                                     display: 'flex',
                                                     alignItems: 'center',
-                                                    color: isDone ? '#16a34a' : '#94a3b8'
+                                                    color: isDone ? '#16a34a' : 'var(--text-muted)'
                                                 }}
                                             >
                                                 {isDone ? <CheckSquare size={18} /> : <Square size={18} />}
@@ -1266,7 +1388,7 @@ export default function BookDetail() {
 
                                             <span style={{
                                                 fontSize: '14px',
-                                                color: isDone ? '#15803d' : 'var(--text)',
+                                                color: isDone ? '#16a34a' : 'var(--text)',
                                                 fontWeight: isDone ? '700' : '500',
                                                 textDecoration: isDone ? 'line-through' : 'none',
                                                 flex: 1
@@ -1286,7 +1408,7 @@ export default function BookDetail() {
                             🛍️ {language === 'zh' ? '書籍頁面' : 'Book Pages'}
                         </h2>
                         <div style={{
-                            background: 'white', borderRadius: '18px', padding: '24px',
+                            background: 'var(--card-bg)', borderRadius: '18px', padding: '24px',
                             border: '1px solid var(--border-light)', boxShadow: 'var(--card-shadow)',
                             display: 'flex', gap: '12px', flexWrap: 'wrap'
                         }}>
@@ -1345,7 +1467,7 @@ export default function BookDetail() {
                                                 window.scrollTo({ top: 0, behavior: 'smooth' });
                                             }}
                                             style={{
-                                                background: 'white',
+                                                background: 'var(--card-bg)',
                                                 borderRadius: '14px',
                                                 overflow: 'hidden',
                                                 border: '1px solid var(--border-light)',
