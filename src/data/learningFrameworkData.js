@@ -1,5 +1,5 @@
-// 學習科學與認知底層邏輯全景框架核心資料模組 (優質修訂版)
-// The Science of Learning & Cognitive Framework System Core Data (Enhanced)
+// 學習科學與認知底層邏輯全景框架核心資料模組 (v2.5 終極旗艦版)
+// The Science of Learning & Cognitive Framework System Core Data (v2.5 Ultimate)
 
 export const LEARNING_DIMENSIONS = [
     {
@@ -17,6 +17,7 @@ export const LEARNING_DIMENSIONS = [
             zh: '學習在大腦中的物理實質，是突觸的重塑、神經元連結的強化以及神經軸突髓鞘質（Myelin）的增生。理解大腦的生物節奏與能量限制，才能避免無效疲勞，實現指數級學習複利。',
             en: 'The biological essence of learning is synaptic plasticity, neural rewiring, and myelin insulation along axons. Understanding biological limits unlocks exponential learning.'
         },
+        scientificFormula: 'ΔSynapticStrength = f(LTP × Repetition) ÷ ExtraneousNoise',
         mechanisms: [
             {
                 name: { zh: '神經可塑性與赫布定律 (Hebbian Learning)', en: 'Neuroplasticity & Hebbian Synaptic Plasticity' },
@@ -62,6 +63,10 @@ export const LEARNING_DIMENSIONS = [
             {
                 trap: { zh: '持續緊繃、不給大腦發散留白', en: 'Continuous Cognitive Strain without Diffuse Breathers' },
                 solution: { zh: '前額葉專注 25-50 分鐘後，務必切換為無螢幕漫步、深呼吸或閉目發呆 5-10 分鐘，啟動預設模式網絡整合深層概念組塊。', en: 'Alternate 25-50 min focused sprints with screen-free diffuse wandering to let subconscious neural networks percolate.' }
+            },
+            {
+                trap: { zh: '連續長時間刷題進入偽專注 (注意力邊際效益遞減)', en: 'Mindless Grinding Past Cognitive Drop-off' },
+                solution: { zh: '遵循超晝夜節律（Ultradian Rhythm），單次深度工作上限不超過 90 分鐘，及時補充水分與電解質，保護前額葉葡萄糖儲備。', en: 'Cap focus sprints at 90 minutes. Replenish glucose and hydration to protect prefrontal executive resources.' }
             }
         ],
         actionProtocols: [
@@ -72,6 +77,10 @@ export const LEARNING_DIMENSIONS = [
             {
                 title: { zh: '微多巴胺回饋階梯設計 (Micro-Dopamine Stacking)', en: 'Micro-Dopamine Reward Stacking' },
                 step: { zh: '將令人望而生畏的龐大主題，拆解為 10-15 分鐘即可驗證的微任務。每攻克一題即刻打勾，主動誘發大腦內在多巴胺獎賞迴路。', en: 'Deconstruct massive chapters into 10-15 minute verifiable wins. Check off tasks immediately to trigger natural dopamine reinforcements.' }
+            },
+            {
+                title: { zh: '發散模式尤里卡漫步法 (Diffuse Eureka Walk)', en: 'Diffuse Eureka Walking Protocol' },
+                step: { zh: '遭遇難解瓶頸時立即停止盯螢幕，外出進行無手機漫步 15 分鐘，放空前額葉，允許預設模式網絡 (DMN) 跨腦區自由聯想。', en: 'Stop staring at roadblocks; embark on a 15-minute phone-free walk to unleash subconscious DMN synthesis.' }
             }
         ],
         bookCodes: ['S1-43', 'S4-28', 'S1-81', 'S5-58', 'S5-43', 'S4-88', 'S5-39', 'S1-61', 'S1-62']
@@ -91,6 +100,7 @@ export const LEARNING_DIMENSIONS = [
             zh: '記憶不是硬碟錄像，而是一次又一次的神經重構。越費力提取的資訊，在大腦中烙印的神經連結越堅固；反覆重讀只是製造「熟悉的認知假象」，主動提取（Active Recall）才是神經強化的王道。',
             en: 'Memory is neural reconstruction, not static recording. Desirable difficulty and retrieval practice forge indomitable neural circuits, overcoming the fluency illusion.'
         },
+        scientificFormula: 'R = e^(-t/S) (艾賓浩斯保留率方程：間隔提取令記憶強度 S 指數級提升)',
         mechanisms: [
             {
                 name: { zh: '提取練習效應 (The Testing Effect)', en: 'Retrieval Practice & Testing Effect' },
@@ -136,6 +146,10 @@ export const LEARNING_DIMENSIONS = [
             {
                 trap: { zh: '考前突擊死記硬背 (短期填鴨 Cramming)', en: 'Massed Cramming Session' },
                 solution: { zh: '突擊只將資訊暫存於脆弱的工作記憶，考完 48 小時內消逝殆盡。透過 Anki 或間隔排程，將複習精力分散於數週進行。', en: 'Distribute revision across weeks using spaced intervals or flashcard systems for durable long-term retention.' }
+            },
+            {
+                trap: { zh: '單純機械抄寫書中原話 (低認知負荷偽勤奮)', en: 'Verbatim Transcription Pseudo-Work' },
+                solution: { zh: '禁絕原話謄抄！強迫自己用自己的話（大白話）重新組織語句，進行意義編碼。', en: 'Ban verbatim transcription. Rephrase insights using your own vernacular to induce semantic elaboration.' }
             }
         ],
         actionProtocols: [
@@ -146,6 +160,10 @@ export const LEARNING_DIMENSIONS = [
             {
                 title: { zh: '萊特納五階間隔複習盒 (Leitner Box System)', en: 'Leitner Expanding Box Protocol' },
                 step: { zh: '依難易度將知識卡片依 1 天、3 天、7 天、14 天、30 天推進；答錯一張即刻退回第 1 盒，確保薄弱環節被高頻淬鍊。', en: 'Promote cards across 1, 3, 7, 14, 30 day intervals upon correct recall; demote failed cards back to Box 1 immediately.' }
+            },
+            {
+                title: { zh: '問題導向式自測卡建構 (Question-First Flashcards)', en: 'Question-First Flashcard Architecture' },
+                step: { zh: '不做「正面概念 / 背面定義」的死板卡片，而是寫下「真實棘手情境題 / 破局底層模型」，強迫大腦在問題情境中檢索知識。', en: 'Author situational challenge cards rather than rote vocabulary cards to trigger context-dependent retrieval.' }
             }
         ],
         bookCodes: ['S4-84', 'S4-80', 'S4-83', 'VW-03', 'S1-47', 'S1-48', 'S4-78']
@@ -165,6 +183,7 @@ export const LEARNING_DIMENSIONS = [
             zh: '卓越從非天賦所賜，而是正確心智模型與刻意練習累積的產物。將挫折與犯錯視為大腦突觸正在生長的客觀生物訊號，構建不依賴意志力的原子習慣系統，是終身成長的永動發動機。',
             en: 'Mastery is not gifted; it is sculpted through deliberate practice and identity-based habit loops. Failure is merely biological feedback of synaptic growth.'
         },
+        scientificFormula: 'Mastery = DeliberatePractice(StretchZone) × ImmediateFeedback × Resilience',
         mechanisms: [
             {
                 name: { zh: '成長型心態 vs 固定型心態 (Growth Mindset)', en: 'Growth vs. Fixed Mindset Dynamics' },
@@ -210,6 +229,10 @@ export const LEARNING_DIMENSIONS = [
             {
                 trap: { zh: '在舒適圈內的低效自我感動 (偽刻意練習)', en: 'Mindless Repetition within Comfort Zone' },
                 solution: { zh: '停止反覆做自己早就會的題目。主動挑選讓自己感到「微卡頓、需動腦」的邊界題，追求外部精準指標的反饋。', en: 'Leave the effortless comfort zone; target the 5% error zone where real skill acquisition takes place.' }
+            },
+            {
+                trap: { zh: '忽視環境摩擦力、單純硬扛意志力', en: 'Willpower Depletion Trap' },
+                solution: { zh: '消除啟動阻力：把學習工具與書籍預先攤開在書桌正中央，將手機鎖在另一個房間，讓正確行為阻力趨近於零。', en: 'Optimize behavioral physics: place target materials in plain sight and isolate distraction sources.' }
             }
         ],
         actionProtocols: [
@@ -220,6 +243,10 @@ export const LEARNING_DIMENSIONS = [
             {
                 title: { zh: '微挫折成長型自我對話卡 (Growth Reframing)', en: 'Growth Reframing Self-Talk' },
                 step: { zh: '當想說「這太難我學不會」時，強制替換為：「我只是『尚未』掌握它，這正是我大腦神經元建立新連結的物理過程。」', en: 'Replace "I cannot do this" with "I haven\'t mastered this yet; my neural circuits are actively rewiring."' }
+            },
+            {
+                title: { zh: '微技能邊界 5% 攻堅清單 (5% Stretch Drilling)', en: '5% Stretch Zone Micro-Drill' },
+                step: { zh: '在日常練習中，鎖定那 5% 讓自己經常出錯的盲點，連續進行 5 次隔離專項突破，直至心理表徵清晰穩固。', en: 'Isolate the specific 5% error-prone sub-skill; execute 5 deliberate micro-reps until effortless.' }
             }
         ],
         bookCodes: ['S1-10', 'S1-41', 'S2-11', 'S3-87', 'S4-87', 'S4-89', 'S1-65', 'S4-07', 'S4-77']
@@ -239,6 +266,7 @@ export const LEARNING_DIMENSIONS = [
             zh: '「在手裡拿著鐵鎚的人看來，每個問題都長得像釘子。」只有跨學科構建 80-90 個重大思維模型格柵，才能突破單一學科的認知盲點，穿透紛擾複雜現象，直達事物的本質常識。',
             en: 'To avoid the man with a hammer syndrome, assemble a multidisciplinary latticework of fundamental mental models to perceive reality without distortions.'
         },
+        scientificFormula: 'Wisdom = MultidisciplinaryLatticework(Math + Physics + Bio + Psych) × Metacognition',
         mechanisms: [
             {
                 name: { zh: '多元思維模型格柵 (Munger Latticework)', en: 'Multidisciplinary Mental Latticework' },
@@ -284,6 +312,10 @@ export const LEARNING_DIMENSIONS = [
             {
                 trap: { zh: '達克效應愚昧山丘 (不知己不知)', en: 'Dunning-Kruger Peak of Mount Stupid' },
                 solution: { zh: '當感覺某領域「太簡單了、全懂了」時，立刻去解答該領域頂級專家的經典難題，讓現實數據給予清醒校準。', en: 'Calibrate confidence against rigorous external benchmarks or expert peer review to expose blind spots.' }
+            },
+            {
+                trap: { zh: '確認偏誤與信息繭房 (Confirmation Bias)', en: 'Confirmation Bias & Echo Chamber' },
+                solution: { zh: '主動尋找最強有力的反方論點，建立「紅隊對抗思維 (Red Teaming)」，直到能比對手更精彩地陳述其論據為止。', en: 'Steel-man opposing viewpoints until you can articulate their arguments better than they do.' }
             }
         ],
         actionProtocols: [
@@ -294,6 +326,10 @@ export const LEARNING_DIMENSIONS = [
             {
                 title: { zh: '跨學科模型隱喻遷移筆記 (Latticework Mapping)', en: 'Cross-Disciplinary Analogy Mapping' },
                 step: { zh: '在讀書筆記中強制建立一個專欄：「這個概念與物理/生物/經濟學中的哪個根本定律互相印證？」鍛鍊心智格柵聯網。', en: 'Add a mandatory section in study notes: "How does this concept map to principles in physics, biology, or economics?"' }
+            },
+            {
+                title: { zh: '林迪效應經典書單過濾器 (Lindy Classic Filter)', en: 'Lindy Effect Classic Filter' },
+                step: { zh: '優先研讀出版超過 10 年仍被奉為經典的源頭原著，拒絕被轉譯二手快餐文章稀釋認知能量。', en: 'Dedicate 80% of reading time to classics surviving over a decade to ingest high-purity intellectual signals.' }
             }
         ],
         bookCodes: ['S1-38', 'S3-12', 'S1-37', 'S2-18', 'S1-49', 'S4-20', 'S2-35', 'VS-25']
@@ -313,6 +349,7 @@ export const LEARNING_DIMENSIONS = [
             zh: '「現象是變數，規律是公式，底層邏輯是公理。」事物表象日新月異，但背後支配運行的系統動力學與反饋迴路始終穩定。看懂事物背後的系統結構，才能找到以小博大的最高槓桿點。',
             en: 'Phenomena are transient variables; laws are equations; underlying logic is foundational axioms. Master systemic structures to act on maximum leverage points.'
         },
+        scientificFormula: 'Stock(t) = Stock(t0) + ∫[Inflow(s) - Outflow(s)] ds (存量隨時間之積累微分方程)',
         mechanisms: [
             {
                 name: { zh: '第一性原理思考 (First Principles Thinking)', en: 'First Principles Deconstruction' },
@@ -358,6 +395,10 @@ export const LEARNING_DIMENSIONS = [
             {
                 trap: { zh: '頭痛醫頭的一階局部修補 (症狀解治標不治本)', en: 'Superficial Symptom Relief' },
                 solution: { zh: '繪製因果迴路圖（Causal Loop），識別問題背後是否存在反向平衡迴路，從結構層面解決根本問題。', en: 'Map causal loops to identify root causes and structural balancing bottlenecks rather than applying temporary band-aids.' }
+            },
+            {
+                trap: { zh: '忽視非線性延遲導致的過早放棄 (高原期心態瓦解)', en: 'Impatience with Systemic Delays' },
+                solution: { zh: '理解知識存量積累具備「時間延遲 (Delays)」特徵。在冰山浮出水面之前，水面下的融化早已在默默發生。', en: 'Trust non-linear dynamics: understand the threshold lag between unseen stock accumulation and observable results.' }
             }
         ],
         actionProtocols: [
@@ -368,6 +409,10 @@ export const LEARNING_DIMENSIONS = [
             {
                 title: { zh: '決策連鎖反應推演卡 (Second-Order Cascade Matrix)', en: 'Second-Order Cascade Matrix' },
                 step: { zh: '在重大學習或事業決策前，列出：1. 直接效果 (T+0)；2. 伴隨副作用 (T+1)；3. 系統各參與者的動態應對與終局平衡 (T+2)。', en: 'Diagram cascading impacts across immediate results (T+0), secondary ripples (T+1), and long-term systemic equilibrium (T+2).' }
+            },
+            {
+                title: { zh: '貝氏先驗信念更新表 (Bayesian Belief Audit)', en: 'Bayesian Belief Calibration Log' },
+                step: { zh: '寫下當前核心假設與信心概率 (0-100%)；每當遇到客觀反例或新數據時，強制按貝氏公式更新信念值。', en: 'Log your baseline assumptions with confidence percentages; dynamically adjust probabilities when encountering verified counter-evidence.' }
             }
         ],
         bookCodes: ['S1-02', 'S1-16', 'VS-17', 'VS-25', 'S5-06', 'S2-26', 'S1-18']
@@ -387,6 +432,7 @@ export const LEARNING_DIMENSIONS = [
             zh: '「輸入是徒勞，輸出是王道；輸出倒逼輸入，閉環方得複利。」樺澤紫苑研究發現輸入與輸出的黃金比例是 3:7。任何沒有形成「教導、寫作、實踐、交付」的知識，都只是大腦中的短暫資訊垃圾。',
             en: 'Input is futile without output. The golden ratio of learning is 30% consumption to 70% production. Knowledge unapplied is transient cognitive noise.'
         },
+        scientificFormula: 'Retention = 0.30(Input) + 0.70(OutputDelivery) × FeedbackLoop',
         mechanisms: [
             {
                 name: { zh: '費曼學習技巧四步閉環 (The Feynman Technique)', en: 'The 4-Step Feynman Technique' },
@@ -432,6 +478,10 @@ export const LEARNING_DIMENSIONS = [
             {
                 trap: { zh: '只進不出 (被動聽書上癮、毫無實踐產出)', en: 'Passive Audiobook Consumption Addiction' },
                 solution: { zh: '聽完一集說書或讀完一章，立刻在筆記區寫下一項「24 小時內我能落地的具體微行動」。', en: 'Translate every book or podcast into one tangible micro-action executed within 24 hours.' }
+            },
+            {
+                trap: { zh: '閉門造車、逃避真實世界檢驗反饋', en: 'Insulated Output Without Peer Calibration' },
+                solution: { zh: '將成果公開發表（部落格、工作彙報、社群討論），讓外部行家或真實用戶的嚴苛反饋打磨知識盲點。', en: 'Publish output publicly to invite candid feedback and accelerate calibration.' }
             }
         ],
         actionProtocols: [
@@ -442,24 +492,35 @@ export const LEARNING_DIMENSIONS = [
             {
                 title: { zh: 'PARA 行動導向個人知識庫架構 (PARA File Architecture)', en: 'PARA Actionable File Architecture' },
                 step: { zh: '將筆記與檔案依據行動性嚴格劃分為：1. Projects (當前短期專案)；2. Areas (長期持續責任)；3. Resources (未來參考主題)；4. Archives (封存庫)。', en: 'Organize notes strictly by actionability: Projects, Areas of Responsibility, Resources, and Archives.' }
+            },
+            {
+                title: { zh: '24 小時微行動交付清單 (24-Hour Micro-Delivery)', en: '24-Hour Micro-Delivery Protocol' },
+                step: { zh: '研讀完一本好書後，24 小時內完成至少一項具體交付：如寫一篇 300 字摘要、製作一張心智架構圖、或向同事分享 1 個核心觀點。', en: 'Ship at least one tangible artifact (300-word brief, mindmap, or peer briefing) within 24 hours of reading.' }
             }
         ],
         bookCodes: ['S1-06', 'S3-69', 'S4-32', 'S1-42', 'S1-46', 'S1-44', 'S1-19', 'S1-22']
     }
 ];
 
-// 16 大經典學習心智模型速查庫 (Mental Models Quick Reference)
+// 24 大經典學習心智模型速查庫 (24 Mental Models & Axioms Extended)
 export const LEARNING_MENTAL_MODELS = [
     {
         id: 'feynman',
         name: { zh: '費曼學習技巧', en: 'The Feynman Technique' },
         category: '輸出閉環',
         tag: '極致白話',
-        formula: '選擇概念 ➔ 白話向外行教導 ➔ 標記模糊卡點 ➔ 查證簡化與類比',
+        formula: '選擇核心概念 ➔ 白話向外行教導 ➔ 標記模糊卡點 ➔ 查證簡化與類比重構',
         description: {
             zh: '若你無法向一個八歲孩子用通俗大白話講明白一個概念，說明你自己根本還沒真正弄懂。以教代學是最高級別的學習。',
             en: 'If you cannot explain something in simple terms to an 8-year-old child, you do not truly understand it.'
         },
+        deepPrinciples: [
+            '用生動的生活比喻取代生硬的學術黑話',
+            '在教學過程中精準揪出大腦的知識假熟盲點',
+            '將碎片知識壓縮為優雅的心智基模表徵'
+        ],
+        applicationScenario: '技術分享會、跨部門溝通、個人學習筆記提煉、親子教學',
+        antiPattern: '堆砌大量專業術語自我陶醉，一旦被追問底層邏輯立刻語塞',
         sourceBook: 'S1-42 《學習究竟是什麼》',
         icon: 'MessageSquareQuote'
     },
@@ -473,6 +534,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '在記憶即將消逝的臨界邊界進行主動提取，大腦會釋放化學信號將突觸連結判定為生存攸關，轉化為永久長期記憶。',
             en: 'Challenging retrieval right at the verge of forgetting triggers deep neural consolidation.'
         },
+        deepPrinciples: [
+            '利用遺忘臨界點強迫海馬迴向新皮質進行神經固化',
+            '以倍增間隔（1-3-7-14-30）最大化時間投入產出比',
+            '對抗艾賓浩斯遺忘曲線的物理規律'
+        ],
+        applicationScenario: '語言詞彙記憶、專業術語認證備考、演講大綱熟記',
+        antiPattern: '考前通宵突擊填鴨，考完兩天內全數忘光',
         sourceBook: 'S4-84 《超牢記憶法》',
         icon: 'Repeat'
     },
@@ -486,6 +554,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '強迫大腦在沒有提示的情況下重構資訊，比反覆閱讀課本有效 300% 以上。神經回溯路徑在每一次費力提取中被實質拓寬。',
             en: 'Forcing memory retrieval without cues builds exponentially stronger cognitive pathways than passive reading.'
         },
+        deepPrinciples: [
+            '打破「眼睛辨識」等同於「大腦掌握」的流暢度假象',
+            '每一次費力提取都在拓寬神經電位傳導的突觸通道',
+            '自檢反饋能即時暴露思考死角'
+        ],
+        applicationScenario: '讀書小結閉卷自測、程式語法手寫默背、商務報告無稿演練',
+        antiPattern: '拿著螢光筆反覆在書本上劃線，產生自我感動的勤奮幻象',
         sourceBook: 'S4-83 《如何記住任何事》',
         icon: 'Sparkles'
     },
@@ -499,6 +574,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '大腦在專注模式下處理既有路徑的細節運算，在發散模式下調動全腦各神經群進行宏觀連結與創新。二者交替是頂級思考者的節奏。',
             en: 'Alternate between intense focused problem-solving and screen-free diffuse wandering for breakthrough insights.'
         },
+        deepPrinciples: [
+            '前額葉皮質負責高能耗線性攻堅，但容易陷入思維定勢',
+            '預設模式網絡 (DMN) 在放鬆時自發進行跨腦區遠程突觸聯想',
+            '偉大突破往往誕生於沐浴、散步與微睡的放鬆時刻'
+        ],
+        applicationScenario: '複雜架構設計、寫作卡關破局、高難度演算法攻堅',
+        antiPattern: '遇到難題硬著頭皮連坐 5 小時，精神崩潰且毫無進展',
         sourceBook: 'S1-43 《學習如何學習》',
         icon: 'Maximize2'
     },
@@ -512,8 +594,15 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '不因循守舊地照抄前人做法，而是將事物解構到最不可爭議的基礎事實，再推論出全局最優解。',
             en: 'Boil things down to the most fundamental truths you can confirm and reason up from there.'
         },
+        deepPrinciples: [
+            '拒絕「別人怎麼做我就怎麼做」的廉價類比思維',
+            '尋找不可再分的物理極限、數學公理或人性本質',
+            '從最底層支點自下而上演繹出顛覆性創新解'
+        ],
+        applicationScenario: '商業模式重構、成本極限優化、學習路徑自創',
+        antiPattern: '死搬競爭對手的現成模板，在錯誤的方向上精益求精',
         sourceBook: 'S1-02 《底層邏輯 I》',
-        icon: 'Anchor'
+        icon: 'Layers'
     },
     {
         id: 'deliberate_practice',
@@ -525,6 +614,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '反覆重複已知的事情只是浪費光陰；大師的練習永遠專注在自己做不好的那 5% 學習區邊界上。',
             en: 'Progress requires operating at the razor edge of ability with immediate, unambiguous feedback.'
         },
+        deepPrinciples: [
+            '走出自動化平原，將複雜技能拆解為原子級微任務',
+            '在心理表徵指引下，對照行家標準即時校正微小動作',
+            '追求「高頻糾錯」而非「時間積累」'
+        ],
+        applicationScenario: '公開演講技巧、編程重構操練、樂器演奏微段落突破',
+        antiPattern: '天天機械式重複自己早就會的事情，自我感動為具備 10 年經驗',
         sourceBook: 'S1-10 《刻意練習》',
         icon: 'Crosshair'
     },
@@ -538,6 +634,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '不要依賴不可靠的意志力，而是依賴優雅的環境架構設計，讓好的學習行為成為阻力最小的自然路徑。',
             en: 'Design environment architectures that make productive learning habits frictionless and rewarding.'
         },
+        deepPrinciples: [
+            '意志力是極易枯竭的生理資源，環境設計才是終身靠山',
+            '兩分鐘啟動法則消弭前額葉的靜摩擦阻力',
+            '將身分認同（我是終身學習者）與微習慣行為深度綁定'
+        ],
+        applicationScenario: '晨間閱讀養成、運動健身自律、每日寫作輸出閉環',
+        antiPattern: '指望單純靠立豪言壯語用意志力硬撐，三天熱度後徹底棄療',
         sourceBook: 'S2-11 《原子習慣》',
         icon: 'RotateCw'
     },
@@ -551,6 +654,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '看懂系統的內在結構勝過指責單一事件。解決問題要找深層結構的槓桿解，而非應急的表面症狀解。',
             en: 'True leverage lies in restructuring systemic feedback loops rather than treating isolated symptoms.'
         },
+        deepPrinciples: [
+            '存量變化受制於流入流出速率與非線性時間延遲',
+            '正向增強迴路創造爆發複利，負向平衡迴路帶來隱形阻力',
+            '微小的高槓桿介入點，能帶動整個複雜系統的自發演化'
+        ],
+        applicationScenario: '個人知識積累飛輪、團隊流程瓶頸突破、商業生態位選擇',
+        antiPattern: '只看眼前單一事件的線性因果，頭痛醫頭導致副作用更劇烈',
         sourceBook: 'VS-17 《系統思考》',
         icon: 'Network'
     },
@@ -564,7 +674,14 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '研究如何變得偉大往往充斥倖存者偏差；研究如何必然愚蠢並竭力避免，是勝率最高的成功策略。',
             en: 'Invert, always invert: identify how to fail completely and avoid those pitfalls with religious discipline.'
         },
-        sourceBook: 'S1-38 《窮查理的普通常識》',
+        deepPrinciples: [
+            '規避致命愚蠢比盲目追求天才更有確定性',
+            '提前設想「專案若在 6 個月後徹底爛尾是因為什麼」',
+            '在學習中先清空保證忘光的致命壞習慣'
+        ],
+        applicationScenario: '專案啟動事前驗屍 (Pre-Mortem)、投資風險把控、健康生活方式建立',
+        antiPattern: '只盯著成功人士的光鮮經驗照搬，對腳下的致命深坑視而不見',
+        sourceBook: 'S1-38 《窮查理的普普通常識》',
         icon: 'Shuffle'
     },
     {
@@ -577,6 +694,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '維持在焦慮與無聊之間的狹窄通道中，讓任務難度剛好比現有水平高一點點，激發大腦神經的最佳潛能。',
             en: 'Keep challenge calibrated just slightly above your skill level to sustain prolonged autotelic focus.'
         },
+        deepPrinciples: [
+            '難度過高誘發杏仁核焦慮，難度過低誘發無聊退場',
+            '即時明確的反饋讓大腦始終維持在最佳專注張力區',
+            '自我意識消融，注意力與行動高度合一'
+        ],
+        applicationScenario: '深度編程寫作、複雜數學演算、體育競技訓練',
+        antiPattern: '一上來就啃過於龐大的世紀難題，被巨大挫敗感擊退放棄',
         sourceBook: 'S1-41 《心流》',
         icon: 'Waves'
     },
@@ -590,6 +714,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '將記憶外包給個人數位筆記庫，釋放生物大腦的運算與創造能量，形成個人可檢索的終身知識資產。',
             en: 'Offload memory storage to an external digital brain to liberate biological processing bandwidth.'
         },
+        deepPrinciples: [
+            '生物大腦是用來產生創意的處理器，不是用來囤積雜物的硬碟',
+            '按「行動力 (PARA)」組織檔案，而非按僵化的主題分類',
+            '漸進式提煉 (Progressive Summarization) 讓知識具備隨時被調用的活力'
+        ],
+        applicationScenario: '個人知識庫管理 (Notion/Obsidian)、研究論文撰寫、專案成果交付',
+        antiPattern: '瘋狂收藏數百篇未讀文章，筆記庫淪為雜亂無章的數位垃圾堆',
         sourceBook: 'S4-32 《打造第二大腦》',
         icon: 'Database'
     },
@@ -603,6 +734,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '工作記憶一次只能處理 4 個組塊。學習新概念前先清理桌面與手機干擾，保護極為稀缺的認知能量。',
             en: 'Working memory bandwidth is severely capped; rigorously eliminate distractions to preserve capacity.'
         },
+        deepPrinciples: [
+            '工作記憶容量極端有限 (4±1 組塊)，注意力頻寬極易過載',
+            '外在干擾會搶佔前額葉運算空間，導致深度思考直接崩潰',
+            '透過組塊化 (Chunking) 將複雜資訊封裝為高階單元以節省頻寬'
+        ],
+        applicationScenario: '無干擾學習空間打造、高階架構簡報設計、微課程模組拆解',
+        antiPattern: '邊看教學影片邊開通訊軟體回訊息，在頻繁切換中認知耗竭',
         sourceBook: 'S4-88 《在大腦外思考》',
         icon: 'Cpu'
     },
@@ -616,6 +754,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '平庸者只看眼前第一階好處；卓越者能推演行動引發的二階、三階系統性連鎖後果，規避隱形成本。',
             en: 'Examine downstream systemic repercussions and delayed consequences rather than immediate surface gains.'
         },
+        deepPrinciples: [
+            '一階思考簡單直觀，二階思考穿透延遲副作用',
+            '短期最爽快的決策（如熬夜突擊、暴飲暴食），往往帶來毀滅性的二階惡果',
+            '以長期複利視角權衡當下的阻力與收益'
+        ],
+        applicationScenario: '重大事業決策、學習路徑選擇、生活作息安排',
+        antiPattern: '只顧眼前一時輕鬆而逃避深度學習，導致三年後職業競爭力徹底斷崖',
         sourceBook: 'S1-16 《反直覺思考》',
         icon: 'TrendingUp'
     },
@@ -629,6 +774,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '羅伯特·比約克提出：學習過程看似費力痛苦的「有益障礙」，反而是長期神經鞏固與概念深化的必由之路。',
             en: 'Obstacles during learning that make retrieval challenging trigger durable, flexible long-term retention.'
         },
+        deepPrinciples: [
+            '短暫的流暢感往往是記憶衰退的預兆',
+            '費力而成功的檢索能極大程度激發突觸長期增益 (LTP)',
+            '交錯與變更環境有助於剝離無效的情境線索，淬煉本質理解'
+        ],
+        applicationScenario: '自製無提示考卷、混合同類不同題型操練、變換學習地點檢驗',
+        antiPattern: '只想看講解精美、聽起來無比順暢的網紅短影片，誤把輕鬆當學會',
         sourceBook: 'S4-84 《超牢記憶法》',
         icon: 'Target'
     },
@@ -642,6 +794,13 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '任何學科中，80% 的理解與成果來自 20% 的底層核心公理。抓準 20% 核心，即可掌握整個領域的主幹。',
             en: 'Focus disproportionate deliberate effort on the vital 20% of core concepts that generate 80% of systemic comprehension.'
         },
+        deepPrinciples: [
+            '知識並非均勻分佈，核心公理具備壓倒性的統攝力',
+            '先掌握學科 20% 的骨架模型，再將細枝末節如葉片般掛載',
+            '避免在邊緣瑣碎細節上耗盡 80% 的寶貴心力'
+        ],
+        applicationScenario: '新領域快速破局、外語核心 1000 詞攻堅、商業核心槓桿指標鎖定',
+        antiPattern: '一上來就從第一頁字典按字母順序背單詞，半個月還在背 A 開頭詞彙',
         sourceBook: 'S1-18 《關鍵少數》',
         icon: 'Award'
     },
@@ -655,12 +814,447 @@ export const LEARNING_MENTAL_MODELS = [
             zh: '過濾瞬息萬變的新聞短訊，將寶貴的閱讀時間投入那些已經歷幾十年、甚至幾百年時光淬鍊的經典好書。',
             en: 'For non-perishable knowledge, future life expectancy is proportional to current age. Prioritize time-tested classics.'
         },
+        deepPrinciples: [
+            '時間是世間最無情的濾網，能洗去浮華噪音與偽科學',
+            '經典著作經過幾代人的檢驗，資訊密度與智慧純度最高',
+            '遠離瞬時資訊流的高頻刺激，保護大腦深度思考能力'
+        ],
+        applicationScenario: '年度書單挑選、哲學與人文底蘊修煉、經典投資框架構建',
+        antiPattern: '每天花 3 小時刷社交媒體快訊與短影音，一年後腦中空無一物',
         sourceBook: 'S1-37 《黑天鵝》',
         icon: 'BookOpen'
+    },
+    {
+        id: 'dual_coding',
+        name: { zh: '雙重編碼理論 (Dual-Coding)', en: 'Dual-Coding Theory (Paivio)' },
+        category: '記憶編碼',
+        tag: '圖文共振',
+        formula: '語義文本表徵 (Verbal) + 空間圖像表徵 (Visual) ➔ 雙重突觸索引通路',
+        description: {
+            zh: '佩維奧實驗證實：大腦使用獨立的視覺與文字通道處理資訊。將抽象公式轉化為空間結構圖解，記憶保留率成倍提升。',
+            en: 'Information is processed through independent verbal and visual cognitive channels, creating redundant associative cues.'
+        },
+        deepPrinciples: [
+            '文字符號與視覺圖像在大腦皮質中激活完全不同的神經群',
+            '雙重編碼在大腦中搭建兩條互相獨立的提取索引檢索通路',
+            '將抽象因果關係空間化、視覺化，大幅降低理解難度'
+        ],
+        applicationScenario: '心智圖繪製、系統架構流程圖解、資訊圖表 (Infographics) 製作',
+        antiPattern: '整本筆記全是大段大段密密麻麻的純文字，缺乏空間層次感',
+        sourceBook: 'S4-78 《心智圖大師》',
+        icon: 'Compass'
+    },
+    {
+        id: 'hebbian_learning',
+        name: { zh: '赫布突觸法則 (Hebbian Plasticity)', en: 'Hebbian Synaptic Learning' },
+        category: '腦科學',
+        tag: '神經塑形',
+        formula: '同步發射 (Fire Together) ➔ 緊密連結 (Wire Together) ➔ 長期增益 (LTP)',
+        description: {
+            zh: '學習在大腦中的物理實質：兩個神經元如果反覆同時被激發，彼此突觸傳導強度便會永久強化，形成穩固通路。',
+            en: 'Simultaneous neural activation triggers long-term potentiation, physically rewiring synaptic connections into permanent highways.'
+        },
+        deepPrinciples: [
+            '神經突觸具備生物力學上的可塑性與長效增益能力',
+            '刻意將新概念與已知舊概念同步關聯，能直接借用既有神經高速公路',
+            '長時間不提取的神經通路會被膠質細胞主動修剪 (Synaptic Pruning)'
+        ],
+        applicationScenario: '新舊知識掛鉤、類比遷移學習、壞習慣神經通路阻斷',
+        antiPattern: '孤立死記硬背，不將新概念與大腦中已有的生活經驗建立關聯',
+        sourceBook: 'S4-28 《大腦的秘密》',
+        icon: 'Brain'
+    },
+    {
+        id: 'yerkes_dodson',
+        name: { zh: '耶基斯-多德森倒 U 定律', en: 'Yerkes-Dodson Law' },
+        category: '腦科學',
+        tag: '喚醒張力',
+        formula: '過低喚醒 (無聊鬆懈) ➔ 中度喚醒 (巔峰專注) ➔ 過高喚醒 (焦慮失常)',
+        description: {
+            zh: '心理喚醒程度與認知表現呈倒 U 型曲線。面對高難度複雜智力任務，需維持在平靜沉著但略帶張力的最佳中度喚醒區間。',
+            en: 'Cognitive performance optimizes at intermediate arousal levels; excessive stress collapses working memory processing.'
+        },
+        deepPrinciples: [
+            '去甲腎上腺素適量分泌提升警覺，過量分泌則導致前額葉皮質功能暫時離線',
+            '簡單任務需要較高興奮度，複雜邏輯任務則需要相對冷靜的心智狀態',
+            '深呼吸與生理性嘆息（Physiological Sigh）能迅速下調過載焦慮'
+        ],
+        applicationScenario: '考場抗壓心態調節、商務高壓談判、演算法攻堅前的定心儀式',
+        antiPattern: '在極度焦慮驚恐的狀態下硬讀高深理論，導致越看越看不懂',
+        sourceBook: 'S1-61 《情緒解剖書》',
+        icon: 'Activity'
+    },
+    {
+        id: 'dunning_kruger',
+        name: { zh: '達克效應愚昧山丘', en: 'Dunning-Kruger Effect' },
+        category: '學習哲學',
+        tag: '自省清醒',
+        formula: '愚昧之巔 (不知道自己不知道) ➔ 絕望之谷 (知道自己不知道) ➔ 開悟之坡 (大師之路)',
+        description: {
+            zh: '初學者往往在剛接觸皮毛時自信心爆棚（愚昧之巔）；隨著深入探索發現深不見底（絕望之谷）；唯有持續深耕才能走向開悟。',
+            en: 'Incompetence breeds unjustified confidence until deliberate depth reveals the vast ocean of unknown unknowns.'
+        },
+        deepPrinciples: [
+            '缺乏專業知識本身，會同時剝奪個人識別自己無能的能力',
+            '「感到艱澀與自慚形穢」是走出愚昧山丘、邁向真知的唯一標誌',
+            '保持謙遜與敬畏，隨時做好信念被顛覆的心理準備'
+        ],
+        applicationScenario: '新進職場評估、跨界轉行心態調適、學術研究批判性思考',
+        antiPattern: '剛讀了一本入門科普書就自封專家，對該領域數十年的實證研究嗤之以鼻',
+        sourceBook: 'S3-12 《逆思維》',
+        icon: 'Compass'
+    },
+    {
+        id: 'bayesian_updating',
+        name: { zh: '貝氏推論與信念動態更新', en: 'Bayesian Belief Updating' },
+        category: '底層邏輯',
+        tag: '動態逼真',
+        formula: 'P(H|E) = [P(E|H) × P(H)] ÷ P(E) (依據新客觀證據動態修正先驗機率)',
+        description: {
+            zh: '不要將信念視為神聖不可侵犯的教條，而是當作一個帶有機率的暫時假說。每當獲得新的客觀證據，就相應動態更新你的信心值。',
+            en: 'Treat personal beliefs not as immutable dogmas, but as probabilistic hypotheses calibrated by fresh empirical data.'
+        },
+        deepPrinciples: [
+            '拋棄「對或錯」的二元非黑即白思維，擁抱「機率與信心區間」',
+            '對抗確認偏誤的最佳數學武器',
+            '頂級決策者隨時準備在獲得反證時更新自己的認知體系'
+        ],
+        applicationScenario: '宏觀趨勢研判、商業投資組合配置、重大職涯決策',
+        antiPattern: '為了捍衛自己過去的一句錯誤斷言，死不承認新出現的鐵證數據',
+        sourceBook: 'S1-16 《反直覺思考》',
+        icon: 'TrendingUp'
+    },
+    {
+        id: 'testing_effect',
+        name: { zh: '檢驗效應 (The Testing Effect)', en: 'The Testing Effect' },
+        category: '記憶編碼',
+        tag: '以測代練',
+        formula: '做 1 次閉卷小測驗的記憶保留收益 ＞ 反覆重讀課文 4 次',
+        description: {
+            zh: '測驗絕不僅僅是衡量成果的尺規，它本身就是極具爆發力的學習工具。每一次答題測試，都是對突觸提取通路的深度改造。',
+            en: 'Testing is not merely an assessment gauge; it is an active cognitive modification engine.'
+        },
+        deepPrinciples: [
+            '即使在測驗中答錯，只要隨後查看正確答案，大腦對該知識的記憶反而更加刻骨銘心',
+            '測驗創造了極佳的「期望困難」，徹底粉碎眼睛閱讀時的虛假流暢度',
+            '將測驗日常化、遊戲化，消除對考試的恐懼心理'
+        ],
+        applicationScenario: '每日自我小測 5 分鐘、程式碼挑戰題刷題、同行互問互考',
+        antiPattern: '非要把整本書「全部看熟了」才肯去做第一道題，結果永遠不敢開始',
+        sourceBook: 'S4-84 《超牢記憶法》',
+        icon: 'Sparkles'
+    },
+    {
+        id: 'ultradian_rhythm',
+        name: { zh: '超晝夜 90 分鐘人體節律', en: 'Ultradian 90-Min Rhythm' },
+        category: '腦科學',
+        tag: '生理節拍',
+        formula: '90 分鐘專注波峰 (高度代謝消耗) ➔ 15 分鐘無螢幕波谷 (修復與突觸整合)',
+        description: {
+            zh: '人體大腦與神經系統在白天以約 90-120 分鐘為一週期起伏。在波峰全力以赴，在波谷果斷休息，才能維持整天的高能量續航。',
+            en: 'Human alertness follows biological 90-minute ultradian rhythms; synchronizing focus sprints avoids cognitive burnout.'
+        },
+        deepPrinciples: [
+            '強行對抗波谷疲勞信號會導致皮質醇異常升高，損害海馬迴神經元',
+            '發散模式的休息必須杜絕手機社交媒體等高頻多巴胺干擾',
+            '依循生理波段工作，效率比平均用力高出 2-3 倍'
+        ],
+        applicationScenario: '日常深度工作排程、高階寫作衝刺、重要考試時間管理',
+        antiPattern: '連續伏案工作 4 小時不喝水不起身，下午大腦徹底當機萎靡',
+        sourceBook: 'S4-28 《大腦的秘密》',
+        icon: 'Clock'
+    },
+    {
+        id: 'antifragile_learning',
+        name: { zh: '反脆弱認知學習法', en: 'Antifragile Learning' },
+        category: '學習哲學',
+        tag: '越挫越強',
+        formula: '擾動與反例衝擊 ➔ 打碎脆弱教條 ➔ 結構升級 ➔ 收穫更大韌性與智慧',
+        description: {
+            zh: '脆弱的知識害怕反例與新情況；反脆弱的知識體系則能從隨機性、阻力、爭議與錯誤中汲取能量，使自身認知骨架越發剛健。',
+            en: 'Antifragile intellect gains from disorder, using anomalies and tough contradictions to expand schema robustness.'
+        },
+        deepPrinciples: [
+            '主動尋找能推翻自己既有模型的極端邊界反例 (Stress Testing)',
+            '槓鈴策略：一方面牢牢錨定永恆經典（底層不變的 80%），另一方面大膽嘗試最前沿的瘋狂探索（高變異的 20%）',
+            '不犯毀滅性錯誤的前提下，小錯誤犯得越多，認知進化越快'
+        ],
+        applicationScenario: '新商業模式探索、跨界綜合研究、極端情境抗壓推演',
+        antiPattern: '構築自圓其說的封閉認知套子，一旦遇到真實世界反例便徹底崩塌',
+        sourceBook: 'S1-37 《黑天鵝》',
+        icon: 'Shield'
     }
 ];
 
-// 個人學習模式自測診斷問卷 (Interactive Diagnostic Assessment - Enhanced)
+// 12 大致命認知偏誤與科學破局矩陣圖鑑 (Cognitive Bias Codex & Antidotes)
+export const COGNITIVE_BIAS_CODEX = [
+    {
+        id: 'sunk_cost',
+        name: { zh: '沉沒成本謬誤', en: 'Sunk Cost Fallacy' },
+        category: '決策偏誤',
+        severity: '極高',
+        tag: '及時停損',
+        evolutionaryRoot: {
+            zh: '遠古採集狩獵時期食物匱乏，大腦演化出強烈的「不可浪費任何已投入資源」的生理防衛本能。',
+            en: 'Scarcity in ancestral environments conditioned the brain to resist writing off past resource expenditures.'
+        },
+        trapScenario: {
+            zh: '明知一本書寫得冗長乏味毫無新知，只因花了 450 元買下，便強迫自己硬著頭皮看完 400 頁；或堅持在不合適的專案上繼續浪費數月青春。',
+            en: 'Finishing a terrible book simply because you bought it, or clinging to a failing project due to past sunk time.'
+        },
+        antidoteProtocol: {
+            zh: '「歸零停損法」：閉上雙眼自問：「假若此時此刻我手上沒有這本書/這項專案，我願意在今天掏出時間或金錢重新買它嗎？」若答案為否，立刻清空離場。',
+            en: 'Zero-Base Audit: Ask "If I did not own this today, would I invest fresh time/capital to acquire it?" If no, exit immediately.'
+        },
+        mentalModelLink: '逆向思維、機會成本',
+        sourceBook: 'S1-16 《反直覺思考》',
+        icon: 'AlertTriangle'
+    },
+    {
+        id: 'confirmation_bias',
+        name: { zh: '確認偏誤', en: 'Confirmation Bias' },
+        category: '評估偏誤',
+        severity: '極高',
+        tag: '兼聽求真',
+        evolutionaryRoot: {
+            zh: '人類部落為維護集體認同與心智穩定，大腦本能地偏愛能證實既有信念的資訊，對矛盾證據視而不見。',
+            en: 'Cognitive conservation and tribal identity drive the brain to favor supportive data and reject conflicting facts.'
+        },
+        trapScenario: {
+            zh: '認定某個學習方法最有效，便只在社群上搜尋吹捧該方法的文章，並把所有反面研究批評斥責為惡意抹黑。',
+            en: 'Searching only for affirming articles while dismissing verified counter-studies as malicious propaganda.'
+        },
+        antidoteProtocol: {
+            zh: '「紅隊對抗思維 (Red Teaming)」：每次提出一個重大判斷，強迫自己扮演極端反方，列出 3 條能徹底推翻自己結論的鐵證，直到能比對手更精彩地陳述反方觀點。',
+            en: 'Red Teaming: Rigorously steel-man the strongest 3 counter-arguments against your own thesis.'
+        },
+        mentalModelLink: '科學家心態、貝氏更新',
+        sourceBook: 'S3-12 《逆思維》',
+        icon: 'Shuffle'
+    },
+    {
+        id: 'anchoring',
+        name: { zh: '錨定效應', en: 'Anchoring Effect' },
+        category: '決策偏誤',
+        severity: '高',
+        tag: '重設基準',
+        evolutionaryRoot: {
+            zh: '在缺乏足夠參照資訊時，大腦系統 1 自動抓住最先接收到的數字作為定海神針，以節省認知運算能耗。',
+            en: 'System 1 automatically anchors on the first available metric to economize computational energy.'
+        },
+        trapScenario: {
+            zh: '看到一件原本標價 10,000 元的課程打三折特價 3,000 元，大腦便產生「現賺 7,000 元」的虛假超值感，忽視了課程本身是否值 3,000 元。',
+            en: 'Buying a course on sale for $300 because it was originally anchored at $1,000, ignoring intrinsic value.'
+        },
+        antidoteProtocol: {
+            zh: '「第一性原理解構定價」：忽視對方拋出的初始錨點，將標的拆解為原子構成要素（時間成本、原料、交付物價值），自下而上演繹客觀真實公允價值。',
+            en: 'De-anchor from first principles: value components from ground truth rather than relative discounts.'
+        },
+        mentalModelLink: '第一性原理',
+        sourceBook: 'S1-81 《快思慢想》',
+        icon: 'Layers'
+    },
+    {
+        id: 'availability',
+        name: { zh: '可得性啟發偏差', en: 'Availability Heuristic' },
+        category: '評估偏誤',
+        severity: '高',
+        tag: '統計理性',
+        evolutionaryRoot: {
+            zh: '記憶中生動、恐怖或具備強烈情緒衝擊的事件，在神經迴路中更容易被快速提取，大腦誤將「容易想起」等同於「高頻發生」。',
+            en: 'Emotionally vivid memories surface rapidly; the brain confuses ease of recall with statistical likelihood.'
+        },
+        trapScenario: {
+            zh: '剛在新聞上看到飛機失事或某位大學輟學者創業成百億巨富，便認定坐飛機極端危險，或認為輟學創業成功率極高。',
+            en: 'Assuming plane crashes are frequent or college dropouts regularly become billionaires based on sensational media.'
+        },
+        antidoteProtocol: {
+            zh: '「客觀基礎比率錨定 (Base Rate Recall)」：遇到任何生動個案時，強制查詢整體母體的統計大數概率（Base Rate），以客觀機率取代主觀想像。',
+            en: 'Consult actuarial base rates and sample distributions before trusting vivid personal anecdotes.'
+        },
+        mentalModelLink: '二階思維、貝氏推論',
+        sourceBook: 'S1-16 《反直覺思考》',
+        icon: 'Activity'
+    },
+    {
+        id: 'survivorship',
+        name: { zh: '倖存者偏差', en: 'Survivorship Bias' },
+        category: '評估偏誤',
+        severity: '極高',
+        tag: '看見墓地',
+        evolutionaryRoot: {
+            zh: '沉默的失敗者往往已被淘汰退場或無法發聲，大腦只能觀察到鎂光燈下的少數成功倖存個體。',
+            en: 'Failures are silenced or erased from view, leaving only conspicuous winners for observation.'
+        },
+        trapScenario: {
+            zh: '只研究成功企業家每天早上 4 點起床、冥想晨跑，就斷定「4 點起床是成功的秘訣」，完全無視了數百萬同樣 4 點起床但依然貧困破產的人。',
+            en: 'Attributing success to 4 AM wake-ups while ignoring the silent graveyard of bankrupt early risers.'
+        },
+        antidoteProtocol: {
+            zh: '「檢視沉默的公墓 (Graveyard Audit)」：研究任何成功經驗前，先徹底調查同一時期採取相同策略但慘遭失敗的樣本群體，辨識哪些是運氣噪音、哪些才是真實規律。',
+            en: 'Audit the graveyard: study failed ventures who adopted identical methods to isolate luck from causation.'
+        },
+        mentalModelLink: '逆向思維、反脆弱',
+        sourceBook: 'S1-37 《黑天鵝》',
+        icon: 'Shield'
+    },
+    {
+        id: 'planning_fallacy',
+        name: { zh: '規劃謬誤', en: 'Planning Fallacy' },
+        category: '自我感知',
+        severity: '高',
+        tag: '預留邊界',
+        evolutionaryRoot: {
+            zh: '樂觀偏誤（Optimism Bias）為早期人類提供冒險探索的驅動力，但會讓人嚴重低估未來的突發阻力與摩擦時間。',
+            en: 'Evolutionary optimism spurring exploration causes systemic underestimation of friction and delay.'
+        },
+        trapScenario: {
+            zh: '自信地認為「這本書我兩天就能讀完精通、這個軟體系統一週就能上線」，結果實際花費 4 倍時間依然進展緩慢。',
+            en: 'Projecting mastery in 2 days or shipping code in a week, only to take 4x longer under real-world friction.'
+        },
+        antidoteProtocol: {
+            zh: '「霍夫施塔特定律與安全邊際乘數」：估算任務時間時，自動乘以 2.5 倍係數，並採用「外部視角（參考過去同類任務平均耗時）」而非「內部樂觀視角」。',
+            en: 'Apply a 2.5x safety multiplier and adopt an external reference class forecast.'
+        },
+        mentalModelLink: '帕累托 80/20、刻意練習',
+        sourceBook: 'S1-81 《快思慢想》',
+        icon: 'Clock'
+    },
+    {
+        id: 'dunning_kruger_bias',
+        name: { zh: '達克效應愚昧山丘', en: 'Dunning-Kruger Effect' },
+        category: '自我感知',
+        severity: '極高',
+        tag: '保持敬畏',
+        evolutionaryRoot: {
+            zh: '缺乏某領域的專業能力本身，會同時剝奪個人精準評估自身水準與缺陷的元認知監控能力。',
+            en: 'Incompetence in a domain robs individuals of the metacognitive capacity to recognize deficiency.'
+        },
+        trapScenario: {
+            zh: '剛讀了一篇十幾分鐘的醫學或經濟學科普，就自封行家，在社群上高談闊論、反駁該領域具備數十年深厚積累的專家學者。',
+            en: 'Reading a short explainer and arrogantly lecturing tenured specialists on their subject.'
+        },
+        antidoteProtocol: {
+            zh: '「行家基準壓力測試」：當感覺某門學問「太簡單了、全懂了」時，立刻去做該領域國際標準認證試卷或閱讀頂級同行評審論文，讓現實難度給予清醒校準。',
+            en: 'Benchmark against rigorous external exam standards or professional peer review to reveal blind spots.'
+        },
+        mentalModelLink: '達克效應、元認知',
+        sourceBook: 'S3-12 《逆思維》',
+        icon: 'Compass'
+    },
+    {
+        id: 'framing_effect',
+        name: { zh: '框架效應', en: 'Framing Effect' },
+        category: '決策偏誤',
+        severity: '中',
+        tag: '重構視角',
+        evolutionaryRoot: {
+            zh: '大腦對「獲得」與「損失」的語言修辭觸發不同的情緒迴路，同一客觀事實會因敘述方式不同而產生截然相反的決策。',
+            en: 'Linguistic framing toggles disparate emotional circuits, reversing choices without altering underlying facts.'
+        },
+        trapScenario: {
+            zh: '醫生說「手術存活率高達 90%」時病人欣然接受；若說「手術有 10% 的死亡風險」時病人驚恐拒絕，即便客觀概率完全一致。',
+            en: 'Accepting surgery described as "90% survival rate" but rejecting it when framed as "10% mortality risk".'
+        },
+        antidoteProtocol: {
+            zh: '「雙向框架對照翻轉 (Frame Flipping)」：做重大抉擇時，強制用對立框架重新描述情境（如將「每天花 1 小時學習」翻轉為「每天浪費 1 小時看廢片等於一年損失 365 小時」）。',
+            en: 'Frame flipping: Invert loss and gain descriptions to isolate underlying objective numbers.'
+        },
+        mentalModelLink: '逆向思維、雙系統思維',
+        sourceBook: 'S1-16 《反直覺思考》',
+        icon: 'Shuffle'
+    },
+    {
+        id: 'spotlight_effect',
+        name: { zh: '聚光燈效應', en: 'Spotlight Effect' },
+        category: '自我感知',
+        severity: '中',
+        tag: '放下包袱',
+        evolutionaryRoot: {
+            zh: '人類以自我為宇宙中心的認知模式，導致個體極度高估他人對自己外貌、口誤或微小過失的關注程度。',
+            en: 'Egocentric cognitive bias leads individuals to drastically overestimate others\' scrutiny of their actions.'
+        },
+        trapScenario: {
+            zh: '因為在讀書會或公司會議上講錯了一句話，便整整自責失眠一個月，甚至從此害怕公開發言與對外輸出。',
+            en: 'Dwelling on a minor verbal stumble in public for weeks, paralyzed from speaking again.'
+        },
+        antidoteProtocol: {
+            zh: '「眾人皆在關注自己定律」：深切理解每個人都在各自忙著擔心自己的形象。你的失誤在別人腦海中停留不會超過 3 秒鐘。大膽公開輸出與犯錯！',
+            en: 'Realize that everyone else is occupied worrying about their own spotlight. Ship work boldly.'
+        },
+        mentalModelLink: '成長型心態、費曼學習法',
+        sourceBook: 'S1-25 《被討厭的勇氣》',
+        icon: 'Sparkles'
+    },
+    {
+        id: 'hindsight_bias',
+        name: { zh: '後見之明偏差 (馬後砲)', en: 'Hindsight Bias' },
+        category: '評估偏誤',
+        severity: '高',
+        tag: '決策日記',
+        evolutionaryRoot: {
+            zh: '大腦在獲知最終結果後，會自動重構記憶中的因果推論路徑，產生「我早就料到了」的宿命論假象。',
+            en: 'Post-outcome memory reconstruction creates the illusion that the result was obvious and inevitable.'
+        },
+        trapScenario: {
+            zh: '某項投資大獲全勝後，誤以為自己最初的邏輯神機妙算，將隨機運氣當作個人實力，在下次下注時盲目梭哈招致滅頂之災。',
+            en: 'Attributing lucky outcomes to personal predictive genius, breeding reckless overconfidence.'
+        },
+        antidoteProtocol: {
+            zh: '「事前決策沙盤日誌 (Decision Journal)」：在做重大決策前，用紙上記錄當時獲知的所有資訊、推論邏輯與信心概率；事後覆盤時比對紙面記錄，防範記憶自我美化。',
+            en: 'Keep a decision journal: document priors, logic, and probabilities before outcomes are known.'
+        },
+        mentalModelLink: '貝氏更新、元認知',
+        sourceBook: 'S1-08 《原則》',
+        icon: 'Repeat'
+    },
+    {
+        id: 'loss_aversion',
+        name: { zh: '損失厭惡與反射效應', en: 'Loss Aversion & Reflection' },
+        category: '決策偏誤',
+        severity: '極高',
+        tag: '非對稱收益',
+        evolutionaryRoot: {
+            zh: '康納曼諾貝爾獎實證：損失 100 元帶來的心理劇痛，需要賺取 200-250 元的快感才能勉強抹平。',
+            en: 'Prospect theory proves pain from losses is psychologically 2-2.5x more intense than equal gains.'
+        },
+        trapScenario: {
+            zh: '股票或事業出現 5% 輕微利潤就急忙賣出落袋為安，而遇到虧損 50% 時卻死抱不放甚至盲目加碼攤平，截斷利潤、放大虧損。',
+            en: 'Selling winners early for minor profits while bag-holding deep losers in desperate hope of break-even.'
+        },
+        antidoteProtocol: {
+            zh: '「不對稱風險收益比 (Asymmetric Payoff) 規則」：建立紀律系統：下行風險設定硬性停損（如 8%），上行空間則留給長期複利飛輪奔跑。',
+            en: 'Asymmetric Payoff Protocol: Cap downside with strict mechanical stops; let winners compound.'
+        },
+        mentalModelLink: '非對稱風險、心智模型格柵',
+        sourceBook: 'S1-01 《巨人思維》',
+        icon: 'Flame'
+    },
+    {
+        id: 'fundamental_attribution',
+        name: { zh: '基本歸因謬誤', en: 'Fundamental Attribution Error' },
+        category: '評估偏誤',
+        severity: '中',
+        tag: '看清結構',
+        evolutionaryRoot: {
+            zh: '大腦在評判他人時，傾向歸咎於個人性格或道德缺陷；評判自己時，卻傾向歸咎於不可抗力的外部環境。',
+            en: 'Overattributing others\' actions to internal character while blaming one\'s own on external circumstance.'
+        },
+        trapScenario: {
+            zh: '同事遲到或犯錯時，立刻斷定他「懶惰、不負責任」；自己遲到時，卻辯解「今天路上塞車太嚴重，都是天氣害的」。',
+            en: 'Labeling tardy colleagues as lazy, while excusing personal tardiness on unexpected traffic.'
+        },
+        antidoteProtocol: {
+            zh: '「系統結構歸因優先法則 (Systems Attribution)」：每當想指責他人性格時，先問：「是系統中的何種誘因結構、資訊延遲或環境阻力，誘發了這個結果？」從制度面優化而非人格攻擊。',
+            en: 'Search for systemic incentives, latency, or environmental constraints before judging character.'
+        },
+        mentalModelLink: '系統思考、非暴力溝通',
+        sourceBook: 'VS-17 《系統思考》',
+        icon: 'Network'
+    }
+];
+
+// 個人學習模式自測診斷問卷 (7 維度全面升級版)
 export const LEARNING_DIAGNOSTICS_QUESTIONS = [
     {
         id: 'q1',
@@ -674,17 +1268,17 @@ export const LEARNING_DIAGNOSTICS_QUESTIONS = [
             {
                 text: { zh: '死嗑到底，強迫自己坐在螢幕前繼續盯著看，直到想出來為止。', en: 'Force myself to sit and grind until a breakthrough happens.' },
                 score: 1,
-                feedback: { zh: '【低分警示】陷入前額葉專注模式的「死鎖循環」。過度疲勞會阻斷大腦神經突觸的靈活跳躍，缺乏發散模式的介入。', en: 'Trapped in focused mode lockup without diffuse recovery, depleting prefrontal resources.' }
+                feedback: { zh: '【低分警示】陷入前額葉專注模式的「思維定勢死鎖」。過度疲勞會阻斷大腦神經突觸的靈活跳躍，缺乏發散模式的及時介入。', en: 'Trapped in focused mode lockup without diffuse recovery, depleting prefrontal resources.' }
             },
             {
                 text: { zh: '滑手機看社交媒體短影音放鬆，但往往一滑就是一小時，回來時大腦更加昏沉。', en: 'Scroll social media to relax, but end up more cognitively depleted.' },
                 score: 2,
-                feedback: { zh: '【中分警示】高頻短影音是超量多巴胺刺激，不僅不是真正的大腦休息，反而搶佔工作記憶並增加認知混亂。', en: 'Social media adds high-frequency cognitive noise rather than true restorative neural rest.' }
+                feedback: { zh: '【中分警示】高頻短影音是超量外在認知負荷，不僅不是真正的大腦休息，反而搶佔工作記憶並加劇多巴胺耐受。', en: 'Social media adds high-frequency cognitive noise rather than true restorative neural rest.' }
             },
             {
-                text: { zh: '果斷起身喝杯水，或在無螢幕環境下散步放空 10 分鐘；往往在洗手、散步或小憩時靈感自然浮現。', en: 'Take a screen-free walk or drink water; breakthroughs often surface during wandering.' },
+                text: { zh: '果斷起身喝杯水，或在無螢幕環境下散步放空 10-15 分鐘；往往在洗手、散步或小憩時靈感自然浮現。', en: 'Take a screen-free walk or drink water; breakthroughs often surface during wandering.' },
                 score: 4,
-                feedback: { zh: '【高分典範】卓越的大腦節奏大師！懂得自如切換專注模式與預設模式網絡（DMN），運用全腦神經跳躍催生頓悟。', en: 'Mastery of focused-diffuse switching, leveraging the default mode network to synthesize subconscious connections.' }
+                feedback: { zh: '【高分典範】卓越的大腦節奏大師！懂得自如切換專注模式與預設模式網絡（DMN），運用全腦神經跳躍催生尤里卡頓悟。', en: 'Mastery of focused-diffuse switching, leveraging the default mode network to synthesize subconscious connections.' }
             }
         ]
     },
@@ -705,7 +1299,7 @@ export const LEARNING_DIAGNOSTICS_QUESTIONS = [
             {
                 text: { zh: '整理精美的章節筆記，把作者的原話與架構逐字摘抄在漂亮的筆記本中。', en: 'Transcribe key paragraphs neatly into an aesthetic notebook.' },
                 score: 2,
-                feedback: { zh: '【中分提示】單純謄抄是低認知負荷的體力勞動。缺乏主動思考與重構，對長期記憶突觸強化的效果十分有限。', en: 'Verbatim copying offers minimal cognitive friction needed for neuroplastic retention.' }
+                feedback: { zh: '【中分提示】單純謄抄是低認知負荷的體力勞動。缺乏主動重構與費力提取，對長期記憶突觸強化的效果十分有限。', en: 'Verbatim copying offers minimal cognitive friction needed for neuroplastic retention.' }
             },
             {
                 text: { zh: '合上書本，在一張白紙上或閃卡中憑記憶默寫核心架構，並嘗試自問自答、解釋因果邏輯。', en: 'Close the book, recall core schemas on a blank page, and self-test.' },
@@ -791,10 +1385,62 @@ export const LEARNING_DIAGNOSTICS_QUESTIONS = [
                 feedback: { zh: '【高分典範】以輸出倒逼輸入的終身大師！完美踐行 3:7 黃金法則與費曼心法，知識轉化率高達 90% 以上，學習複利最高！', en: 'Master of the 3:7 output golden ratio. Exponential compounding via deliberate delivery and peer teaching!' }
             }
         ]
+    },
+    {
+        id: 'q6',
+        dimension: 'mental_models',
+        dimensionName: { zh: '心智模型格柵與跨界遷移', en: 'Latticework & Mental Models' },
+        question: {
+            zh: '面對工作或生活中的未知難題，你如何調動腦中的知識儲備？',
+            en: 'How do you deploy your mental knowledge base when confronting novel challenges?'
+        },
+        options: [
+            {
+                text: { zh: '就事論事，遇到什麼問題就抓瞎亂試，沒有固定的思考工具或模型概念。', en: 'Ad-hoc guessing without systematic models or framework anchors.' },
+                score: 1,
+                feedback: { zh: '【低分警示】經驗主義碎片化，每次面臨新難題都如同從零重新造輪子，耗能極大且成功率不可控。', en: 'Fragmented trial and error without structural heuristics or transferable principles.' }
+            },
+            {
+                text: { zh: '習慣用自己最熟悉的單一本行專業知識去套用所有情境（如工程師只看技術、業務只看話術）。', en: 'Apply a single hammer from my core domain to every problem.' },
+                score: 2,
+                feedback: { zh: '【中分提示】查理·蒙格所謂「拿鐵鎚的人看什麼都像釘子」。需刻意補充物理、生物、心理等基礎學科模型。', en: 'Vulnerable to the man-with-a-hammer bias; enrich mental lattices with physics, biology, and economics.' }
+            },
+            {
+                text: { zh: '調用多元思維模型格柵（如逆向思考、臨界質量、生態位、誘因機制），從多維度交叉審視。', en: 'Deploy Munger multidisciplinary lattices to triangulate reality across varied models.' },
+                score: 4,
+                feedback: { zh: '【高分典範】蒙格式格柵思維大師！能跨越學科壁壘，洞察事物背後的同構本質，決策精準度超群！', en: 'Exemplary polymath thinker. Triangulates truth across multidisciplinary first principles.' }
+            }
+        ]
+    },
+    {
+        id: 'q7',
+        dimension: 'metacognition',
+        dimensionName: { zh: '元認知審計與客觀反省', en: 'Metacognition & Bias Audit' },
+        question: {
+            zh: '當你的核心判斷被客觀事實或他人提出有力反證無情打臉時，你的自然心態是？',
+            en: 'When your core prediction is disproven by verified reality, how do you respond?'
+        },
+        options: [
+            {
+                text: { zh: '感到自尊心嚴重受挫，極力尋找藉口辯解、質疑對方動機，甚至惱羞成怒。', en: 'Feel deeply defensive, making excuses and questioning the other person\'s motive.' },
+                score: 1,
+                feedback: { zh: '【低分警示】將「觀點」與「個人身分自尊」高度綁定，屬於傳教士或檢察官心態，嚴重阻礙認知升級。', en: 'Ego attachment trap. Confusing beliefs with personal identity blocks intellectual growth.' }
+            },
+            {
+                text: { zh: '心裡不太舒服，雖然表面接受，但私下裡依然不願意重新審視自己最初的推論邏輯。', en: 'Grudgingly accept on the surface, but avoid auditing the flawed logical reasoning.' },
+                score: 2,
+                feedback: { zh: '【中分提示】具備基本的理性認錯態度，但缺乏深入挖掘先驗謬誤的元認知審計工序，未來仍容易在同類盲點跌倒。', en: 'Passive acceptance without deep causal pre-mortem audit to update root priors.' }
+            },
+            {
+                text: { zh: '「太棒了！我又發現了自己的盲區！」像科學家一樣欣喜若狂，立刻按照貝氏法則更新自己的認知信念。', en: '"Fantastic! Another blind spot uncovered!" Excitedly update priors like a true scientist.' },
+                score: 4,
+                feedback: { zh: '【高分典範】頂級科學家心態！深諳亞當·格蘭特《逆思維》精髓，將反證視為免費的大腦補丁，終身處於指數進化之中！', en: 'Supreme scientist mindset. Treats errors as the highest-grade raw fuel for belief calibration.' }
+            }
+        ]
     }
 ];
 
-// 六大認知維度全景對照與科學破局矩陣表 (Cognitive Dimensions Comparison Matrix)
+// 六大認知維度全景對照與科學破局矩陣表 (Master Comparative Matrix Table)
 export const LEARNING_COMPARISON_MATRIX = [
     {
         id: 'neuroscience',
@@ -819,19 +1465,19 @@ export const LEARNING_COMPARISON_MATRIX = [
         seminalBook: '《超牢記憶法》[S4-84]'
     },
     {
-        id: 'focus_flow',
-        name: { zh: '03 專注力管理與心流通道', en: 'Focus, Attention & Flow' },
-        organ: { zh: '多巴胺獎賞迴路 / 去甲腎上腺素聚焦軸', en: 'Dopamine & Norepinephrine axes' },
+        id: 'mindset',
+        name: { zh: '03 成長心態與內在驅動', en: 'Growth Mindset & Inner Drive' },
+        organ: { zh: '多巴胺獎賞迴路 / 腹側紋狀體 / 杏仁核調節', en: 'Dopamine & Norepinephrine axes' },
         mechanism: { zh: '挑戰與技能動態平衡、耶基斯-多德森倒U曲線', en: 'Yerkes-Dodson Arousal, +4% stretch challenge' },
-        trap: { zh: '多工並行切換、工作記憶頻寬被手機雜訊掠奪', en: 'Multitasking fragmentation, context switching' },
-        breakthrough: { zh: '極度專注番茄鐘、製造無通知防干擾修道院環境', en: 'Deep focus timeblocks, digital monastery environment' },
-        mentalModel: { zh: '心流通道 (Flow)、認知負荷理論', en: 'The Flow Channel, Cognitive Bandwidth' },
+        trap: { zh: '固定型逃避卡關、在舒適圈自我感動', en: 'Fixed mindset avoidance, comfort zone plateaus' },
+        breakthrough: { zh: '習慣堆疊兩分鐘啟動、5% 邊界微技能攻堅', en: 'Habit stacking 2-min rule, 5% stretch drilling' },
+        mentalModel: { zh: '心流通道 (Flow)、原子習慣四步迴路', en: 'The Flow Channel, Atomic Habit Loop' },
         multiplier: '3.8x',
-        seminalBook: '《心流》[S1-41]'
+        seminalBook: '《原子習慣》[S2-11]'
     },
     {
         id: 'mental_models',
-        name: { zh: '04 思維模型與認知格柵', en: 'Mental Models & Latticework' },
+        name: { zh: '04 學習哲學與心智模型', en: 'Mental Models & Latticework' },
         organ: { zh: '全腦跨聯想神經迴路 / 聯覺網絡', en: 'Inter-hemispheric semantic associative web' },
         mechanism: { zh: '跨學科同構性識別、高階基模編碼', en: 'Isomorphism recognition, high-order schema' },
         trap: { zh: '拿著鐵鎚找釘子 (單一學科偏見)、盲從表象類比', en: 'Man with a hammer bias, surface analogies' },
@@ -841,24 +1487,24 @@ export const LEARNING_COMPARISON_MATRIX = [
         seminalBook: '《窮查理的普通常識》[S1-38]'
     },
     {
-        id: 'metacognition',
-        name: { zh: '05 後設認知與自我審計', en: 'Metacognition & Growth Mindset' },
+        id: 'underlying_logic',
+        name: { zh: '05 底層邏輯與系統思考', en: 'Underlying Logic & Systems' },
         organ: { zh: '前額葉背外側皮質 (DLPFC) 監控中心', en: 'Dorsolateral Prefrontal Cortex (DLPFC)' },
         mechanism: { zh: '思考自己的思考 (Thinking about Thinking)、誤差修正', en: 'Self-monitoring, Bayesian prior updating' },
-        trap: { zh: '達克效應 (不知自己無知)、固定型心態逃避卡點', en: 'Dunning-Kruger trap, fixed mindset avoidance' },
-        breakthrough: { zh: '認知審計自省日記、主動擁抱錯誤信號與行家無情反饋', en: 'Cognitive audit journaling & deliberate error logs' },
-        mentalModel: { zh: '達克效應、成長型心態、貝氏更新', en: 'Dunning-Kruger, Growth Mindset, Bayesian Update' },
-        multiplier: '4.0x',
-        seminalBook: '《逆思維》[S3-12]'
+        trap: { zh: '達克效應愚昧山丘、頭痛醫頭症狀解', en: 'Dunning-Kruger trap, symptom band-aids' },
+        breakthrough: { zh: '5-Why 本質回溯、二階連鎖推演、因果迴路槓桿點', en: '5-Why root search, second-order cascade, leverage points' },
+        mentalModel: { zh: '第一性原理、系統動力學、貝氏更新', en: 'First Principles, Systems Dynamics, Bayesian' },
+        multiplier: '4.8x',
+        seminalBook: '《底層邏輯 I》[S1-02]'
     },
     {
-        id: 'deliberate_practice',
-        name: { zh: '06 刻意練習與閉環輸出', en: 'Deliberate Practice & Output' },
+        id: 'action_systems',
+        name: { zh: '06 全閉環實踐學習系統', en: 'Closed-Loop Actionable Systems' },
         organ: { zh: '運動皮質 / 小腦 / 神經突觸髓鞘封裝', en: 'Motor Cortex / Cerebellum / Myelin Sheathing' },
         mechanism: { zh: '心理表徵精準修復、輸學合一以教代學', en: 'Mental representation calibration, Feynman loops' },
         trap: { zh: '只進不出「資訊囤積症」、低水平無效重複 (天花板)', en: 'Information hoarding, automated plateaus' },
         breakthrough: { zh: '3:7 輸學黃金比例、費曼白話外行教學、微技能邊界攻堅', en: '3:7 Output ratio, Feynman teaching, micro-skills' },
-        mentalModel: { zh: '費曼學習法、原子習慣迴路、刻意練習', en: 'Feynman Technique, Habit Loop, 10,000h Rule' },
+        mentalModel: { zh: '費曼學習法、第二大腦 CODE、超速學習 9 原則', en: 'Feynman Technique, CODE Framework, Ultralearning' },
         multiplier: '6.2x',
         seminalBook: '《刻意練習》[S1-10]'
     }
@@ -903,4 +1549,3 @@ export const SCIENTIFIC_READING_FRAMEWORK = [
         ]
     }
 ];
-

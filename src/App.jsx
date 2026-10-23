@@ -17,6 +17,7 @@ import NotFound from './pages/NotFound';
 import RandomDiscoveryModal from './components/RandomDiscoveryModal';
 import DailyCapsuleModal from './components/DailyCapsuleModal';
 import LevelUpModal from './components/LevelUpModal';
+import ReadingSettingsModal from './components/ReadingSettingsModal';
 import GlobalCommandPalette from './components/GlobalCommandPalette';
 import DeepFlowTimerModal from './components/DeepFlowTimerModal';
 import { useReadingSettings } from './context/ReadingSettingsContext';
