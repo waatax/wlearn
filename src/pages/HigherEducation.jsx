@@ -82,7 +82,7 @@ export default function HigherEducation() {
                                     <Link key={d.id} to={`/higher-education/${d.id}`} className="he-chip is-strong">{name(d)}</Link>
                                 ))}
                                 {hits.subjects.map(s => (
-                                    <Link key={s.id} to={`/higher-education/${s.dept.id}#${s.id}`} className="he-chip">
+                                    <Link key={s.id} to={`/higher-education/${s.dept.id}/${s.id}`} className="he-chip">
                                         {name(s)}<small>{name(s.dept)}</small>
                                     </Link>
                                 ))}

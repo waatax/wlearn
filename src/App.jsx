@@ -27,6 +27,7 @@ const AuthorDetail = lazy(() => import('./pages/AuthorDetail'));
 const LearningScience = lazy(() => import('./pages/LearningScience'));
 const HigherEducation = lazy(() => import('./pages/HigherEducation'));
 const HigherEducationDept = lazy(() => import('./pages/HigherEducationDept'));
+const HigherEducationSubject = lazy(() => import('./pages/HigherEducationSubject'));
 const schoolPage = (name) => lazy(() => import('./pages/HigherEducationSchools').then(m => ({ default: m[name] })));
 const SchoolList = schoolPage('SchoolList');
 const SchoolDetail = schoolPage('SchoolDetail');
@@ -45,6 +46,7 @@ function AppContent() {
         <Route path="/higher-education/schools/:schoolId" element={<SchoolDetail />} />
         <Route path="/higher-education/saved" element={<SavedCourses />} />
         <Route path="/higher-education/:deptId" element={<HigherEducationDept />} />
+        <Route path="/higher-education/:deptId/:subjectId" element={<HigherEducationSubject />} />
         <Route path="/library" element={<Library />} />
         <Route path="/learning-science" element={<LearningScience />} />
         <Route path="/framework" element={<LearningScience />} />

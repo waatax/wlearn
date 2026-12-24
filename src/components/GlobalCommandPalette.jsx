@@ -97,7 +97,7 @@ export default function GlobalCommandPalette({ isOpen, onOpen, onClose }) {
         const zhName = language === 'zh';
         DEPARTMENTS.flatMap(dept => [
             { item: dept, path: `/higher-education/${dept.id}`, sub: '' },
-            ...dept.subjects.map(s => ({ item: s, path: `/higher-education/${dept.id}#${s.id}`, sub: zhName ? dept.zh : dept.en })),
+            ...dept.subjects.map(s => ({ item: s, path: `/higher-education/${dept.id}/${s.id}`, sub: zhName ? dept.zh : dept.en })),
         ]).filter(({ item }) => `${item.zh} ${item.en}`.toLowerCase().includes(q)).slice(0, 6).forEach(({ item, path, sub }) => {
             items.push({
                 title: zhName ? item.zh : item.en,

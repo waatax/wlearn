@@ -12,7 +12,7 @@ const YEARS = [
 ];
 
 // 修課地圖：把本系科目與外系基礎科目依典型年級排成一條學習路線
-export default function StudyMap({ dept, map, onPick }) {
+export default function StudyMap({ dept, map }) {
     const { language } = useLanguage();
     const zh = language === 'zh';
     const name = (x) => (zh ? x.zh : x.en);
@@ -42,14 +42,14 @@ export default function StudyMap({ dept, map, onPick }) {
                             {c.items.map(s => (
                                 <li key={s.id}>
                                     {s.external ? (
-                                        <Link to={`/higher-education/${s.dept.id}#${s.id}`} className="he-map__item is-external">
+                                        <Link to={`/higher-education/${s.dept.id}/${s.id}`} className="he-map__item is-external">
                                             {name(s)}<small>{name(s.dept)}</small>
                                         </Link>
                                     ) : (
-                                        <a href={`#${s.id}`} className="he-map__item" onClick={e => { e.preventDefault(); onPick(s.id); }}>
+                                        <Link to={`/higher-education/${dept.id}/${s.id}`} className="he-map__item">
                                             {name(s)}
                                             {s.req > 0 && <small>{zh ? `${s.req} 校必修` : `required at ${s.req}`}</small>}
-                                        </a>
+                                        </Link>
                                     )}
                                 </li>
                             ))}
