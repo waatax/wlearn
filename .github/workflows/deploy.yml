@@ -32,6 +32,18 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: './dist'
+
+  # 部署獨立成一個 job：GitHub 偶爾要等幾秒才查得到剛上傳的 artifact，
+  # 分開後失敗時只需重跑部署，不會重複上傳同名 artifact。
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for artifact
+        run: sleep 15
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
