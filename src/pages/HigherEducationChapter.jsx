@@ -1,0 +1,150 @@
+import React, { useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import PageShell from '../components/higherEducation/PageShell';
+import Rich from '../components/higherEducation/Rich';
+import { LectureLink, VideoPlayer } from '../components/higherEducation/Lectures';
+import NotFound from './NotFound';
+import { SUBJECT_MAP } from '../data/higherEducation/taxonomy';
+import { SCHOOL_MAP } from '../data/higherEducation/schools';
+import { useOcwData } from '../lib/useOcwData';
+import { useUnitProgress } from '../lib/useUnitProgress';
+import { useLanguage } from '../context/LanguageContext';
+
+const PRACTICE = [['p', '作業與專題', 'Assignments'], ['e', '考試題', 'Exams']];
+
+// 一章的完整內容：概念、小節、公式、例題、常見誤解與各校影片講義
+export default function HigherEducationChapter() {
+    const { deptId, subjectId, chapter } = useParams();
+    const { language } = useLanguage();
+    const zh = language === 'zh';
+    const subject = SUBJECT_MAP[subjectId];
+    const { data, status } = useOcwData(`subjects/${subjectId}`);
+    const { done, toggle } = useUnitProgress(subjectId);
+    const at = Number(chapter) - 1;
+    const unit = data?.u[at];
+    const c = unit?.c;
+
+    useEffect(() => { window.scrollTo(0, 0); }, [chapter]);
+
+    if (subject?.dept.id !== deptId || (data && !c)) return <NotFound />;
+    const name = (x) => (zh ? x.zh : x.en);
+    const base = `/higher-education/${deptId}/${subjectId}`;
+    const finished = unit && done.includes(unit.t);
+    const videos = unit?.l.filter(l => l[4]) || [];
+    const others = unit?.l.filter(l => !l[4]) || [];
+    const practice = data ? PRACTICE.filter(([k]) => data.m[k]) : [];
+    const before = data?.u[at - 1];
+    const after = data?.u[at + 1];
+
+    return (
+        <PageShell title={unit?.t || name(subject)} crumbs={[
+            { to: '/higher-education', label: zh ? '高等教育' : 'Higher Education' },
+            { to: `/higher-education/${deptId}`, label: name(subject.dept) },
+            { to: base, label: name(subject) },
+        ]}>
+            {status === 'error' && <p className="he-notice" role="alert">{zh ? '章節內容載入失敗。請檢查網路後重新整理頁面。' : 'The chapter did not load. Check your connection and refresh.'}</p>}
+            {c && (
+                <div className="he-learn is-chapter">
+                    <nav className="he-toc" aria-label={zh ? '各章' : 'Chapters'}>
+                        {data.u.map((u, i) => (
+                            <Link key={u.t} to={`${base}/${i + 1}`} aria-current={i === at ? 'page' : undefined}>
+                                <span>{i + 1}</span>{u.t}{done.includes(u.t) && <Check size={14} aria-label={zh ? '已學完' : 'Done'} />}
+                            </Link>
+                        ))}
+                    </nav>
+                    <article className="he-learn__main he-chapter" lang="zh-Hant">
+                        <header>
+                            <p className="he-chapter__no">{zh ? `第 ${at + 1} 章，共 ${data.u.length} 章` : `Chapter ${at + 1} of ${data.u.length}`}</p>
+                            <h1>{unit.t}</h1>
+                            <p className="he-chapter__question"><Rich>{c.q}</Rich></p>
+                        </header>
+
+                        <section>
+                            {c.p.map(p => <p key={p} className="he-prose"><Rich>{p}</Rich></p>)}
+                        </section>
+
+                        <section>
+                            <h2>{zh ? '本章內容' : 'Outline'}</h2>
+                            <ol className="he-sections">
+                                {c.s.map(([title, text], i) => (
+                                    <li key={title}>
+                                        <h3><span>{at + 1}.{i + 1}</span>{title}</h3>
+                                        <p><Rich>{text}</Rich></p>
+                                    </li>
+                                ))}
+                            </ol>
+                        </section>
+
+                        {c.e.length > 0 && (
+                            <section>
+                                <h2>{zh ? '關鍵公式' : 'Key equations'}</h2>
+                                <dl className="he-formulas">
+                                    {c.e.map(([formula, note]) => <div key={formula}><dt><Rich>{formula}</Rich></dt><dd><Rich>{note}</Rich></dd></div>)}
+                                </dl>
+                            </section>
+                        )}
+
+                        {c.x.length > 0 && (
+                            <section>
+                                <h2>{zh ? '例題' : 'Worked example'}</h2>
+                                {c.x.map(([question, answer]) => (
+                                    <details key={question} className="he-example">
+                                        <summary><Rich>{question}</Rich><small>{zh ? '看解答' : 'Show answer'}</small></summary>
+                                        <p><Rich>{answer}</Rich></p>
+                                    </details>
+                                ))}
+                            </section>
+                        )}
+
+                        {c.w.length > 0 && (
+                            <section>
+                                <h2>{zh ? '常見誤解' : 'Common misconceptions'}</h2>
+                                {c.w.map(([wrong, right]) => (
+                                    <dl key={wrong} className="he-myth">
+                                        <div><dt>{zh ? '誤解' : 'Myth'}</dt><dd><Rich>{wrong}</Rich></dd></div>
+                                        <div><dt>{zh ? '實際' : 'Fact'}</dt><dd><Rich>{right}</Rich></dd></div>
+                                    </dl>
+                                ))}
+                            </section>
+                        )}
+
+                        {unit.l.length > 0 && (
+                            <section>
+                                <h2>{zh ? '看課與讀講義' : 'Lectures and notes'}</h2>
+                                {videos.length > 0 && <VideoPlayer key={unit.t} videos={videos} sources={data.x} zh={zh} />}
+                                {others.length > 0 && (
+                                    <ul className="he-lectures">
+                                        {others.map(l => <li key={l[1] + l[2]}><LectureLink lecture={l} sources={data.x} zh={zh} /></li>)}
+                                    </ul>
+                                )}
+                            </section>
+                        )}
+
+                        {practice.length > 0 && (
+                            <section>
+                                <h2>{zh ? '練習' : 'Practice'}</h2>
+                                <ul className="he-practice">
+                                    {practice.flatMap(([k, z, e]) => data.m[k].slice(0, 3).map(([source, url]) => (
+                                        <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{data.x[source][1]}</a><small>{zh ? `${SCHOOL_MAP[data.x[source][0]].short} ${z}` : `${SCHOOL_MAP[data.x[source][0]].enShort} ${e}`}</small></li>
+                                    )))}
+                                </ul>
+                            </section>
+                        )}
+
+                        <button type="button" className={`he-finish${finished ? ' is-done' : ''}`} aria-pressed={finished} onClick={() => toggle(unit.t)}>
+                            <Check size={18} aria-hidden="true" />{finished ? (zh ? '已學完這一章' : 'Chapter done') : (zh ? '標記這一章為學完' : 'Mark chapter as done')}
+                        </button>
+
+                        <nav className="he-pager" aria-label={zh ? '前後章' : 'Previous and next chapter'}>
+                            {before ? <Link to={`${base}/${at}`}><ArrowLeft size={16} aria-hidden="true" /><span>{before.t}</span></Link> : <span />}
+                            {after
+                                ? <Link to={`${base}/${at + 2}`}><span>{after.t}</span><ArrowRight size={16} aria-hidden="true" /></Link>
+                                : <Link to={base}><span>{zh ? `回到${subject.zh}` : `Back to ${subject.en}`}</span><ArrowRight size={16} aria-hidden="true" /></Link>}
+                        </nav>
+                    </article>
+                </div>
+            )}
+        </PageShell>
+    );
+}

@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, Check, FileText, PlayCircle, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Search } from 'lucide-react';
 import PageShell from '../components/higherEducation/PageShell';
 import CourseRow from '../components/higherEducation/CourseRow';
 import Offerings from '../components/higherEducation/Offerings';
+import Framework from '../components/higherEducation/Framework';
+import { LectureLink } from '../components/higherEducation/Lectures';
 import NotFound from './NotFound';
 import { COLLEGE_MAP, SUBJECT_MAP } from '../data/higherEducation/taxonomy';
 import { SCHOOLS, SCHOOL_MAP, searchUrl } from '../data/higherEducation/schools';
@@ -23,15 +25,28 @@ const KINDS = [
     ['r', '閱讀清單', 'Reading lists'],
     ['s', '課綱與進度', 'Syllabi'],
 ];
-const LECTURE_ICON = { v: PlayCircle, n: FileText, s: BookOpen };
 const bookSearch = (title, author) => `https://www.google.com/search?tbm=bks&q=${encodeURIComponent(`${title} ${author || ''}`.trim())}`;
 const subjectPath = (s) => `/higher-education/${s.dept.id}/${s.id}`;
 
-function SchoolTag({ id, zh }) {
-    return <span className="he-tag">{zh ? SCHOOL_MAP[id].short : SCHOOL_MAP[id].enShort}</span>;
+// 有完整章節內容的單元：標題連到章節頁，列出小節與教材數量
+function ChapterSummary({ unit, to, zh }) {
+    const count = (kinds) => unit.l.filter(l => kinds.includes(l[3])).length;
+    const [videos, notes] = [count('v'), count('ns')];
+    return (
+        <div className="he-unit__body">
+            <h3><Link to={to}>{unit.t}</Link></h3>
+            <p>{unit.c.q}</p>
+            <p className="he-unit__outline">{unit.c.s.map(([title]) => <span key={title}>{title}</span>)}</p>
+            <Link to={to} className="he-textlink">
+                {zh ? '讀這一章' : 'Read chapter'}
+                {(videos > 0 || notes > 0) && <small>{[videos && (zh ? `${videos} 段影片` : `${videos} videos`), notes && (zh ? `${notes} 份講義` : `${notes} notes`)].filter(Boolean).join(zh ? '、' : ', ')}</small>}
+                <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+        </div>
+    );
 }
 
-function Unit({ unit, index, sources, done, onToggle, zh }) {
+function Unit({ unit, index, sources, done, onToggle, to, zh }) {
     const [open, setOpen] = useState(false);
     const extra = unit.l.length - LECTURE_PREVIEW;
     return (
@@ -39,24 +54,12 @@ function Unit({ unit, index, sources, done, onToggle, zh }) {
             <button type="button" className="he-unit__no" onClick={onToggle} aria-pressed={done} aria-label={zh ? `${done ? '取消標記' : '標記為學完'}：${unit.t}` : `${done ? 'Mark as not done' : 'Mark as done'}: ${unit.t}`}>
                 {done ? <Check size={16} aria-hidden="true" /> : index + 1}
             </button>
-            <div className="he-unit__body">
+            {unit.c ? <ChapterSummary unit={unit} to={to} zh={zh} /> : <div className="he-unit__body">
                 <h3>{unit.t}</h3>
                 <p>{unit.d}</p>
                 {unit.l.length > 0 && (
                     <ul>
-                        {(open ? unit.l : unit.l.slice(0, LECTURE_PREVIEW)).map(([source, title, url, kind]) => {
-                            const [school, course] = sources[source];
-                            const Icon = LECTURE_ICON[kind] || BookOpen;
-                            return (
-                                <li key={title + url}>
-                                    <a href={url} target="_blank" rel="noopener noreferrer" title={course}>
-                                        <Icon size={15} aria-hidden="true" />
-                                        <span>{title}</span>
-                                        <SchoolTag id={school} zh={zh} />
-                                    </a>
-                                </li>
-                            );
-                        })}
+                        {(open ? unit.l : unit.l.slice(0, LECTURE_PREVIEW)).map(l => <li key={l[1] + l[2]}><LectureLink lecture={l} sources={sources} zh={zh} /></li>)}
                     </ul>
                 )}
                 {extra > 0 && (
@@ -64,7 +67,7 @@ function Unit({ unit, index, sources, done, onToggle, zh }) {
                         {open ? (zh ? '收合' : 'Show fewer') : (zh ? `再看 ${extra} 個講次` : `${extra} more lectures`)}
                     </button>
                 )}
-            </div>
+            </div>}
         </li>
     );
 }
@@ -170,10 +173,12 @@ export default function HigherEducationSubject() {
 
     const hasBackground = data && (data.bg.length > 0 || (!zh && data.q.length > 0));
     const hasReadings = data && data.b.length + data.o.length + data.r.length > 0;
+    const deep = data?.fw.length > 0;
     const hasMaterials = data && Object.keys(data.m).length > 0;
     const sections = [
         hasBackground && ['background', zh ? '背景介紹' : 'Background'],
-        data?.u.length > 0 && ['units', zh ? '學習單元' : 'Units'],
+        data?.fw.length > 0 && ['framework', zh ? '知識框架' : 'Framework'],
+        data?.u.length > 0 && ['units', deep ? (zh ? '章節' : 'Chapters') : (zh ? '學習單元' : 'Units')],
         hasReadings && ['readings', zh ? '讀物' : 'Readings'],
         hasMaterials && ['materials', zh ? '學習教材' : 'Study materials'],
         info && Object.keys(info.c).length > 0 && ['offerings', zh ? '各校開課' : 'University courses'],
@@ -224,15 +229,22 @@ export default function HigherEducationSubject() {
                         </section>
                     )}
 
+                    {deep && (
+                        <section id="framework" className="he-block">
+                            <h2>{zh ? '知識框架' : 'Knowledge framework'}</h2>
+                            <Framework stages={data.fw} units={data.u} base={subjectPath(subject)} done={done} before={links(info?.p || [])} after={links(next)} zh={zh} />
+                        </section>
+                    )}
+
                     {data?.u.length > 0 && (
                         <section id="units" className="he-block">
                             <div className="he-block__head">
-                                <h2>{zh ? '學習單元' : 'Units'}</h2>
+                                <h2>{deep ? (zh ? '章節' : 'Chapters') : (zh ? '學習單元' : 'Units')}</h2>
                                 <span>{zh ? `已學完 ${finished} / ${data.u.length}` : `${finished} of ${data.u.length} done`}</span>
                             </div>
                             <p className="he-map__note">{zh ? '依各校課綱整理的學習順序，每個單元都接到不同學校的對應講次。' : 'A study order drawn from university syllabi, with matching lectures from different universities.'}</p>
                             <ol className="he-units">
-                                {data.u.map((u, i) => <Unit key={u.t} unit={u} index={i} sources={data.x} done={done.includes(u.t)} onToggle={() => toggleUnit(u.t)} zh={zh} />)}
+                                {data.u.map((u, i) => <Unit key={u.t} unit={u} index={i} sources={data.x} to={`${subjectPath(subject)}/${i + 1}`} done={done.includes(u.t)} onToggle={() => toggleUnit(u.t)} zh={zh} />)}
                             </ol>
                         </section>
                     )}
