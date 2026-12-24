@@ -1,46 +1,23 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import {
-    BookOpen,
-    Brain,
-    Globe,
-    Trophy,
-    TrendingUp,
-    Users,
-    Search,
-    Clock,
-    Menu,
-    X,
-    Sparkles,
-    ChevronDown,
-    Flame,
-    Compass,
-    Layers
-} from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Globe, Search, Clock, Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import GamificationHUD from './GamificationHUD';
 import ReadingComfortControls from './ReadingComfortControls';
+import { useReadingSettings } from '../context/ReadingSettingsContext';
+import { NAV_SECTIONS, isSectionActive, isPageActive, label } from '../lib/navigation';
 
-export default function GlobalHeader({ onOpenSearch, onOpenTimer, onToggleSidebar }) {
+export default function GlobalHeader({ onToggleSidebar }) {
     const location = useLocation();
-    const navigate = useNavigate();
     const { language, toggleLanguage, t } = useLanguage();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-    const navLinks = [
-        { path: '/', label: language === 'zh' ? '說書庫' : 'Codex', icon: BookOpen },
-        { path: '/learning-science', label: language === 'zh' ? '學習科學' : 'Science', icon: Brain, badge: 'HOT' },
-        { path: '/universe', label: language === 'zh' ? '知識宇宙' : 'Multiverse', icon: Compass },
-        { path: '/quests', label: language === 'zh' ? '修行任務' : 'Quests', icon: Trophy },
-        { path: '/popular', label: language === 'zh' ? '熱門榜單' : 'Popular', icon: Flame },
-        { path: '/trends', label: language === 'zh' ? '趨勢分析' : 'Trends', icon: TrendingUp },
-        { path: '/authors', label: language === 'zh' ? '名家作者' : 'Authors', icon: Users },
-    ];
+    const { setIsSearchOpen, setIsTimerOpen } = useReadingSettings();
+    const onOpenSearch = () => setIsSearchOpen(true);
+    const onOpenTimer = () => setIsTimerOpen(true);
 
-    const isActive = (path) => {
-        if (path === '/') return location.pathname === '/' || location.pathname === '/wlearn' || location.pathname === '/wlearn/';
-        return location.pathname.startsWith(path);
-    };
+    const { pathname } = location;
+    const currentSection = NAV_SECTIONS.find(section => isSectionActive(section, pathname));
 
     return (
         <header style={{
@@ -73,7 +50,7 @@ export default function GlobalHeader({ onOpenSearch, onOpenTimer, onToggleSideba
                                 height: '38px',
                                 borderRadius: '10px',
                                 border: '1px solid var(--border)',
-                                background: 'white',
+                                background: 'var(--card-bg)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -101,7 +78,7 @@ export default function GlobalHeader({ onOpenSearch, onOpenTimer, onToggleSideba
                         }}>
                             🌌
                         </div>
-                        <div className="brand-text">
+                        <div className="brand-text" style={{ whiteSpace: 'nowrap' }}>
                             <div style={{ fontWeight: '850', fontSize: '16px', lineHeight: 1.1, letterSpacing: '-0.02em', color: 'var(--text)' }}>
                                 {t('siteTitle')}
                             </div>
@@ -112,125 +89,72 @@ export default function GlobalHeader({ onOpenSearch, onOpenTimer, onToggleSideba
                     </Link>
                 </div>
 
-                {/* Center Nav Links (Desktop) */}
-                <nav className="desktop-nav-links" style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px'
-                }}>
-                    {navLinks.map((item) => {
-                        const active = isActive(item.path);
-                        const IconComponent = item.icon;
-                        return (
-                            <Link
-                                key={item.path}
-                                to={item.path}
-                                style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '6px',
-                                    padding: '7px 12px',
-                                    borderRadius: '10px',
-                                    textDecoration: 'none',
-                                    fontSize: '13px',
-                                    fontWeight: active ? '800' : '650',
-                                    color: active ? 'var(--primary)' : 'var(--text-secondary)',
-                                    background: active ? 'var(--sidebar-active)' : 'transparent',
-                                    border: active ? '1px solid var(--border-light)' : '1px solid transparent',
-                                    transition: 'all 0.15s ease',
-                                    position: 'relative'
-                                }}
-                            >
-                                <IconComponent size={15} color={active ? 'var(--primary)' : 'var(--text-muted)'} />
-                                <span>{item.label}</span>
-                                {item.badge && (
-                                    <span style={{
-                                        fontSize: '9px',
-                                        padding: '1px 5px',
-                                        borderRadius: '999px',
-                                        background: '#ef4444',
-                                        color: 'white',
-                                        fontWeight: '900',
-                                        lineHeight: 1
-                                    }}>
-                                        {item.badge}
-                                    </span>
-                                )}
-                            </Link>
-                        );
-                    })}
-                </nav>
-
                 {/* Right Action Tools: Search, Timer, HUD, Comfort, Language */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     {/* Command Palette Trigger */}
-                    {onOpenSearch && (
-                        <button
-                            onClick={onOpenSearch}
-                            style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '8px',
-                                padding: '6px 12px',
-                                borderRadius: '10px',
-                                border: '1px solid var(--border)',
-                                background: 'white',
-                                color: 'var(--text-muted)',
-                                cursor: 'pointer',
-                                fontSize: '13px',
-                                fontWeight: '600',
-                                transition: 'all 0.15s ease'
-                            }}
-                            title={language === 'zh' ? '全站搜尋 (Ctrl+K)' : 'Search (Ctrl+K)'}
-                        >
-                            <Search size={14} color="var(--primary)" />
-                            <span className="search-pill-text" style={{ fontSize: '12px' }}>
-                                {language === 'zh' ? '搜尋...' : 'Search...'}
-                            </span>
-                            <kbd className="search-kbd" style={{
-                                padding: '1px 5px',
-                                borderRadius: '4px',
-                                background: 'var(--bg)',
-                                border: '1px solid var(--border)',
-                                fontSize: '10px',
-                                fontWeight: '800',
-                                color: 'var(--text-muted)'
-                            }}>
-                                ⌘K
-                            </kbd>
-                        </button>
-                    )}
+                    <button
+                        onClick={onOpenSearch}
+                        style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            padding: '6px 12px',
+                            borderRadius: '10px',
+                            border: '1px solid var(--border)',
+                            background: 'var(--card-bg)',
+                            color: 'var(--text-muted)',
+                            cursor: 'pointer',
+                            fontSize: '13px',
+                            fontWeight: '600',
+                            transition: 'all 0.15s ease'
+                        }}
+                        title={language === 'zh' ? '全站搜尋 (Ctrl+K)' : 'Search (Ctrl+K)'}
+                    >
+                        <Search size={14} color="var(--primary)" />
+                        <span className="search-pill-text" style={{ fontSize: '12px' }}>
+                            {language === 'zh' ? '搜尋...' : 'Search...'}
+                        </span>
+                        <kbd className="search-kbd" style={{
+                            padding: '1px 5px',
+                            borderRadius: '4px',
+                            background: 'var(--bg)',
+                            border: '1px solid var(--border)',
+                            fontSize: '10px',
+                            fontWeight: '800',
+                            color: 'var(--text-muted)'
+                        }}>
+                            ⌘K
+                        </kbd>
+                    </button>
 
                     {/* Flow Timer Trigger */}
-                    {onOpenTimer && (
-                        <button
-                            onClick={onOpenTimer}
-                            style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '6px',
-                                padding: '7px 12px',
-                                borderRadius: '10px',
-                                border: '1px solid rgba(139, 92, 246, 0.3)',
-                                background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.08))',
-                                color: '#7c3aed',
-                                cursor: 'pointer',
-                                fontSize: '12px',
-                                fontWeight: '800',
-                                transition: 'all 0.15s ease'
-                            }}
-                            title={language === 'zh' ? '開啟沉浸專注心流番茄鐘' : 'Open Focus Flow Timer'}
-                        >
-                            <Clock size={14} />
-                            <span className="timer-pill-text">{language === 'zh' ? '心流鐘' : 'Timer'}</span>
-                        </button>
-                    )}
+                    <button
+                        onClick={onOpenTimer}
+                        style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            padding: '7px 12px',
+                            borderRadius: '10px',
+                            border: '1px solid rgba(139, 92, 246, 0.3)',
+                            background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.08))',
+                            color: '#7c3aed',
+                            cursor: 'pointer',
+                            fontSize: '12px',
+                            fontWeight: '800',
+                            transition: 'all 0.15s ease'
+                        }}
+                        title={language === 'zh' ? '開啟沉浸專注心流番茄鐘' : 'Open Focus Flow Timer'}
+                    >
+                        <Clock size={14} />
+                        <span className="timer-pill-text">{language === 'zh' ? '心流鐘' : 'Timer'}</span>
+                    </button>
 
-                    {/* Gamification HUD */}
-                    <GamificationHUD />
-
-                    {/* Reading Comfort */}
-                    <ReadingComfortControls compact />
+                    {/* 等級、任務與閱讀設定：手機版收進選單 */}
+                    <div className="header-extras">
+                        <GamificationHUD />
+                        <ReadingComfortControls compact />
+                    </div>
 
                     {/* Language Switch */}
                     <button
@@ -242,7 +166,7 @@ export default function GlobalHeader({ onOpenSearch, onOpenTimer, onToggleSideba
                             padding: '6px 10px',
                             borderRadius: '10px',
                             border: '1px solid var(--border)',
-                            background: 'white',
+                            background: 'var(--card-bg)',
                             cursor: 'pointer',
                             fontSize: '12px',
                             fontWeight: '750',
@@ -258,15 +182,16 @@ export default function GlobalHeader({ onOpenSearch, onOpenTimer, onToggleSideba
                     <button
                         className="mobile-menu-btn"
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                        aria-expanded={mobileMenuOpen}
+                        aria-label={language === 'zh' ? '開啟選單' : 'Open menu'}
                         style={{
-                            display: 'none',
                             alignItems: 'center',
                             justifyContent: 'center',
                             width: '36px',
                             height: '36px',
                             borderRadius: '10px',
                             border: '1px solid var(--border)',
-                            background: 'white',
+                            background: 'var(--card-bg)',
                             color: 'var(--text)',
                             cursor: 'pointer'
                         }}
@@ -276,57 +201,62 @@ export default function GlobalHeader({ onOpenSearch, onOpenTimer, onToggleSideba
                 </div>
             </div>
 
-            {/* Mobile Nav Drawer Dropdown */}
-            {mobileMenuOpen && (
-                <div style={{
-                    padding: '12px 20px 20px',
-                    borderTop: '1px solid var(--border-light)',
-                    background: 'white',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '6px',
-                    animation: 'fadeIn 0.2s ease'
-                }}>
-                    {navLinks.map((item) => {
-                        const active = isActive(item.path);
-                        const IconComponent = item.icon;
+            {/* 桌面版：第二列主導覽，右側顯示目前分區的子頁面 */}
+            <nav className="desktop-nav-links site-nav" aria-label={language === 'zh' ? '主要導覽' : 'Main navigation'}>
+                <div className="site-nav__main">
+                    {NAV_SECTIONS.map(section => {
+                        const active = section === currentSection;
+                        const Icon = section.icon;
                         return (
-                            <Link
-                                key={item.path}
-                                to={item.path}
-                                onClick={() => setMobileMenuOpen(false)}
-                                style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '12px',
-                                    padding: '10px 14px',
-                                    borderRadius: '12px',
-                                    textDecoration: 'none',
-                                    fontSize: '14px',
-                                    fontWeight: active ? '800' : '650',
-                                    color: active ? 'var(--primary)' : 'var(--text)',
-                                    background: active ? 'var(--sidebar-active)' : 'transparent',
-                                }}
-                            >
-                                <IconComponent size={18} color={active ? 'var(--primary)' : 'var(--text-muted)'} />
-                                <span>{item.label}</span>
-                                {item.badge && (
-                                    <span style={{
-                                        fontSize: '9px',
-                                        padding: '1px 5px',
-                                        borderRadius: '999px',
-                                        background: '#ef4444',
-                                        color: 'white',
-                                        fontWeight: '900',
-                                        marginLeft: 'auto'
-                                    }}>
-                                        {item.badge}
-                                    </span>
-                                )}
+                            <Link key={section.id} to={section.path} className={active ? 'is-active' : ''} aria-current={active ? 'true' : undefined}>
+                                <Icon size={15} />
+                                <span>{label(section, language)}</span>
                             </Link>
                         );
                     })}
                 </div>
+                {currentSection?.children && (
+                    <div className="site-nav__sub">
+                        {currentSection.children.map(page => {
+                            const active = isPageActive(page, pathname);
+                            return (
+                                <Link key={page.path} to={page.path} className={active ? 'is-active' : ''} aria-current={active ? 'page' : undefined}>
+                                    {label(page, language)}
+                                </Link>
+                            );
+                        })}
+                    </div>
+                )}
+            </nav>
+
+            {/* 手機版：分組選單 */}
+            {mobileMenuOpen && (
+                <nav className="site-drawer" aria-label={language === 'zh' ? '選單' : 'Menu'}>
+                    <div className="site-drawer__tools">
+                        <GamificationHUD />
+                        <ReadingComfortControls compact />
+                    </div>
+                    {NAV_SECTIONS.map(section => {
+                        const Icon = section.icon;
+                        return (
+                            <div key={section.id} className="site-drawer__group">
+                                <Link to={section.path} onClick={() => setMobileMenuOpen(false)} className={section === currentSection ? 'is-active' : ''}>
+                                    <Icon size={18} />
+                                    <span>{label(section, language)}</span>
+                                </Link>
+                                {section.children && (
+                                    <div className="site-drawer__sub">
+                                        {section.children.map(page => (
+                                            <Link key={page.path} to={page.path} onClick={() => setMobileMenuOpen(false)} className={isPageActive(page, pathname) ? 'is-active' : ''}>
+                                                {label(page, language)}
+                                            </Link>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })}
+                </nav>
             )}
         </header>
     );

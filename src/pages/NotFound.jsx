@@ -146,7 +146,7 @@ export default function NotFound() {
                         }}
                     >
                         <HomeIcon size={16} />
-                        <span>{language === 'zh' ? '回到首頁典藏' : 'Return Home'}</span>
+                        <span>{language === 'zh' ? '回到首頁' : 'Return Home'}</span>
                     </Link>
 
                     <Link

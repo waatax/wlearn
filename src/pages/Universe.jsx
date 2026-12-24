@@ -224,7 +224,7 @@ export default function Universe() {
                                 <div>
                                     {isInternal ? (
                                         <Link
-                                            to="/"
+                                            to="/library"
                                             style={{
                                                 width: '100%',
                                                 padding: '12px 16px',

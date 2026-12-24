@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, X, BookOpen, Brain, Sparkles, ArrowRight, Compass, Landmark, Trophy, TrendingUp, Layers, Hash } from 'lucide-react';
+import { Search, X, BookOpen, Brain, ArrowRight, Compass, GraduationCap } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { NAV_SECTIONS, label } from '../lib/navigation';
+import { DEPARTMENTS } from '../data/higherEducation/taxonomy';
 import { KNOWLEDGE_DOMAINS, LEARNING_ROADMAPS } from '../data/knowledgeTaxonomy';
 
-export default function GlobalCommandPalette({ isOpen, onClose }) {
+export default function GlobalCommandPalette({ isOpen, onOpen, onClose }) {
     const navigate = useNavigate();
     const { language, t } = useLanguage();
     const [query, setQuery] = useState('');
@@ -37,9 +39,7 @@ export default function GlobalCommandPalette({ isOpen, onClose }) {
             if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
                 e.preventDefault();
                 if (isOpen) onClose();
-                else {
-                    // Open triggered from outside
-                }
+                else onOpen?.();
             }
             if (e.key === 'Escape' && isOpen) {
                 onClose();
@@ -47,7 +47,7 @@ export default function GlobalCommandPalette({ isOpen, onClose }) {
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isOpen, onClose]);
+    }, [isOpen, onOpen, onClose]);
 
     // Flatten knowledge concepts for searching
     const allConcepts = useMemo(() => {
@@ -68,15 +68,9 @@ export default function GlobalCommandPalette({ isOpen, onClose }) {
     }, [language]);
 
     // Quick navigation shortcuts
-    const quickNavs = useMemo(() => [
-        { title: language === 'zh' ? '說書庫總覽' : 'Book Codex', path: '/', icon: BookOpen, type: 'nav' },
-        { title: language === 'zh' ? '學習科學旗艦中心' : 'Learning Science Hub', path: '/learning-science', icon: Brain, type: 'nav' },
-        { title: language === 'zh' ? '知識宇宙星系' : 'Knowledge Multiverse', path: '/universe', icon: Compass, type: 'nav' },
-        { title: language === 'zh' ? '認知修行任務' : 'Cognitive Quests', path: '/quests', icon: Trophy, type: 'nav' },
-        { title: language === 'zh' ? '熱門排行榜' : 'Popular Rankings', path: '/popular', icon: TrendingUp, type: 'nav' },
-        { title: language === 'zh' ? '全站趨勢大數據' : 'Global Trends', path: '/trends', icon: Layers, type: 'nav' },
-        { title: language === 'zh' ? '名家作者導覽' : 'Renowned Authors', path: '/authors', icon: Landmark, type: 'nav' },
-    ], [language]);
+    const quickNavs = useMemo(() => NAV_SECTIONS.flatMap(section =>
+        [section, ...(section.children || []).filter(page => page.path !== section.path)]
+    ).map(item => ({ title: label(item, language), path: item.path, icon: item.icon, type: 'nav' })), [language]);
 
     // Filter results based on query
     const results = useMemo(() => {
@@ -98,6 +92,22 @@ export default function GlobalCommandPalette({ isOpen, onClose }) {
         }
 
         const items = [];
+
+        // 0. 高等教育：系所與科目（最多 6 筆）
+        const zhName = language === 'zh';
+        DEPARTMENTS.flatMap(dept => [
+            { item: dept, path: `/higher-education/${dept.id}`, sub: '' },
+            ...dept.subjects.map(s => ({ item: s, path: `/higher-education/${dept.id}#${s.id}`, sub: zhName ? dept.zh : dept.en })),
+        ]).filter(({ item }) => `${item.zh} ${item.en}`.toLowerCase().includes(q)).slice(0, 6).forEach(({ item, path, sub }) => {
+            items.push({
+                title: zhName ? item.zh : item.en,
+                subtitle: sub || (zhName ? '系所' : 'Department'),
+                path,
+                icon: GraduationCap,
+                type: 'subject',
+                category: zhName ? '高等教育' : 'Higher Education'
+            });
+        });
 
         // 1. Matched Books (up to 5)
         const matchedBooks = books.filter(b => {
@@ -226,7 +236,7 @@ export default function GlobalCommandPalette({ isOpen, onClose }) {
                             setSelectedIndex(0);
                         }}
                         onKeyDown={handleKeyDown}
-                        placeholder={language === 'zh' ? '搜尋書名、作者、思維模型、知識點 (例如：快思慢想、第一性原理、習慣)...' : 'Search books, authors, mental models, concepts...'}
+                        placeholder={language === 'zh' ? '搜尋系所、科目、書名、作者或知識點，例如：熱力學' : 'Search departments, subjects, books, authors...'}
                         style={{
                             flex: 1,
                             border: 'none',

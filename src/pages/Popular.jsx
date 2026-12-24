@@ -122,7 +122,7 @@ export default function Popular() {
             }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <button
-                        onClick={() => navigate('/')}
+                        onClick={() => navigate('/library')}
                         style={{
                             display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 14px',
                             borderRadius: '8px', border: '1px solid var(--border)', background: 'white',

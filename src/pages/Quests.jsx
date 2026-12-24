@@ -51,7 +51,7 @@ export default function Quests() {
         if (quest.type === 'checkin') {
             checkIn();
         } else if (quest.type === 'read_book') {
-            navigate('/');
+            navigate('/library');
         } else if (quest.type === 'explore_realm') {
             navigate('/universe');
         } else if (quest.type === 'capsule') {

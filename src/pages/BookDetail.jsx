@@ -335,7 +335,7 @@ export default function BookDetail() {
     if (!book) return (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--bg)' }}>
             <p style={{ fontSize: '18px', color: 'var(--text-secondary)', marginBottom: '16px' }}>{language === 'zh' ? '找不到此書籍' : 'Book not found'}</p>
-            <button onClick={() => navigate('/')} style={{
+            <button onClick={() => navigate('/library')} style={{
                 padding: '10px 24px', borderRadius: '8px', border: '1px solid var(--border)',
                 background: 'white', cursor: 'pointer', fontSize: '14px', color: 'var(--text)', fontWeight: '600'
             }}>{t('back')}</button>

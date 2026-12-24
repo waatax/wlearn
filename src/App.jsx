@@ -1,19 +1,8 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { GamificationProvider } from './context/GamificationContext';
 import { ReadingSettingsProvider } from './context/ReadingSettingsContext';
-import Home from './pages/Home';
-import Universe from './pages/Universe';
-import Quests from './pages/Quests';
-import Profile from './pages/Profile';
-import BookDetail from './pages/BookDetail';
-import Popular from './pages/Popular';
-import Trends from './pages/Trends';
-import Authors from './pages/Authors';
-import AuthorDetail from './pages/AuthorDetail';
-import LearningScience from './pages/LearningScience';
-import NotFound from './pages/NotFound';
 import RandomDiscoveryModal from './components/RandomDiscoveryModal';
 import DailyCapsuleModal from './components/DailyCapsuleModal';
 import LevelUpModal from './components/LevelUpModal';
@@ -22,13 +11,41 @@ import GlobalCommandPalette from './components/GlobalCommandPalette';
 import DeepFlowTimerModal from './components/DeepFlowTimerModal';
 import { useReadingSettings } from './context/ReadingSettingsContext';
 
+import Home from './pages/Home';
+import NotFound from './pages/NotFound';
+
+// 首頁以外的頁面各自分包，進入時才下載
+const Library = lazy(() => import('./pages/Library'));
+const Universe = lazy(() => import('./pages/Universe'));
+const Quests = lazy(() => import('./pages/Quests'));
+const Profile = lazy(() => import('./pages/Profile'));
+const BookDetail = lazy(() => import('./pages/BookDetail'));
+const Popular = lazy(() => import('./pages/Popular'));
+const Trends = lazy(() => import('./pages/Trends'));
+const Authors = lazy(() => import('./pages/Authors'));
+const AuthorDetail = lazy(() => import('./pages/AuthorDetail'));
+const LearningScience = lazy(() => import('./pages/LearningScience'));
+const HigherEducation = lazy(() => import('./pages/HigherEducation'));
+const HigherEducationDept = lazy(() => import('./pages/HigherEducationDept'));
+const schoolPage = (name) => lazy(() => import('./pages/HigherEducationSchools').then(m => ({ default: m[name] })));
+const SchoolList = schoolPage('SchoolList');
+const SchoolDetail = schoolPage('SchoolDetail');
+const SavedCourses = schoolPage('SavedCourses');
+
 function AppContent() {
   const { isSearchOpen, setIsSearchOpen, isTimerOpen, setIsTimerOpen } = useReadingSettings();
 
   return (
     <BrowserRouter basename="/wlearn">
+      <Suspense fallback={<div role="status" style={{ padding: '40vh 0', textAlign: 'center', color: 'var(--text-muted)' }}>載入中</div>}>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/higher-education" element={<HigherEducation />} />
+        <Route path="/higher-education/schools" element={<SchoolList />} />
+        <Route path="/higher-education/schools/:schoolId" element={<SchoolDetail />} />
+        <Route path="/higher-education/saved" element={<SavedCourses />} />
+        <Route path="/higher-education/:deptId" element={<HigherEducationDept />} />
+        <Route path="/library" element={<Library />} />
         <Route path="/learning-science" element={<LearningScience />} />
         <Route path="/framework" element={<LearningScience />} />
         <Route path="/universe" element={<Universe />} />
@@ -41,13 +58,14 @@ function AppContent() {
         <Route path="/author/:id" element={<AuthorDetail />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
 
       {/* Global Gamification & Reading Modals */}
       <RandomDiscoveryModal />
       <DailyCapsuleModal />
       <LevelUpModal />
       <ReadingSettingsModal />
-      <GlobalCommandPalette isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <GlobalCommandPalette isOpen={isSearchOpen} onOpen={() => setIsSearchOpen(true)} onClose={() => setIsSearchOpen(false)} />
       <DeepFlowTimerModal isOpen={isTimerOpen} onClose={() => setIsTimerOpen(false)} />
     </BrowserRouter>
   );

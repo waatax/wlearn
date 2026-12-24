@@ -25,6 +25,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useGamification } from '../context/GamificationContext';
 import { useReadingSettings } from '../context/ReadingSettingsContext';
 import { COSMIC_REALMS } from '../lib/gamification';
+import { NAV_SECTIONS, isSectionActive, isPageActive, label } from '../lib/navigation';
 
 export default function Sidebar({ books, filters, onFiltersChange, isOpen, onClose }) {
     const { language, t, translateTag } = useLanguage();
@@ -38,6 +39,8 @@ export default function Sidebar({ books, filters, onFiltersChange, isOpen, onClo
 
     const allTags = [...new Set((books || []).flatMap(b => b.tags || []))].sort();
     const allPlaylists = [...new Set((books || []).map(b => b.playlist).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+
+    const hasBooks = (books || []).length > 0;
 
     const toggleTag = (tag) => {
         const newTags = filters.tags.includes(tag)
@@ -63,8 +66,6 @@ export default function Sidebar({ books, filters, onFiltersChange, isOpen, onClo
         window.open(realm.url, '_blank', 'noopener,noreferrer');
         if (window.innerWidth <= 768 && onClose) onClose();
     };
-
-    const isCurrentPath = (path) => location.pathname === path;
 
     return (
         <>
@@ -132,96 +133,30 @@ export default function Sidebar({ books, filters, onFiltersChange, isOpen, onClo
                     </button>
                 </div>
 
-                {/* Primary Navigation Hub */}
-                <div style={{ padding: '16px 16px 12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    {/* 0. Learning Science & Cognitive Framework */}
-                    <Link to="/learning-science" onClick={onClose} style={{
-                        display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px',
-                        borderRadius: '12px', textDecoration: 'none',
-                        background: isCurrentPath('/learning-science') || isCurrentPath('/framework')
-                            ? 'linear-gradient(135deg, #ede9fe, #ddd6fe)'
-                            : 'rgba(139, 92, 246, 0.08)',
-                        border: isCurrentPath('/learning-science') || isCurrentPath('/framework')
-                            ? '1px solid #c4b5fd'
-                            : '1px solid rgba(139, 92, 246, 0.15)',
-                        color: '#6d28d9', fontWeight: '750', fontSize: '13px',
-                        transition: 'all var(--transition-fast)',
-                    }}>
-                        <Brain size={18} color="#7c3aed" />
-                        <span>{t('learningScience')}</span>
-                        <span style={{ marginLeft: 'auto', fontSize: '9px', background: '#ddd6fe', padding: '2px 6px', borderRadius: '4px', color: '#5b21b6', fontWeight: '800' }}>SCIENCE</span>
-                    </Link>
+                {/* 主要導覽 */}
+                <nav className="site-sidebar-nav" aria-label={language === 'zh' ? '分區導覽' : 'Sections'}>
+                    {NAV_SECTIONS.map(section => {
+                        const active = isSectionActive(section, location.pathname);
+                        const Icon = section.icon;
+                        return (
+                            <React.Fragment key={section.id}>
+                                <Link to={section.path} onClick={onClose} className={active ? 'is-active' : ''}>
+                                    <Icon size={17} />
+                                    <span>{label(section, language)}</span>
+                                </Link>
+                                {active && section.children?.map(page => (
+                                    <Link key={page.path} to={page.path} onClick={onClose}
+                                        className={`is-child ${isPageActive(page, location.pathname) ? 'is-active' : ''}`}>
+                                        {label(page, language)}
+                                    </Link>
+                                ))}
+                            </React.Fragment>
+                        );
+                    })}
+                </nav>
 
-                    {/* 1. Universe Portal (6 Realms) */}
-                    <Link to="/universe" onClick={onClose} style={{
-                        display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px',
-                        borderRadius: '12px', textDecoration: 'none',
-                        background: isCurrentPath('/universe') ? 'linear-gradient(135deg, #ede9fe, #ddd6fe)' : 'rgba(139, 92, 246, 0.08)',
-                        border: isCurrentPath('/universe') ? '1px solid #c4b5fd' : '1px solid rgba(139, 92, 246, 0.15)',
-                        color: '#6d28d9', fontWeight: '750', fontSize: '13px',
-                        transition: 'all var(--transition-fast)',
-                    }}>
-                        <Globe size={18} color="#7c3aed" />
-                        <span>{t('universePortal')}</span>
-                        <span style={{ marginLeft: 'auto', fontSize: '9px', background: '#ddd6fe', padding: '2px 6px', borderRadius: '4px', color: '#5b21b6', fontWeight: '800' }}>6 REALMS</span>
-                    </Link>
-
-                    {/* 1. Quests & Badges */}
-                    <Link to="/quests" onClick={onClose} style={{
-                        display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px',
-                        borderRadius: '12px', textDecoration: 'none',
-                        background: isCurrentPath('/quests') ? 'linear-gradient(135deg, #dcfce7, #bbf7d0)' : 'rgba(45, 102, 72, 0.06)',
-                        border: isCurrentPath('/quests') ? '1px solid #86efac' : '1px solid var(--border-light)',
-                        color: 'var(--primary-dark)', fontWeight: '750', fontSize: '13px',
-                        transition: 'all var(--transition-fast)',
-                    }}>
-                        <Trophy size={18} color="var(--primary)" />
-                        <span>{t('questsCenter')}</span>
-                        <span style={{ marginLeft: 'auto', fontSize: '9px', background: '#dcfce7', padding: '2px 6px', borderRadius: '4px', color: '#166534', fontWeight: '800' }}>QUESTS</span>
-                    </Link>
-
-                    {/* 2. Scholar Profile */}
-                    <Link to="/profile" onClick={onClose} style={{
-                        display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px',
-                        borderRadius: '12px', textDecoration: 'none',
-                        background: isCurrentPath('/profile') ? 'linear-gradient(135deg, #e0f2fe, #bae6fd)' : 'rgba(2, 132, 199, 0.06)',
-                        border: isCurrentPath('/profile') ? '1px solid #7dd3fc' : '1px solid var(--border-light)',
-                        color: '#0369a1', fontWeight: '750', fontSize: '13px',
-                        transition: 'all var(--transition-fast)',
-                    }}>
-                        <User size={18} color="#0284c7" />
-                        <span>{t('scholarProfile')}</span>
-                        <span style={{ marginLeft: 'auto', fontSize: '9px', background: '#e0f2fe', padding: '2px 6px', borderRadius: '4px', color: '#0369a1', fontWeight: '800' }}>DATA</span>
-                    </Link>
-
-                    {/* 3. Popular & Authors */}
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginTop: '2px' }}>
-                        <Link to="/popular" onClick={onClose} style={{
-                            display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 10px',
-                            borderRadius: '10px', textDecoration: 'none',
-                            background: isCurrentPath('/popular') ? '#ffe0b2' : '#fff9f0',
-                            border: '1px solid #ffe0b2',
-                            color: '#e65100', fontWeight: '700', fontSize: '12px',
-                            transition: 'all var(--transition-fast)',
-                        }}>
-                            <Flame size={15} color="#ef6c00" />
-                            <span>{language === 'zh' ? '熱門' : 'Popular'}</span>
-                        </Link>
-                        <Link to="/authors" onClick={onClose} style={{
-                            display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 10px',
-                            borderRadius: '10px', textDecoration: 'none',
-                            background: isCurrentPath('/authors') ? '#b2dfdb' : '#f0f7f7',
-                            border: '1px solid #b2dfdb',
-                            color: '#00695c', fontWeight: '700', fontSize: '12px',
-                            transition: 'all var(--transition-fast)',
-                        }}>
-                            <Users size={15} color="#00796b" />
-                            <span>{language === 'zh' ? '作者' : 'Authors'}</span>
-                        </Link>
-                    </div>
-                </div>
-
-                {/* Search Box */}
+                {/* 書籍搜尋：只在說書庫顯示 */}
+                {hasBooks && (
                 <div style={{ padding: '4px 16px 16px' }}>
                     <div style={{ position: 'relative' }}>
                         <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
@@ -244,6 +179,7 @@ export default function Sidebar({ books, filters, onFiltersChange, isOpen, onClo
                         )}
                     </div>
                 </div>
+                )}
 
                 {/* Clear filters */}
                 {hasFilters && (
