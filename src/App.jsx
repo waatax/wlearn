@@ -32,6 +32,7 @@ const Polyglot = lazy(() => import('./pages/Polyglot'));
 const PolyglotLanguage = lazy(() => import('./pages/PolyglotLanguage'));
 const PolyglotMethods = lazy(() => import('./pages/PolyglotMethods'));
 const PolyglotKnowledge = lazy(() => import('./pages/PolyglotKnowledge'));
+const HigherEducationChapter = lazy(() => import('./pages/HigherEducationChapter'));
 const schoolPage = (name) => lazy(() => import('./pages/HigherEducationSchools').then(m => ({ default: m[name] })));
 const SchoolList = schoolPage('SchoolList');
 const SchoolDetail = schoolPage('SchoolDetail');
@@ -55,6 +56,7 @@ function AppContent() {
         <Route path="/polyglot/methods" element={<PolyglotMethods />} />
         <Route path="/polyglot/knowledge" element={<PolyglotKnowledge />} />
         <Route path="/polyglot/:langId" element={<PolyglotLanguage />} />
+        <Route path="/higher-education/:deptId/:subjectId/:chapter" element={<HigherEducationChapter />} />
         <Route path="/library" element={<Library />} />
         <Route path="/learning-science" element={<LearningScience />} />
         <Route path="/framework" element={<LearningScience />} />
