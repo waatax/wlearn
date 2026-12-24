@@ -340,7 +340,7 @@
 .he-sections p + p, .he-sections p + ul, .he-sections ul + p { margin-top: 12px; }
 .he-sections__lead { font-weight: 600; }
 .he-sections ul { margin: 0; padding-left: 1.3em; list-style: disc; max-width: 44em; line-height: 1.9; }
-.he-sections ul li { padding: 2px 0; border: 0; }
+.he-sections ul li, .he-sections ul li:last-child { padding: 2px 0; border: 0; }
 .he-sections p.he-sections__eq { padding: 10px 16px; font-family: 'Cambria Math', 'STIX Two Math', Cambria, Georgia, serif; font-size: 1.12rem; background: var(--card-bg); border-left: 3px solid var(--primary); overflow-wrap: anywhere; }
 .he-example > ol { margin: 12px 0 0; padding: 12px 0 0 1.4em; border-top: 1px solid var(--border-light); line-height: 1.9; }
 .he-example > ol li + li { margin-top: 6px; }
