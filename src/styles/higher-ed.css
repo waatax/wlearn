@@ -167,6 +167,94 @@
 .he-subjects__line { display: block; margin-top: 2px; max-width: 52em; color: var(--text-secondary); line-height: 1.75; }
 .he-subjects__facts { display: block; margin-top: 4px; font-size: .84rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
+/* 大學介紹頁 */
+.he-regions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.he-schools { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.he-school { display: flex; flex-direction: column; overflow: hidden; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); text-decoration: none; transition: border-color .15s; }
+.he-school:hover { border-color: var(--primary); }
+.he-school:hover .he-school__name { color: var(--primary); }
+.he-school img, .he-school__blank { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.he-school__blank { display: grid; place-items: center; background: var(--tag-bg); color: var(--tag-text); font-size: 1.5rem; font-weight: 800; }
+.he-school__body { display: flex; flex-direction: column; flex: 1; gap: 4px; padding: 14px 16px 16px; }
+.he-school__name { font-size: 1.05rem; font-weight: 800; line-height: 1.45; }
+.he-school__head { font-size: .9rem; line-height: 1.65; color: var(--text-secondary); }
+.he-school__facts { margin-top: auto; padding-top: 6px; font-size: .8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+.he-school-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px; align-items: center; }
+.he-school-hero > :only-child { grid-column: 1 / -1; }
+.he-school-hero .he-photo img { aspect-ratio: 16 / 10; }
+.he-school-hero__line { margin: 0 0 16px; font-size: 1.15rem; line-height: 1.8; color: var(--text-secondary); text-wrap: balance; }
+.he-main .he-textlink { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: var(--primary); font-weight: 700; text-decoration: none; }
+.he-textlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.he-photo { margin: 0; min-width: 0; }
+.he-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); object-fit: cover; }
+.he-photo figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; margin-top: 8px; font-size: .82rem; line-height: 1.6; color: var(--text-secondary); }
+.he-photo figcaption span { display: inline-flex; flex-wrap: wrap; gap: 0 10px; color: var(--text-muted); overflow-wrap: anywhere; }
+.he-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 14px; }
+.he-gallery img { aspect-ratio: 3 / 2; }
+.he-gallery > :only-child { grid-column: 1 / -1; }
+
+.he-keyfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 18px 24px; margin: 30px 0 40px; padding: 20px 0; border-top: 3px solid var(--primary); border-bottom: 1px solid var(--border); }
+.he-keyfacts dt { font-size: .82rem; color: var(--text-muted); }
+.he-keyfacts dd { margin: 4px 0 0; font-weight: 800; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.he-learn__main.is-wide { max-width: none; min-width: 0; }
+
+.he-traits { margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 28px; }
+.he-traits dt { font-weight: 800; line-height: 1.5; }
+.he-traits dd { margin: 4px 0 0; color: var(--text-secondary); line-height: 1.75; }
+
+.he-years { list-style: none; margin: 0; padding: 0; }
+.he-years li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid var(--border-light); line-height: 1.7; }
+.he-years time { font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+
+/* 組織圖：連線以框線畫成，手機改為直向堆疊 */
+.he-org { --line: var(--border); }
+.he-org__chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
+.he-org__chain li { min-width: 9em; padding: 9px 18px; text-align: center; font-weight: 800; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.he-org__chain li:not(:last-child) { margin-bottom: 20px; position: relative; }
+.he-org__chain li:not(:last-child)::after, .he-org__chain::after { content: ''; width: 2px; height: 20px; background: var(--line); }
+.he-org__chain li:not(:last-child)::after { position: absolute; top: calc(100% + 1px); left: 50%; margin-left: -1px; }
+.he-org__branches { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.he-org__branch { position: relative; padding: 20px 10px 0; }
+.he-org__branch::before { content: ''; position: absolute; top: 0; left: 50%; width: 2px; height: 20px; margin-left: -1px; background: var(--line); }
+.he-org__branch::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--line); }
+.he-org__branch:first-child::after { left: 50%; }
+.he-org__branch:last-child::after { right: 50%; }
+.he-org__branch h3 { margin: 0; padding: 9px 14px; text-align: center; font-size: .95rem; font-weight: 800; background: var(--tag-bg); color: var(--tag-text); border-radius: var(--radius-sm); }
+.he-org__branch small { margin-left: 6px; font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; }
+.he-org__branch ul { list-style: none; margin: 0 0 0 16px; padding: 6px 0 0; }
+.he-org__branch li { position: relative; padding: 7px 0 7px 20px; font-size: .9rem; line-height: 1.55; }
+.he-org__branch li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.he-org__branch li:first-child::before { top: -6px; }
+.he-org__branch li:last-child::before { bottom: auto; height: calc(7px + .78em); }
+.he-org__branch li:first-child:last-child::before { height: calc(13px + .78em); }
+.he-org__branch li::after { content: ''; position: absolute; left: 0; top: calc(7px + .72em); width: 13px; height: 2px; background: var(--line); }
+.he-org__branch a { text-decoration: none; font-weight: 600; }
+.he-org__branch a:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+
+.he-faculty { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 12px 32px; padding: 24px 0; border-top: 1px solid var(--border); scroll-margin-top: 120px; }
+.he-filter + .he-faculty { margin-top: 20px; }
+.he-faculty h3 { margin: 0; font-size: 1.08rem; font-weight: 800; line-height: 1.5; }
+.he-faculty header p { margin: 8px 0 0; font-size: .9rem; line-height: 1.75; color: var(--text-secondary); }
+.he-faculty header .he-faculty__en { margin-top: 2px; font-size: .82rem; line-height: 1.5; color: var(--text-muted); }
+.he-faculty ul { list-style: none; margin: 0; padding: 0; }
+.he-unitrow { display: grid; grid-template-columns: minmax(0, 1fr) 11.5em 5em; gap: 2px 14px; align-items: baseline; padding: 7px 0; line-height: 1.6; }
+.he-unitrow + .he-unitrow { border-top: 1px solid var(--border-light); }
+/* 沒有學制與人數資料的學校改排兩欄 */
+.he-faculty ul.is-plain { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 28px; align-content: start; }
+.he-faculty ul.is-plain .he-unitrow { border-top: 0; border-bottom: 1px solid var(--border-light); }
+.he-unitrow__name { font-weight: 600; overflow-wrap: anywhere; }
+.he-unitrow__name:only-child { grid-column: 1 / -1; }
+.he-unitrow a { text-decoration: none; }
+.he-unitrow a:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.he-unitrow__levels { font-size: .85rem; color: var(--text-secondary); }
+.he-unitrow__count { font-size: .85rem; text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+.he-sources { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .86rem; line-height: 1.8; color: var(--text-muted); }
+.he-sources h2 { font-size: .95rem; }
+.he-sources ul { list-style: none; margin: 6px 0; padding: 0; }
+.he-sources p { margin: 0; }
+
 @media (max-width: 860px) {
   .he-learn { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .he-unit { gap: 12px; }
@@ -184,4 +272,18 @@
   .he-course__school { flex: 0 0 100%; }
   .he-course a { padding: 0 0 4px; }
   .he-save { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
+  .he-school-hero { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .he-school-hero__line { font-size: 1.05rem; margin-bottom: 8px; }
+  .he-keyfacts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 22px 0 26px; }
+  .he-schools { grid-template-columns: minmax(0, 1fr); }
+  .he-faculty { grid-template-columns: minmax(0, 1fr); }
+  .he-unitrow { grid-template-columns: minmax(0, 1fr) auto; }
+  .he-unitrow__levels { grid-row: 2; grid-column: 1; }
+  .he-org__branches { grid-auto-flow: row; gap: 18px; }
+  .he-org__branch { padding: 0; }
+  .he-org__branch::after, .he-org__branch:not(:first-child)::before { display: none; }
+  .he-org__branch:first-child { padding-top: 20px; }
+}
+@media (max-width: 560px) {
+  .he-gallery { grid-template-columns: minmax(0, 1fr); }
 }
