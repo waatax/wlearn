@@ -337,6 +337,13 @@
 .he-sections h3 { display: flex; gap: 12px; margin: 0 0 4px; font-size: 1.04rem; font-weight: 800; line-height: 1.6; }
 .he-sections h3 span { color: var(--text-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 .he-sections p { margin: 0; line-height: 1.95; max-width: 44em; }
+.he-sections p + p, .he-sections p + ul, .he-sections ul + p { margin-top: 12px; }
+.he-sections__lead { font-weight: 600; }
+.he-sections ul { margin: 0; padding-left: 1.3em; list-style: disc; max-width: 44em; line-height: 1.9; }
+.he-sections ul li { padding: 2px 0; border: 0; }
+.he-sections p.he-sections__eq { padding: 10px 16px; font-family: 'Cambria Math', 'STIX Two Math', Cambria, Georgia, serif; font-size: 1.12rem; background: var(--card-bg); border-left: 3px solid var(--primary); overflow-wrap: anywhere; }
+.he-example > ol { margin: 12px 0 0; padding: 12px 0 0 1.4em; border-top: 1px solid var(--border-light); line-height: 1.9; }
+.he-example > ol li + li { margin-top: 6px; }
 .he-formulas { margin: 0; display: grid; gap: 10px; }
 .he-formulas div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 6px 22px; align-items: center; padding: 14px 18px; background: var(--card-bg); border: 1px solid var(--border-light); border-radius: var(--radius-sm); }
 .he-formulas dt { font-family: 'Cambria Math', 'STIX Two Math', Cambria, Georgia, serif; font-size: 1.14rem; line-height: 1.8; overflow-wrap: anywhere; }

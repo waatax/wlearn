@@ -14,6 +14,23 @@ import { useLanguage } from '../context/LanguageContext';
 const PRACTICE = [['p', '作業與專題', 'Assignments'], ['e', '考試題', 'Exams']];
 
 // 一章的完整內容：概念、小節、公式、例題、常見誤解與各校影片講義
+// 小節詳解：「= 」開頭為獨立公式，「- 」開頭為條列，其餘為段落
+const Passage = ({ lines }) => {
+    const blocks = [];
+    lines.forEach(line => {
+        const kind = line.startsWith('= ') ? 'eq' : line.startsWith('- ') ? 'li' : 'p';
+        const text = kind === 'p' ? line : line.slice(2);
+        if (kind === 'li' && blocks.at(-1)?.kind === 'li') blocks.at(-1).items.push(text);
+        else blocks.push({ kind, items: [text] });
+    });
+    return blocks.map(({ kind, items }) => {
+        if (kind === 'li') return <ul key={items[0]}>{items.map(t => <li key={t}><Rich>{t}</Rich></li>)}</ul>;
+        return kind === 'eq'
+            ? <p key={items[0]} className="he-sections__eq"><Rich>{items[0]}</Rich></p>
+            : <p key={items[0]}><Rich>{items[0]}</Rich></p>;
+    });
+};
+
 export default function HigherEducationChapter() {
     const { deptId, subjectId, chapter } = useParams();
     const { language } = useLanguage();
@@ -67,10 +84,11 @@ export default function HigherEducationChapter() {
                         <section>
                             <h2>{zh ? '本章內容' : 'Outline'}</h2>
                             <ol className="he-sections">
-                                {c.s.map(([title, text], i) => (
+                                {c.s.map(([title, text, more], i) => (
                                     <li key={title}>
                                         <h3><span>{at + 1}.{i + 1}</span>{title}</h3>
-                                        <p><Rich>{text}</Rich></p>
+                                        <p className={more ? 'he-sections__lead' : undefined}><Rich>{text}</Rich></p>
+                                        {more && <Passage lines={more} />}
                                     </li>
                                 ))}
                             </ol>
@@ -78,7 +96,7 @@ export default function HigherEducationChapter() {
 
                         {c.e.length > 0 && (
                             <section>
-                                <h2>{zh ? '關鍵公式' : 'Key equations'}</h2>
+                                <h2>{c.e.some(([f]) => /[=≈≤≥∝<>]/.test(f) && /[A-Za-zΑ-ω]/.test(f)) ? (zh ? '關鍵公式' : 'Key equations') : (zh ? '重點架構' : 'Key structure')}</h2>
                                 <dl className="he-formulas">
                                     {c.e.map(([formula, note]) => <div key={formula}><dt><Rich>{formula}</Rich></dt><dd><Rich>{note}</Rich></dd></div>)}
                                 </dl>
@@ -91,7 +109,9 @@ export default function HigherEducationChapter() {
                                 {c.x.map(([question, answer]) => (
                                     <details key={question} className="he-example">
                                         <summary><Rich>{question}</Rich><small>{zh ? '看解答' : 'Show answer'}</small></summary>
-                                        <p><Rich>{answer}</Rich></p>
+                                        {answer.includes('//')
+                                            ? <ol>{answer.split('//').map(step => <li key={step}><Rich>{step.trim()}</Rich></li>)}</ol>
+                                            : <p><Rich>{answer}</Rich></p>}
                                     </details>
                                 ))}
                             </section>
