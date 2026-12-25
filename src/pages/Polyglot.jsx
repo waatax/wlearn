@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ExternalLink, Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
 import PageShell from '../components/higherEducation/PageShell';
 import WorldMap from '../components/polyglot/WorldMap';
+import { SiteBoard, SitePrompt } from '../components/polyglot/Sites';
 import { GROUPS, LANGUAGES, LANGUAGE_MAP, fsiWeeks } from '../data/polyglot/languages';
+import { SITE_MAP } from '../data/polyglot/sites';
 import { WORLD_LANGS, nationCount, percent, speakers, usageOf, useUsage, useWorld } from '../lib/usePolyglot';
 import { useLanguage } from '../context/LanguageContext';
 import '../styles/polyglot.css';
@@ -13,7 +15,7 @@ const STATUS = {
     2: { zh: '地方官方', en: 'Regional' },
     3: { zh: '行政通用', en: 'Administrative' },
 };
-const CHIP_LIMIT = 24;
+const CHIP_LIMIT = 12;
 
 function CountryChips({ title, list, zh, onPick }) {
     const [open, setOpen] = useState(false);
@@ -48,6 +50,7 @@ function LanguagePanel({ world, lang, usage, zh, onCountry, onClear }) {
                 <span>{nations ? (zh ? `${nations} 國的官方語言` : `Official in ${nations} ${nations === 1 ? 'country' : 'countries'}`) : (zh ? '不是任何國家的全國官方語言' : 'Not a national official language')}</span>
             </p>
             {profile && <Link to={`/polyglot/${lang}`} className="he-btn">{zh ? `開始認識${l.zh}` : `Explore ${l.en}`}<ArrowRight size={16} /></Link>}
+            <SitePrompt lang={lang} />
             <CountryChips key={`${lang}o`} title={zh ? '列為官方語言' : 'Official in'} list={usage.official} zh={zh} onPick={onCountry} />
             <CountryChips key={`${lang}c`} title={zh ? '通用但非官方' : 'Widely spoken in'} list={usage.common} zh={zh} onPick={onCountry} />
         </>
@@ -56,6 +59,7 @@ function LanguagePanel({ world, lang, usage, zh, onCountry, onClear }) {
 
 function CountryPanel({ world, country, lang, zh, onLang, onBack }) {
     const t = world.terr[country];
+    const learn = t.l.filter(([id, pct, status]) => SITE_MAP[id] && (status === 1 || pct >= 30)).slice(0, 2);
     return (
         <>
             <button type="button" className="pg-back" onClick={onBack}>
@@ -77,6 +81,7 @@ function CountryPanel({ world, country, lang, zh, onLang, onBack }) {
                 ))}
             </ul>
             <p className="pg-note">{zh ? '百分比是會說的人口比例，一人可會多種語言，所以總和會超過 100%。' : 'Shares count everyone who speaks a language. People can speak several, so totals exceed 100%.'}</p>
+            {learn.map(([id]) => <SitePrompt key={id} lang={id} />)}
         </>
     );
 }
@@ -170,7 +175,6 @@ export default function Polyglot() {
     const pickLang = (id) => { setFocus(null); go({ lang: id }); };
     const pickCountry = (id) => go({ lang, country: id });
     const findCountry = (id) => { setFocus(id); go({ country: id }); };
-    const sites = LANGUAGES.filter(l => l.site);
 
     return (
         <PageShell title={zh ? 'Polyglot 語言學習' : 'Polyglot'}>
@@ -194,19 +198,7 @@ export default function Polyglot() {
                     </aside>
                 </section>
             )}
-            {world && <CountryTable world={world} zh={zh} />}
-
-            <section className="he-college">
-                <h2>{zh ? '開始學一種語言' : 'Start learning'}</h2>
-                <div className="he-depts">
-                    {sites.map(l => (
-                        <a key={l.id} href={l.site.url} target="_blank" rel="noopener noreferrer" className="he-dept">
-                            <span className="he-dept__name">{world ? (zh ? world.lang[l.id].zh : world.lang[l.id].en) : l.native}<ExternalLink size={14} aria-hidden="true" /></span>
-                            <span className="he-dept__subjects">{zh ? l.site.zh : l.site.en}</span>
-                        </a>
-                    ))}
-                </div>
-            </section>
+            <SiteBoard />
 
             {world && (
                 <section className="he-college">
@@ -228,6 +220,8 @@ export default function Polyglot() {
                     <p className="pg-note">{zh ? 'FSI 週數是美國外交學院訓練英語母語者達到專業工作程度的全日班時間。' : 'FSI weeks are full-time classes for English speakers to reach professional working level.'}</p>
                 </section>
             )}
+
+            {world && <CountryTable world={world} zh={zh} />}
 
             <section className="he-college">
                 <h2>{zh ? '學得更有方法' : 'Learn how to learn languages'}</h2>
