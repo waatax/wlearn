@@ -20,6 +20,15 @@ const summary = (founded, colleges, units, zh) => (zh
     : [`Founded ${founded}`, colleges > 0 && `${colleges} colleges`, units > colleges && `${units} departments`]
 ).filter(Boolean).join(zh ? '，' : ', ');
 
+// 校徽；沒有可自由使用的圖檔時，以校名簡稱代替
+function Emblem({ school, has, className = '' }) {
+    return (
+        <span className={`he-emblem ${className} ${has ? '' : 'is-text'}`} aria-hidden="true">
+            {has ? <img src={`${import.meta.env.BASE_URL}ocw/schools/emblem/${school.id}.webp`} alt="" loading="lazy" /> : <b>{school.short.match(/^[A-Z]+/)?.[0] || school.short.slice(0, 2)}</b>}
+        </span>
+    );
+}
+
 export function SchoolList() {
     const { language } = useLanguage();
     const zh = language === 'zh';
@@ -39,12 +48,13 @@ export function SchoolList() {
                     <h2>{zh ? r.zh : r.en}</h2>
                     <div className="he-schools">
                         {SCHOOLS.filter(s => s.region === r.id).map(s => {
-                            const [head, founded, photo, colleges, units] = data?.[s.id] || [];
+                            const [head, founded, photo, colleges, units, emblem] = data?.[s.id] || [];
                             return (
                                 <Link key={s.id} to={`/higher-education/schools/${s.id}`} className="he-school">
                                     {photo
                                         ? <img src={asset(photo.replace('.webp', '-s.webp'))} alt="" loading="lazy" width="480" height="270" />
                                         : <span className="he-school__blank" aria-hidden="true">{zh ? s.short : s.enShort}</span>}
+                                    {(photo || emblem === 1) && <Emblem school={s} has={emblem} className="he-school__emblem" />}
                                     <span className="he-school__body">
                                         <span className="he-school__name">{zh ? s.zh : s.en}</span>
                                         {zh && head && <span className="he-school__head">{head}</span>}
@@ -131,6 +141,7 @@ function Profile({ info, zh }) {
             </section>
             <section id="units" className="he-block">
                 <h2>{zh ? '學院與系所' : 'Colleges and departments'}</h2>
+                {info.ck && <p className="he-checked">{zh ? `依學校官網核對，${info.ck.replace('-', ' 年 ')} 月` : `Checked against the official website, ${info.ck}`}</p>}
                 <CollegeUnits colleges={info.f} extra={info.x} />
             </section>
             {(info.c || photos.length > 0) && (
@@ -178,6 +189,7 @@ function SchoolPage({ school }) {
         ]}>
             <header className="he-school-hero">
                 <div>
+                    {info && <Emblem school={school} has={!!info.e} className="is-large" />}
                     <h1>{zh ? school.zh : school.en}</h1>
                     <p className="he-subject-hero__alt">{zh ? school.en : school.zh}</p>
                     {info?.head && <p className="he-school-hero__line">{info.head}</p>}
@@ -198,6 +210,11 @@ function SchoolPage({ school }) {
                         <footer className="he-sources">
                             <h2>{zh ? '資料來源' : 'Sources'}</h2>
                             <ul>{info.s.map(([label, url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul>
+                            {info.e && (
+                                <p>
+                                    {zh ? '校徽：' : 'Emblem: '}<a href={info.e[0]} target="_blank" rel="noopener noreferrer">{info.e[2] || 'Wikimedia Commons'}</a>{zh ? `，${info.e[1]}。校徽為各校所有，僅作識別用途。` : `, ${info.e[1]}. Emblems belong to the universities and are shown for identification only.`}
+                                </p>
+                            )}
                             <p>{zh ? '系所與學制會逐年調整，報名或選課前請以學校公告為準。' : 'Departments change over time; check the official site before applying.'}</p>
                         </footer>
                     )}

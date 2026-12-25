@@ -7,18 +7,21 @@ const LEVELS = [
     { key: '學', zh: '學士', en: 'Bachelor' },
     { key: '碩', zh: '碩士', en: 'Master' },
     { key: '專', zh: '碩士在職', en: 'Executive master' },
+    { key: '業', zh: '專業學位', en: 'Professional' },
     { key: '博', zh: '博士', en: 'Doctorate' },
 ];
 
-function UnitRow({ unit: [name, dept, levels = '', students = 0], zh }) {
+// 依官網核對的學校另有英文名（en）與學位代號（degrees）
+function UnitRow({ unit: [name, dept, levels = '', students = 0, en = '', degrees = ''], zh }) {
     return (
         <li className="he-unitrow">
             <span className="he-unitrow__name">
                 {dept && DEPARTMENT_MAP[dept]
                     ? <Link to={`/higher-education/${dept}`} title={zh ? `${DEPARTMENT_MAP[dept].zh}學什麼` : DEPARTMENT_MAP[dept].en}>{name}</Link>
                     : name}
+                {en && <small lang="en">{en}</small>}
             </span>
-            {levels && <span className="he-unitrow__levels">{LEVELS.filter(l => levels.includes(l.key)).map(l => (zh ? l.zh : l.en)).join(zh ? '、' : ', ')}</span>}
+            {levels && <span className="he-unitrow__levels" title={degrees || undefined}>{LEVELS.filter(l => levels.includes(l.key)).map(l => (zh ? l.zh : l.en)).join(zh ? '、' : ', ')}</span>}
             {students > 0 && <span className="he-unitrow__count">{students.toLocaleString()}{zh && ' 人'}</span>}
         </li>
     );
@@ -43,9 +46,9 @@ export default function CollegeUnits({ colleges, extra = [] }) {
                     ))}
                 </div>
             )}
-            {colleges.map(([name, en, depts, note], i) => {
+            {colleges.map(([name, en, depts, note, clinical = []], i) => {
                 const list = depts.filter(visible);
-                if (!list.length) return null;
+                if (!list.length && (level || !clinical.length)) return null;
                 return (
                     <section key={name} id={`college-${i + 1}`} className="he-faculty">
                         <header>
@@ -53,7 +56,13 @@ export default function CollegeUnits({ colleges, extra = [] }) {
                             {en && <p className="he-faculty__en">{en}</p>}
                             {note && <p>{note}</p>}
                         </header>
-                        <ul className={list.some(u => u[2]) ? '' : 'is-plain'}>{list.map(u => <UnitRow key={u[0]} unit={u} zh={zh} />)}</ul>
+                        <ul className={list.some(u => u[2]) ? '' : 'is-plain'}>{list.map(u => <UnitRow key={u[0] + (u[4] || '')} unit={u} zh={zh} />)}</ul>
+                        {!level && clinical.length > 0 && (
+                            <details className="he-fold">
+                                <summary>{zh ? '臨床與附屬教學單位' : 'Clinical and affiliated units'}<small>{clinical.length}</small></summary>
+                                <p className="he-clinical">{clinical.map(([z, e]) => (zh ? z : e || z)).join(zh ? '、' : ', ')}</p>
+                            </details>
+                        )}
                     </section>
                 );
             })}
