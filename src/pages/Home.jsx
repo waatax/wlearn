@@ -8,6 +8,7 @@ import { NAV_SECTIONS, label } from '../lib/navigation';
 import { useLanguage } from '../context/LanguageContext';
 
 const ABOUT = {
+    polyglot: { zh: '世界語言地圖、20 種語言介紹、學習方法與語言知識。', en: 'A world language map, 20 language guides, methods and how languages work.' },
     library: { zh: '近 600 本書的說書影音、作者介紹與研讀筆記。', en: 'Nearly 600 books with video summaries, author profiles and notes.' },
     science: { zh: '記憶、專注、思維模型與有效的讀書方法。', en: 'Memory, focus, mental models and study methods that work.' },
     universe: { zh: '聖經、系統架構、文史、越南語與印尼語等姊妹站。', en: 'Sister sites on scripture, architecture, classics, Vietnamese and Indonesian.' },

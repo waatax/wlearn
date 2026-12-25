@@ -1,6 +1,6 @@
 // 全站導覽的唯一設定來源：頁首、底部導覽列、側邊欄與快速搜尋都從這裡讀取。
 import {
-    Home, GraduationCap, BookOpen, Brain, Compass, Trophy, Flame, TrendingUp, Users, User, Library, School, LayoutGrid,
+    Home, GraduationCap, BookOpen, Brain, Compass, Trophy, Flame, TrendingUp, Users, User, Library, School, LayoutGrid, Languages, Map, Lightbulb, AudioLines,
 } from 'lucide-react';
 
 export const NAV_SECTIONS = [
@@ -11,6 +11,14 @@ export const NAV_SECTIONS = [
             { path: '/higher-education', icon: LayoutGrid, zh: '系所與科目', en: 'Departments', exact: true },
             { path: '/higher-education/schools', icon: School, zh: '大學', en: 'Universities' },
             { path: '/higher-education/saved', icon: Library, zh: '已存課程', en: 'Saved courses' },
+        ],
+    },
+    {
+        id: 'polyglot', path: '/polyglot', icon: Languages, zh: 'Polyglot', en: 'Polyglot',
+        children: [
+            { path: '/polyglot', icon: Map, zh: '語言地圖', en: 'Language map', exact: true },
+            { path: '/polyglot/methods', icon: Lightbulb, zh: '學習方法', en: 'Methods' },
+            { path: '/polyglot/knowledge', icon: AudioLines, zh: '語言知識', en: 'How languages work' },
         ],
     },
     {
