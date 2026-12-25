@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { SPEAKERS } from '../data/polyglot/speakers';
 
 // 世界語言資料（國界＋各國語言）：只在進入 Polyglot 時下載一次，失敗後可重試
 let cache = null;
@@ -7,6 +8,11 @@ const load = () => {
         .then(r => {
             if (!r.ok) throw new Error(`world.json ${r.status}`);
             return r.json();
+        })
+        .then(world => {
+            // 全球總人數以 Ethnologue 為準，全站各處顯示同一個數字；其餘語言沿用 CLDR
+            Object.entries(SPEAKERS).forEach(([id, [, total]]) => { world.lang[id].sp = total * 1e6; });
+            return world;
         })
         .catch(err => { cache = null; throw err; });
     return cache;
@@ -48,10 +54,19 @@ export function usageOf(world, lang) {
 export const useUsage = (world, lang) => useMemo(() => (world && lang ? usageOf(world, lang) : null), [world, lang]);
 
 export function speakers(n, zh) {
-    if (zh) return n >= 1e8 ? `約 ${(n / 1e8).toFixed(1)} 億人` : n >= 1e4 ? `約 ${Math.round(n / 1e4).toLocaleString()} 萬人` : `約 ${n.toLocaleString()} 人`;
+    if (zh) return n >= 1e8 ? `約 ${(Math.round(n / 1e7) / 10).toFixed(1)} 億人` : n >= 1e4 ? `約 ${Math.round(n / 1e4).toLocaleString()} 萬人` : `約 ${n.toLocaleString()} 人`;
     return n >= 1e9 ? `about ${(n / 1e9).toFixed(1)} billion` : n >= 1e6 ? `about ${Math.round(n / 1e6)} million` : `about ${n.toLocaleString()}`;
 }
 
 export const percent = (p) => (p < 1 ? '<1%' : `${Math.round(p)}%`);
 
 export const nationCount = (list) => list.filter(x => !x.t.dep).length;
+
+// 列為全國官方語言的國家數，由多到少
+export function rankByNations(world, limit) {
+    const count = {};
+    Object.values(world.terr).filter(t => !t.dep).forEach(t => t.l.forEach(([id, , status]) => {
+        if (status === 1) count[id] = (count[id] || 0) + 1;
+    }));
+    return Object.entries(count).sort((a, b) => b[1] - a[1] || world.lang[b[0]].sp - world.lang[a[0]].sp).slice(0, limit);
+}
