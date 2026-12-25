@@ -20,6 +20,49 @@ export function LectureLink({ lecture: [source, title, url, kind], sources, zh }
     );
 }
 
+// 小節末的出處：這一節改寫自哪幾份講義
+export function SectionSources({ files, sources, zh }) {
+    return (
+        <p className="he-from">
+            {zh ? '整理自：' : 'Adapted from: '}
+            {files.map(([source, title, url], i) => {
+                const [school, course, , teacher] = sources[source];
+                return (
+                    <React.Fragment key={url}>
+                        {i > 0 && (zh ? '；' : '; ')}
+                        <a href={url} target="_blank" rel="noopener noreferrer">{title}</a>
+                        {zh ? `（${SCHOOL_MAP[school].short}〈${course}〉${teacher ? `，${teacher}` : ''}）` : ` (${SCHOOL_MAP[school].enShort}, ${course}${teacher ? `, ${teacher}` : ''})`}
+                    </React.Fragment>
+                );
+            })}
+        </p>
+    );
+}
+
+const fileSize = (kb) => (kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.max(1, kb)} KB`);
+
+// 依課程分組的講義檔，直接連到學校網站上的原檔
+export function Handouts({ files, sources, zh }) {
+    const courses = [...new Set(files.map(f => f[0]))];
+    return courses.map(source => {
+        const [school, course, url, teacher] = sources[source];
+        return (
+            <div key={source} className="he-handouts">
+                <p><a href={url} target="_blank" rel="noopener noreferrer">{course}</a><small>{zh ? SCHOOL_MAP[school].short : SCHOOL_MAP[school].enShort}{teacher && `｜${teacher}`}</small></p>
+                <ul>
+                    {files.filter(f => f[0] === source).map(([, title, file, type, kb]) => (
+                        <li key={file}>
+                            <a href={file} target="_blank" rel="noopener noreferrer">
+                                <FileText size={15} aria-hidden="true" /><span>{title}</span><small>{type.toUpperCase()}・{fileSize(kb)}</small>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        );
+    });
+}
+
 // 可內嵌的講課影片：先顯示縮圖，按下才載入 YouTube 播放器
 export function VideoPlayer({ videos, sources, zh }) {
     const [at, setAt] = useState(0);

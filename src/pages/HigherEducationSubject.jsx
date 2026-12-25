@@ -5,7 +5,7 @@ import PageShell from '../components/higherEducation/PageShell';
 import CourseRow from '../components/higherEducation/CourseRow';
 import Offerings from '../components/higherEducation/Offerings';
 import Framework from '../components/higherEducation/Framework';
-import { LectureLink } from '../components/higherEducation/Lectures';
+import { Handouts, LectureLink } from '../components/higherEducation/Lectures';
 import NotFound from './NotFound';
 import { COLLEGE_MAP, SUBJECT_MAP } from '../data/higherEducation/taxonomy';
 import { SCHOOLS, SCHOOL_MAP, searchUrl } from '../data/higherEducation/schools';
@@ -31,7 +31,7 @@ const subjectPath = (s) => `/higher-education/${s.dept.id}/${s.id}`;
 // 有完整章節內容的單元：標題連到章節頁，列出小節與教材數量
 function ChapterSummary({ unit, to, zh }) {
     const count = (kinds) => unit.l.filter(l => kinds.includes(l[3])).length;
-    const [videos, notes] = [count('v'), count('ns')];
+    const [videos, notes] = [count('v'), unit.h?.length || count('ns')];
     return (
         <div className="he-unit__body">
             <h3><Link to={to}>{unit.t}</Link></h3>
@@ -66,6 +66,12 @@ function Unit({ unit, index, sources, done, onToggle, to, zh }) {
                     <button type="button" className="he-more" onClick={() => setOpen(!open)} aria-expanded={open}>
                         {open ? (zh ? '收合' : 'Show fewer') : (zh ? `再看 ${extra} 個講次` : `${extra} more lectures`)}
                     </button>
+                )}
+                {unit.h && (
+                    <details className="he-unit__files">
+                        <summary>{zh ? `講義與投影片原檔（${unit.h.length} 份）` : `Lecture notes and slides (${unit.h.length})`}</summary>
+                        <Handouts files={unit.h} sources={sources} zh={zh} />
+                    </details>
                 )}
             </div>}
         </li>

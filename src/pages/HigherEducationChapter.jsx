@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import PageShell from '../components/higherEducation/PageShell';
 import Rich from '../components/higherEducation/Rich';
-import { LectureLink, VideoPlayer } from '../components/higherEducation/Lectures';
+import { Handouts, LectureLink, SectionSources, VideoPlayer } from '../components/higherEducation/Lectures';
 import NotFound from './NotFound';
 import { SUBJECT_MAP } from '../data/higherEducation/taxonomy';
 import { SCHOOL_MAP } from '../data/higherEducation/schools';
@@ -84,14 +84,21 @@ export default function HigherEducationChapter() {
                         <section>
                             <h2>{zh ? '本章內容' : 'Outline'}</h2>
                             <ol className="he-sections">
-                                {c.s.map(([title, text, more], i) => (
+                                {c.s.map(([title, text, more, from], i) => (
                                     <li key={title}>
                                         <h3><span>{at + 1}.{i + 1}</span>{title}</h3>
                                         <p className={more ? 'he-sections__lead' : undefined}><Rich>{text}</Rich></p>
                                         {more && <Passage lines={more} />}
+                                        {from && <SectionSources files={from} sources={data.x} zh={zh} />}
                                     </li>
                                 ))}
                             </ol>
+                            {c.s.some(section => section[3]) && (
+                                <p className="he-licence">{zh
+                                    ? '標有「整理自」的小節，由列出的講義翻譯、改寫並整合而成，原作者未參與或背書。這些小節依原授權，以'
+                                    : 'Sections with sources are translated and adapted from the listed notes; the original authors have not endorsed them. They are shared under '}
+                                    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>{zh ? ' 釋出。' : '.'}</p>
+                            )}
                         </section>
 
                         {c.e.length > 0 && (
@@ -138,6 +145,13 @@ export default function HigherEducationChapter() {
                                         {others.map(l => <li key={l[1] + l[2]}><LectureLink lecture={l} sources={data.x} zh={zh} /></li>)}
                                     </ul>
                                 )}
+                            </section>
+                        )}
+
+                        {unit.h && (
+                            <section>
+                                <h2>{zh ? '講義與投影片原檔' : 'Lecture notes and slides'}</h2>
+                                <Handouts files={unit.h} sources={data.x} zh={zh} />
                             </section>
                         )}
 

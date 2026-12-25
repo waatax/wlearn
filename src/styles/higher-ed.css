@@ -380,6 +380,25 @@
 .he-lectures a:hover > span:not(.he-tag) { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
 .he-lectures svg { flex: none; margin-top: .25em; color: var(--text-muted); }
 .he-practice { margin-top: 0; }
+.he-sections p.he-from { margin-top: 12px; font-size: .84rem; line-height: 1.7; color: var(--text-muted); overflow-wrap: anywhere; }
+.he-from a, .he-licence a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.he-from a:hover, .he-licence a:hover { color: var(--primary); }
+.he-licence { max-width: 48em; margin: 16px 0 0; font-size: .84rem; line-height: 1.75; color: var(--text-muted); }
+.he-handouts + .he-handouts { margin-top: 26px; }
+.he-handouts > p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 6px; font-size: 1rem; font-weight: 700; line-height: 1.6; color: var(--text); }
+.he-handouts > p a { text-decoration: none; }
+.he-handouts > p a:hover { color: var(--primary); }
+.he-handouts small { color: var(--text-muted); font-weight: 400; font-size: .84rem; }
+.he-handouts ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-light); }
+.he-handouts li a { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-light); font-size: .94rem; line-height: 1.55; text-decoration: none; }
+.he-handouts li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.he-handouts li a:hover span { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.he-handouts li small { flex: none; font-variant-numeric: tabular-nums; }
+.he-unit__files { margin-top: 14px; }
+.he-unit__files summary { width: fit-content; padding: 8px 0; font-weight: 700; cursor: pointer; }
+.he-unit__files summary:hover { color: var(--primary); }
+.he-unit__files .he-handouts { margin-top: 10px; }
+.he-handouts svg { flex: none; margin-top: .25em; color: var(--text-muted); }
 .he-practice li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 10px 0; border-bottom: 1px solid var(--border-light); line-height: 1.55; }
 .he-practice small { color: var(--text-muted); }
 .he-finish { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; margin-top: 40px; padding: 0 22px; border: 2px solid var(--primary); border-radius: 999px; background: none; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; }
