@@ -6,7 +6,8 @@ import WorldMap from '../components/polyglot/WorldMap';
 import { SiteBoard, SitePrompt } from '../components/polyglot/Sites';
 import { GROUPS, LANGUAGES, LANGUAGE_MAP, fsiWeeks } from '../data/polyglot/languages';
 import { SITE_MAP } from '../data/polyglot/sites';
-import { WORLD_LANGS, nationCount, percent, speakers, usageOf, useUsage, useWorld } from '../lib/usePolyglot';
+import { SPEAKERS, TOP_LANGS, worldShare } from '../data/polyglot/speakers';
+import { WORLD_LANGS, nationCount, percent, rankByNations, speakers, useUsage, useWorld } from '../lib/usePolyglot';
 import { useLanguage } from '../context/LanguageContext';
 import '../styles/polyglot.css';
 
@@ -17,16 +18,31 @@ const STATUS = {
 };
 const CHIP_LIMIT = 12;
 
-function CountryChips({ title, list, zh, onPick }) {
+const headcount = (n, zh) => {
+    if (zh) return n >= 1e8 ? `${(Math.round(n / 1e7) / 10).toFixed(1)} 億` : n >= 1e4 ? `${Math.round(n / 1e4).toLocaleString()} 萬` : '<1 萬';
+    return n >= 1e9 ? `${(n / 1e9).toFixed(2)}B` : n >= 1e6 ? `${Math.round(n / 1e6)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}K` : '<1K';
+};
+
+function Sort({ value, onChange, label, options }) {
+    return (
+        <div className="pg-sort" role="group" aria-label={label}>
+            {options.map(([id, text]) => <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)}>{text}</button>)}
+        </div>
+    );
+}
+
+function CountryChips({ title, list, sort, zh, onPick }) {
     const [open, setOpen] = useState(false);
     if (!list.length) return null;
-    const shown = open ? list : list.slice(0, CHIP_LIMIT);
+    // usageOf 已依使用人數排好；依比例時主權國家在前，屬地在後
+    const sorted = sort === 'share' ? [...list].sort((a, b) => !!a.t.dep - !!b.t.dep || b.pct - a.pct) : list;
+    const shown = open ? sorted : sorted.slice(0, CHIP_LIMIT);
     return (
         <>
             <h3>{title}</h3>
             <div className="pg-chips">
                 {shown.map(({ id, t, pct }) => (
-                    <button key={id} type="button" onClick={() => onPick(id)}>{zh ? t.zh : t.en}<small>{percent(pct)}</small></button>
+                    <button key={id} type="button" onClick={() => onPick(id)}>{zh ? t.zh : t.en}<small>{sort === 'share' ? percent(pct) : headcount(t.pop * pct / 100, zh)}</small></button>
                 ))}
                 {list.length > CHIP_LIMIT && !open && (
                     <button type="button" className="is-more" onClick={() => setOpen(true)}>{zh ? `顯示全部 ${list.length} 個` : `Show all ${list.length}`}</button>
@@ -40,6 +56,7 @@ function LanguagePanel({ world, lang, usage, zh, onCountry, onClear }) {
     const l = world.lang[lang];
     const profile = LANGUAGE_MAP[lang];
     const nations = nationCount(usage.official);
+    const [sort, setSort] = useState('people');
     return (
         <>
             <button type="button" className="pg-back" onClick={onClear}><ArrowLeft size={15} />{zh ? '所有語言' : 'All languages'}</button>
@@ -51,8 +68,9 @@ function LanguagePanel({ world, lang, usage, zh, onCountry, onClear }) {
             </p>
             {profile && <Link to={`/polyglot/${lang}`} className="he-btn">{zh ? `開始認識${l.zh}` : `Explore ${l.en}`}<ArrowRight size={16} /></Link>}
             <SitePrompt lang={lang} />
-            <CountryChips key={`${lang}o`} title={zh ? '列為官方語言' : 'Official in'} list={usage.official} zh={zh} onPick={onCountry} />
-            <CountryChips key={`${lang}c`} title={zh ? '通用但非官方' : 'Widely spoken in'} list={usage.common} zh={zh} onPick={onCountry} />
+            <Sort value={sort} onChange={setSort} label={zh ? '國家排序方式' : 'Sort countries by'} options={[['people', zh ? '依使用人數' : 'By speakers'], ['share', zh ? '依人口比例' : 'By share']]} />
+            <CountryChips key={`${lang}o`} title={zh ? '列為官方語言' : 'Official in'} list={usage.official} sort={sort} zh={zh} onPick={onCountry} />
+            <CountryChips key={`${lang}c`} title={zh ? '通用但非官方' : 'Widely spoken in'} list={usage.common} sort={sort} zh={zh} onPick={onCountry} />
         </>
     );
 }
@@ -87,23 +105,37 @@ function CountryPanel({ world, country, lang, zh, onLang, onBack }) {
 }
 
 function OverviewPanel({ world, zh, onLang }) {
-    const rows = useMemo(() => WORLD_LANGS.map(id => ({ id, n: nationCount(usageOf(world, id).official) })).sort((a, b) => b.n - a.n), [world]);
+    const [sort, setSort] = useState('people');
+    const byNations = useMemo(() => rankByNations(world, 12), [world]);
+    const people = sort === 'people';
+    const rows = people ? TOP_LANGS.map(id => [id, SPEAKERS[id][1]]) : byNations;
+    const max = rows[0][1];
     return (
         <>
-            <h2>{zh ? '跨越最多國家的語言' : 'Languages that cross borders'}</h2>
-            <p className="pg-note">{zh ? '選一種語言，地圖會標出所有使用國家；也可以直接點國家。' : 'Pick a language to see every country that uses it, or click a country.'}</p>
-            <ul className="pg-legend">
-                {rows.map(({ id, n }) => (
+            <h2>{zh ? '前 12 大語言' : 'Top 12 languages'}</h2>
+            <Sort value={sort} onChange={setSort} label={zh ? '語言排序方式' : 'Rank languages by'} options={[['people', zh ? '依使用人口' : 'By speakers'], ['nations', zh ? '依官方國家數' : 'By countries']]} />
+            <ol className="pg-rank">
+                {rows.map(([id, n], i) => (
                     <li key={id}>
                         <button type="button" onClick={() => onLang(id)}>
-                            <i className={`is-${id}`} aria-hidden="true" />
-                            <span>{zh ? world.lang[id].zh : world.lang[id].en}</span>
-                            <small>{zh ? `${n} 國官方語言` : `official in ${n}`}</small>
+                            <span className="pg-rank__no">{i + 1}</span>
+                            <span className="pg-rank__name">{zh ? world.lang[id].zh : world.lang[id].en}{WORLD_LANGS.includes(id) && <i className={`is-${id}`} aria-hidden="true" />}</span>
+                            <span className="pg-rank__n">{people ? headcount(n * 1e6, zh) : (zh ? `${n} 國` : n)}</span>
+                            {people && <strong>{worldShare(id).toFixed(1)}%</strong>}
+                            <span className="pg-rank__bar" aria-hidden="true">
+                                {people
+                                    ? <><i style={{ width: `${SPEAKERS[id][0] / max * 100}%` }} /><i className="is-second" style={{ width: `${(n - SPEAKERS[id][0]) / max * 100}%` }} /></>
+                                    : <i style={{ width: `${n / max * 100}%` }} />}
+                            </span>
                         </button>
                     </li>
                 ))}
-            </ul>
-            <p className="pg-note">{zh ? '顏色代表各國的主要語言，沒有上色的國家以其他語言為主。' : 'Colours show each country’s main language. Uncoloured countries mainly use another one.'}</p>
+            </ol>
+            {people && <p className="pg-key pg-rank__key"><span><i className="is-native" />{zh ? '母語' : 'Native'}</span><span><i className="is-second" />{zh ? '第二語言' : 'Second language'}</span></p>}
+            <p className="pg-note">
+                {people && (zh ? '% 是占世界人口的比例。阿拉伯語指現代標準阿拉伯語，各地方言另計。' : '% is the share of world population. Arabic means Modern Standard Arabic; dialects are counted separately. ')}
+                {zh ? '圓點是地圖上的顏色，代表該國的主要語言。' : 'Dots match the map colours, which show each country’s main language.'}
+            </p>
         </>
     );
 }
@@ -207,7 +239,7 @@ export default function Polyglot() {
                         <div key={g.id} className="pg-group">
                             <h3>{zh ? g.zh : g.en}</h3>
                             <div className="pg-langs">
-                                {LANGUAGES.filter(l => l.group === g.id).map(l => (
+                                {LANGUAGES.filter(l => l.group === g.id).sort((a, b) => world.lang[b.id].sp - world.lang[a.id].sp).map(l => (
                                     <Link key={l.id} to={`/polyglot/${l.id}`}>
                                         <strong>{zh ? world.lang[l.id].zh : world.lang[l.id].en}</strong>
                                         <span lang={l.id} dir={l.rtl ? 'rtl' : undefined}>{l.native}</span>
@@ -232,8 +264,9 @@ export default function Polyglot() {
             </section>
 
             <p className="pg-source">
-                {zh ? '語言與人口：' : 'Languages and population: '}<a href="https://cldr.unicode.org/" target="_blank" rel="noopener noreferrer">Unicode CLDR{world ? ` ${world.cldr}` : ''}</a>
-                {zh ? '，為估計值，含第二語言使用者。法語、俄語與阿拉伯語在少數國家的官方地位已依現況修正。國界：' : ', estimates that include second-language speakers. The status of French, Russian and Arabic is corrected for a few countries. Borders: '}
+                {zh ? '各語言的全球使用人口：' : 'Speakers worldwide: '}<a href="https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers" target="_blank" rel="noopener noreferrer">{zh ? 'Ethnologue 2026（經 Wikipedia）' : 'Ethnologue 2026 (via Wikipedia)'}</a>
+                {zh ? '，占比以世界人口 83 億計算；台語與菲律賓語等採 CLDR。各國的語言與人口：' : ', shares based on 8.3 billion people; Taiwanese, Filipino and others use CLDR. Languages by country: '}<a href="https://cldr.unicode.org/" target="_blank" rel="noopener noreferrer">Unicode CLDR{world ? ` ${world.cldr}` : ''}</a>
+                {zh ? '，為估計值，含第二語言使用者，統計方法不同，各國加總與全球總數不會一致。法語、俄語與阿拉伯語在少數國家的官方地位已依現況修正。國界：' : ', estimates that include second-language speakers. Methods differ, so country figures do not add up to the worldwide totals. The status of French, Russian and Arabic is corrected for a few countries. Borders: '}
                 <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>
                 {zh ? '，僅供示意。' : ', for illustration only.'}
             </p>
