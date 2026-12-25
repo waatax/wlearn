@@ -411,3 +411,8 @@
   .he-frame h3 { padding-top: 0; }
   .he-formulas div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 整科教材 PDF */
+.he-main .he-book { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 44px; margin-top: 18px; padding: 8px 16px; border: 1px solid var(--primary); border-radius: 8px; color: var(--primary); font-size: .95rem; font-weight: 700; text-decoration: none; }
+.he-main .he-book:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
+.he-book small { color: var(--text-muted); font-size: .84rem; font-weight: 400; }

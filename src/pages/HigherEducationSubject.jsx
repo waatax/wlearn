@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Search } from 'lucide-react';
 import PageShell from '../components/higherEducation/PageShell';
 import CourseRow from '../components/higherEducation/CourseRow';
 import Offerings from '../components/higherEducation/Offerings';
+import Book from '../components/higherEducation/Book';
 import Framework from '../components/higherEducation/Framework';
 import { Handouts, LectureLink } from '../components/higherEducation/Lectures';
 import NotFound from './NotFound';
@@ -208,6 +209,7 @@ export default function HigherEducationSubject() {
                         {next.length > 0 && <span>{zh ? '接著學' : 'Then'} {links(next)}</span>}
                     </p>
                 )}
+                <Book subjectId={subject.id} zh={zh} />
             </header>
 
             <div className="he-learn">

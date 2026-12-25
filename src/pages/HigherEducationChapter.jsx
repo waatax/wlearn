@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import PageShell from '../components/higherEducation/PageShell';
+import Book from '../components/higherEducation/Book';
 import Rich from '../components/higherEducation/Rich';
 import { Handouts, LectureLink, SectionSources, VideoPlayer } from '../components/higherEducation/Lectures';
 import NotFound from './NotFound';
@@ -75,6 +76,7 @@ export default function HigherEducationChapter() {
                             <p className="he-chapter__no">{zh ? `第 ${at + 1} 章，共 ${data.u.length} 章` : `Chapter ${at + 1} of ${data.u.length}`}</p>
                             <h1>{unit.t}</h1>
                             <p className="he-chapter__question"><Rich>{c.q}</Rich></p>
+                            <Book subjectId={subjectId} chapter={at} zh={zh} />
                         </header>
 
                         <section>
