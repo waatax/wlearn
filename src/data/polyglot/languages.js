@@ -20,7 +20,6 @@ export const GROUPS = [
 export const LANGUAGES = [
     {
         id: 'en', group: 'europe', native: 'English', tts: 'en-US', he: 1,
-        site: { url: 'https://waatax.github.io/ENG/', zh: 'English Quest：從零到近母語的英文主線', en: 'English Quest, a guided path from zero' },
         family: { zh: '印歐語系・日耳曼語族', en: 'Indo-European, Germanic' }, script: { zh: '拉丁字母', en: 'Latin alphabet' }, order: 'SVO',
         easy: { zh: '語序和華語接近，名詞沒有陰陽性。教材、影音和考試資源最多。', en: 'Word order is close to Mandarin, nouns have no gender, and no language has more learning material.' },
         hard: { zh: '拼字和發音常常對不上，要連重音、弱讀和時態一起練。', en: 'Spelling often does not match sound. Stress, weak forms and tense need steady practice.' },
@@ -30,7 +29,6 @@ export const LANGUAGES = [
     },
     {
         id: 'ja', group: 'eastasia', native: '日本語', tts: 'ja-JP', he: 3, fsi: [88],
-        site: { url: 'https://waatax.github.io/JPN/', zh: '東京日語散步', en: 'Tokyo Japanese walk' },
         family: { zh: '日本語系', en: 'Japonic' }, script: { zh: '平假名、片假名、漢字', en: 'Hiragana, katakana and kanji' }, order: 'SOV',
         easy: { zh: '漢字詞彙多，看得懂的招牌與文章比想像中多。', en: 'Shared Chinese characters let you guess a good deal of written text.' },
         hard: { zh: '動詞放在句尾，靠助詞標示關係，還要依對象選用敬語。漢字也常有多種讀音。', en: 'Verbs come last, particles mark roles, politeness levels vary, and kanji have several readings.' },
@@ -67,7 +65,6 @@ export const LANGUAGES = [
     },
     {
         id: 'vi', group: 'sea', native: 'Tiếng Việt', tts: 'vi-VN', he: 8, fsi: [44],
-        site: { url: 'https://waatax.github.io/Viet/', zh: '越語學習通', en: 'Vietnamese in everyday scenes' },
         family: { zh: '南亞語系・越語支', en: 'Austroasiatic, Vietic' }, script: { zh: '國語字（拉丁字母加聲調符號）', en: 'Chữ Quốc ngữ (Latin with diacritics)' }, order: 'SVO', tones: 6,
         easy: { zh: '有大量漢越詞，例如 đại học（大學）；動詞不變化，語序也和華語接近。', en: 'Many words come from Chinese, such as đại học (university). Verbs do not conjugate.' },
         hard: { zh: '六個聲調中有些帶喉塞或嘎裂音，形容詞放在名詞後面，稱謂依年齡輩分選擇。', en: 'Six tones, some with a glottal catch; adjectives follow nouns; pronouns depend on age and rank.' },
@@ -77,7 +74,6 @@ export const LANGUAGES = [
     },
     {
         id: 'id', group: 'sea', native: 'Bahasa Indonesia', tts: 'id-ID', he: 8, fsi: [36],
-        site: { url: 'https://waatax.github.io/Indonesia/', zh: '印尼文學習網', en: 'Indo Learning Hub' },
         family: { zh: '南島語系・馬來－玻里尼西亞語族', en: 'Austronesian, Malayo-Polynesian' }, script: { zh: '拉丁字母', en: 'Latin alphabet' }, order: 'SVO',
         easy: { zh: '看到字幾乎就會唸，沒有聲調、動詞變位和名詞性別。', en: 'Spelling is nearly phonetic, with no tones, conjugation or gender.' },
         hard: { zh: '詞綴 me-、ber-、-kan、-i 會改變詞義，口語和書面語差距也不小。', en: 'Affixes such as me-, ber-, -kan and -i change meaning, and speech differs from formal writing.' },

@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import PageShell from '../components/higherEducation/PageShell';
 import WorldMap from '../components/polyglot/WorldMap';
+import { SiteModules } from '../components/polyglot/Sites';
 import SpeakButton from '../components/polyglot/SpeakButton';
 import NotFound from './NotFound';
 import { LANGUAGE_MAP, PHRASE_LABELS, coursePath, fsiWeeks } from '../data/polyglot/languages';
@@ -38,6 +39,8 @@ function Guide({ l }) {
                 {l.tones && <div><dt>{zh ? '聲調' : 'Tones'}</dt><dd>{l.tones}</dd></div>}
                 {l.fsi && <div><dt>{zh ? 'FSI 訓練時間' : 'FSI training'}</dt><dd>{fsiWeeks(l)} {zh ? '週（英語母語者）' : 'weeks (English speakers)'}</dd></div>}
             </dl>
+
+            <SiteModules lang={l.id} />
 
             <section className="he-block">
                 <h2>{zh ? '使用國家' : 'Where it is used'}</h2>
@@ -80,7 +83,6 @@ function Guide({ l }) {
             <section className="he-block">
                 <h2>{zh ? '接著學' : 'Keep going'}</h2>
                 <div className="he-depts">
-                    {l.site && <a href={l.site.url} target="_blank" rel="noopener noreferrer" className="he-dept"><span className="he-dept__name">{t(l.site)}<ExternalLink size={14} aria-hidden="true" /></span><span className="he-dept__subjects">{zh ? '從基礎開始練習的互動學習站' : 'Interactive practice from the basics'}</span></a>}
                     {subject && <Link to={path} className="he-dept"><span className="he-dept__name">{zh ? '大學開放課程' : 'Open university courses'}</span><span className="he-dept__subjects">{zh ? `高等教育・${subject.zh}` : `Higher Education: ${subject.en}`}</span></Link>}
                     <Link to="/polyglot/methods" className="he-dept"><span className="he-dept__name">{zh ? '學習方法' : 'Methods'}</span><span className="he-dept__subjects">{zh ? '安排時間，選擇適合的練習法' : 'Plan your time and choose how to practise'}</span></Link>
                 </div>
