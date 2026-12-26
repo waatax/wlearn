@@ -39,6 +39,22 @@ export function SectionSources({ files, sources, zh }) {
     );
 }
 
+// 小節末引用的網路資料：政府、國際組織或學術機構的公開頁面
+export function WebSources({ pages, zh }) {
+    return (
+        <p className="he-from">
+            {zh ? '網路資料：' : 'Web sources: '}
+            {pages.map(([title, publisher, url], i) => (
+                <React.Fragment key={url}>
+                    {i > 0 && (zh ? '；' : '; ')}
+                    <a href={url} target="_blank" rel="noopener noreferrer">{title}</a>
+                    {zh ? `（${publisher}）` : ` (${publisher})`}
+                </React.Fragment>
+            ))}
+        </p>
+    );
+}
+
 const fileSize = (kb) => (kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.max(1, kb)} KB`);
 
 // 依課程分組的講義檔，直接連到學校網站上的原檔

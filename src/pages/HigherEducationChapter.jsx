@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import PageShell from '../components/higherEducation/PageShell';
 import Book from '../components/higherEducation/Book';
 import Rich from '../components/higherEducation/Rich';
-import { Handouts, LectureLink, SectionSources, VideoPlayer } from '../components/higherEducation/Lectures';
+import { Handouts, LectureLink, SectionSources, VideoPlayer, WebSources } from '../components/higherEducation/Lectures';
 import NotFound from './NotFound';
 import { SUBJECT_MAP } from '../data/higherEducation/taxonomy';
 import { SCHOOL_MAP } from '../data/higherEducation/schools';
@@ -86,16 +86,17 @@ export default function HigherEducationChapter() {
                         <section>
                             <h2>{zh ? '本章內容' : 'Outline'}</h2>
                             <ol className="he-sections">
-                                {c.s.map(([title, text, more, from], i) => (
+                                {c.s.map(([title, text, more, from, web], i) => (
                                     <li key={title}>
                                         <h3><span>{at + 1}.{i + 1}</span>{title}</h3>
                                         <p className={more ? 'he-sections__lead' : undefined}><Rich>{text}</Rich></p>
                                         {more && <Passage lines={more} />}
-                                        {from && <SectionSources files={from} sources={data.x} zh={zh} />}
+                                        {from?.length > 0 && <SectionSources files={from} sources={data.x} zh={zh} />}
+                                        {web && <WebSources pages={web} zh={zh} />}
                                     </li>
                                 ))}
                             </ol>
-                            {c.s.some(section => section[3]) && (
+                            {c.s.some(section => section[3]?.length) && (
                                 <p className="he-licence">{zh
                                     ? '標有「整理自」的小節，由列出的講義翻譯、改寫並整合而成，原作者未參與或背書。這些小節依原授權，以'
                                     : 'Sections with sources are translated and adapted from the listed notes; the original authors have not endorsed them. They are shared under '}
@@ -135,6 +136,20 @@ export default function HigherEducationChapter() {
                                         <div><dt>{zh ? '實際' : 'Fact'}</dt><dd><Rich>{right}</Rich></dd></div>
                                     </dl>
                                 ))}
+                            </section>
+                        )}
+
+                        {c.b && (
+                            <section>
+                                <h2>{zh ? '課本章節對照' : 'Textbook chapters'}</h2>
+                                <dl className="he-formulas he-textbooks">
+                                    {c.b.map(([book, chapters, url]) => (
+                                        <div key={book}>
+                                            <dt>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{book}</a> : book}</dt>
+                                            <dd>{chapters}</dd>
+                                        </div>
+                                    ))}
+                                </dl>
                             </section>
                         )}
 
