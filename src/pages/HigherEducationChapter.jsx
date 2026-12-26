@@ -32,6 +32,16 @@ const Passage = ({ lines }) => {
     });
 };
 
+// 題目列表：先看題目，點開才顯示解答；解答以 // 分步
+const Questions = ({ items, zh }) => items.map(([question, answer]) => (
+    <details key={question} className="he-example">
+        <summary><Rich>{question}</Rich><small>{zh ? '看解答' : 'Show answer'}</small></summary>
+        {answer.includes('//')
+            ? <ol>{answer.split('//').map(step => <li key={step}><Rich>{step.trim()}</Rich></li>)}</ol>
+            : <p><Rich>{answer}</Rich></p>}
+    </details>
+));
+
 export default function HigherEducationChapter() {
     const { deptId, subjectId, chapter } = useParams();
     const { language } = useLanguage();
@@ -116,14 +126,7 @@ export default function HigherEducationChapter() {
                         {c.x.length > 0 && (
                             <section>
                                 <h2>{zh ? '例題' : 'Worked example'}</h2>
-                                {c.x.map(([question, answer]) => (
-                                    <details key={question} className="he-example">
-                                        <summary><Rich>{question}</Rich><small>{zh ? '看解答' : 'Show answer'}</small></summary>
-                                        {answer.includes('//')
-                                            ? <ol>{answer.split('//').map(step => <li key={step}><Rich>{step.trim()}</Rich></li>)}</ol>
-                                            : <p><Rich>{answer}</Rich></p>}
-                                    </details>
-                                ))}
+                                <Questions items={c.x} zh={zh} />
                             </section>
                         )}
 
@@ -136,6 +139,14 @@ export default function HigherEducationChapter() {
                                         <div><dt>{zh ? '實際' : 'Fact'}</dt><dd><Rich>{right}</Rich></dd></div>
                                     </dl>
                                 ))}
+                            </section>
+                        )}
+
+                        {c.t && (
+                            <section>
+                                <h2>{zh ? '學習檢核' : 'Check your understanding'}</h2>
+                                <p>{zh ? '先不看內文試著回答，再打開解答比對。答不出來的，回到對應小節重讀。' : 'Try each question before opening the answer, then revisit any section you missed.'}</p>
+                                <Questions items={c.t} zh={zh} />
                             </section>
                         )}
 
