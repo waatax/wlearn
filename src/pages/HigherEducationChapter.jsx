@@ -15,18 +15,19 @@ import { useLanguage } from '../context/LanguageContext';
 const PRACTICE = [['p', '作業與專題', 'Assignments'], ['e', '考試題', 'Exams']];
 
 // 一章的完整內容：概念、小節、公式、例題、常見誤解與各校影片講義
-// 小節詳解：「= 」開頭為獨立公式，「- 」開頭為條列，「> 」開頭為程式碼，其餘為段落
-const Passage = ({ lines }) => {
+// 小節詳解：「= 」開頭為獨立公式，「- 」開頭為條列，「> 」開頭為程式碼，「~ 」開頭為執行結果，其餘為段落
+const Passage = ({ lines, zh }) => {
     const blocks = [];
     lines.forEach(line => {
-        const kind = line.startsWith('= ') ? 'eq' : line.startsWith('- ') ? 'li' : line.startsWith('> ') || line === '>' ? 'code' : 'p';
+        const kind = line.startsWith('= ') ? 'eq' : line.startsWith('- ') ? 'li' : line.startsWith('> ') || line === '>' ? 'code' : line.startsWith('~ ') ? 'out' : 'p';
         const text = kind === 'p' ? line : line.slice(2);
-        if ((kind === 'li' || kind === 'code') && blocks.at(-1)?.kind === kind) blocks.at(-1).items.push(text);
+        if (['li', 'code', 'out'].includes(kind) && blocks.at(-1)?.kind === kind) blocks.at(-1).items.push(text);
         else blocks.push({ kind, items: [text] });
     });
     return blocks.map(({ kind, items }) => {
         if (kind === 'li') return <ul key={items[0]}>{items.map(t => <li key={t}><Rich>{t}</Rich></li>)}</ul>;
         if (kind === 'code') return <pre key={items[0]} className="he-sections__code"><code>{items.join('\n')}</code></pre>;
+        if (kind === 'out') return <pre key={`out-${items[0]}`} className="he-sections__out"><b>{zh ? '執行結果' : 'Output'}</b><code>{items.join('\n')}</code></pre>;
         return kind === 'eq'
             ? <p key={items[0]} className="he-sections__eq"><Rich>{items[0]}</Rich></p>
             : <p key={items[0]}><Rich>{items[0]}</Rich></p>;
@@ -101,7 +102,7 @@ export default function HigherEducationChapter() {
                                     <li key={title}>
                                         <h3><span>{at + 1}.{i + 1}</span>{title}</h3>
                                         <p className={more ? 'he-sections__lead' : undefined}><Rich>{text}</Rich></p>
-                                        {more && <Passage lines={more} />}
+                                        {more && <Passage lines={more} zh={zh} />}
                                         {from?.length > 0 && <SectionSources files={from} sources={data.x} zh={zh} />}
                                         {web && <WebSources pages={web} zh={zh} />}
                                     </li>
