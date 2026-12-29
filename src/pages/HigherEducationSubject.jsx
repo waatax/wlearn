@@ -1,3 +1,4 @@
+import StudySteps from '../components/higherEducation/StudySteps';
 import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Search } from 'lucide-react';
@@ -211,6 +212,7 @@ export default function HigherEducationSubject() {
                 )}
                 <Book subjectId={subject.id} zh={zh} />
             </header>
+            <StudySteps key={subject.id} id={subject.id} zh={zh} />
 
             <div className="he-learn">
                 <nav className="he-toc" aria-label={zh ? '本頁內容' : 'On this page'}>

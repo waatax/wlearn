@@ -1,3 +1,4 @@
+import Practice from '../components/polyglot/Practice';
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -40,6 +41,7 @@ function Guide({ l }) {
                 {l.fsi && <div><dt>{zh ? 'FSI 訓練時間' : 'FSI training'}</dt><dd>{fsiWeeks(l)} {zh ? '週（英語母語者）' : 'weeks (English speakers)'}</dd></div>}
             </dl>
 
+            <Practice key={l.id} initial={l.id} zh={zh} />
             <SiteModules lang={l.id} />
 
             <section className="he-block">

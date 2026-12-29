@@ -1,14 +1,17 @@
-import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import PageShell from '../components/higherEducation/PageShell';
 import CourseRow from '../components/higherEducation/CourseRow';
-import { COLLEGES, DEPARTMENTS } from '../data/higherEducation/taxonomy';
+import { COLLEGES, DEPARTMENTS, DEPARTMENT_MAP, SUBJECT_MAP } from '../data/higherEducation/taxonomy';
 import { SCHOOL_MAP } from '../data/higherEducation/schools';
 import { useCourses, useSavedCourses } from '../lib/useCourses';
 import { useLanguage } from '../context/LanguageContext';
 
-const RESULT_LIMIT = 60;
+const RESULT_LIMIT = 30;
+const normalize = text => text.normalize('NFKC').toLowerCase().replaceAll('臺', '台');
+const terms = item => item ? item.zh + ' ' + item.en : '';
+
 
 export default function HigherEducation() {
     const { language } = useLanguage();
@@ -16,29 +19,55 @@ export default function HigherEducation() {
     const name = (x) => (zh ? x.zh : x.en);
     const { courses, status } = useCourses();
     const { saved, toggle } = useSavedCourses();
-    const [query, setQuery] = useState('');
-
-    const countByDept = useMemo(() => {
-        const m = {};
-        courses.forEach(c => c.d.forEach(d => { m[d] = (m[d] || 0) + 1; }));
-        return m;
+    const [params, setParams] = useSearchParams();
+    const query = params.get('q') || '';
+    const school = params.get('school') || '';
+    const dept = params.get('dept') || '';
+    const onlySaved = params.get('saved') === '1';
+    function update(key, value) {
+        const next = new URLSearchParams(params);
+        next.delete('page');
+        if (value) next.set(key, value);
+        else next.delete(key);
+        setParams(next, { replace: key === 'q' });
+    }
+    const setQuery = value => update('q', value);
+    const { countByDept, schools, index } = useMemo(() => {
+        const countByDept = {};
+        const ids = new Set();
+        const index = courses.map(c => {
+            ids.add(c.s);
+            c.d.forEach(d => { countByDept[d] = (countByDept[d] || 0) + 1; });
+            const sc = SCHOOL_MAP[c.s];
+            return normalize([c.c, c.n, c.t, c.y, sc.short, terms(sc), sc.enShort,
+                ...c.d.map(id => terms(DEPARTMENT_MAP[id])),
+                ...c.k.map(id => terms(SUBJECT_MAP[id]))].join(' '));
+        });
+        return { countByDept, schools: [...ids].sort(), index };
     }, [courses]);
 
-    const q = query.trim().toLowerCase();
+    const q = normalize(query.trim());
+    const filtered = school || dept || onlySaved;
     const hits = useMemo(() => {
-        if (!q) return null;
+        if (!q && !filtered) return null;
         const words = q.split(/\s+/);
-        const has = (text) => { const t = text.toLowerCase(); return words.every(w => t.includes(w)); };
-        const subjects = DEPARTMENTS.flatMap(dept => dept.subjects
-            .filter(s => has(`${s.zh} ${s.en}`))
+        const has = text => words.every(w => text.includes(w));
+        const subjects = filtered ? [] : DEPARTMENTS.flatMap(dept => dept.subjects
+            .filter(s => has(normalize(terms(s))))
             .map(s => ({ ...s, dept })));
-        const departments = DEPARTMENTS.filter(d => has(`${d.zh} ${d.en}`));
-        const found = courses.filter(c => {
-            const sc = SCHOOL_MAP[c.s];
-            return has(`${c.c} ${c.n || ''} ${c.t || ''} ${sc.short} ${sc.zh} ${sc.en} ${sc.enShort}`);
-        });
+        const departments = filtered ? [] : DEPARTMENTS.filter(d => has(normalize(terms(d))));
+        const found = courses.filter((c, i) => (!school || c.s === school)
+            && (!dept || c.d.includes(dept)) && (!onlySaved || saved.includes(c.u)) && has(index[i]));
         return { subjects, departments, found };
-    }, [q, courses]);
+    }, [q, courses, index, filtered, school, dept, onlySaved, saved]);
+
+    const pages = Math.ceil((hits?.found.length || 0) / RESULT_LIMIT);
+    const page = Math.max(1, Math.min(pages, parseInt(params.get('page'), 10) || 1));
+    const start = (page - 1) * RESULT_LIMIT;
+    function turn(n) {
+        update('page', String(n));
+        document.getElementById('course-results')?.focus();
+    }
 
     const subjectTotal = DEPARTMENTS.reduce((n, d) => n + d.subjects.length, 0);
 
@@ -64,6 +93,19 @@ export default function HigherEducation() {
                         <button type="button" onClick={() => setQuery('')} aria-label={zh ? '清除搜尋' : 'Clear search'}><X size={16} /></button>
                     )}
                 </div>
+                <div className="study-tools">
+                    <select aria-label={zh ? '學校' : 'School'} value={school} onChange={e => update('school', e.target.value)}>
+                        <option value="">{zh ? '所有學校' : 'All schools'}</option>
+                        {schools.map(id => <option key={id} value={id}>{name(SCHOOL_MAP[id])}</option>)}
+                    </select>
+                    <select aria-label={zh ? '系所' : 'Department'} value={dept} onChange={e => update('dept', e.target.value)}>
+                        <option value="">{zh ? '所有系所' : 'All departments'}</option>
+                        {DEPARTMENTS.filter(d => countByDept[d.id]).map(d => <option key={d.id} value={d.id}>{name(d)}</option>)}
+                    </select>
+                    <button aria-pressed={onlySaved} onClick={() => update('saved', onlySaved ? '' : '1')}>{zh ? '已收藏' : 'Saved'} · {saved.length}</button>
+                    {hits && <button onClick={() => setParams({})}>{zh ? '清除全部' : 'Reset all'}</button>}
+                </div>
+                {!hits && <div className="study-tools">{COLLEGES.map(c => <a key={c.id} href={'#' + c.id}>{name(c)}</a>)}</div>}
             </header>
 
             {status === 'error' && (
@@ -89,18 +131,24 @@ export default function HigherEducation() {
                             </div>
                         </>
                     )}
-                    <h2>{zh ? `課程（${hits.found.length}）` : `Courses (${hits.found.length})`}</h2>
-                    {hits.found.length === 0 ? (
+                    <h2 id="course-results" tabIndex={-1}>{zh ? `課程（${hits.found.length}）` : `Courses (${hits.found.length})`}</h2>
+                    {status === 'loading' ? <p>{zh ? '正在載入課程…' : 'Loading courses…'}</p> : status === 'error' ? null : onlySaved && !saved.length ? (
+                        <p className="he-empty">{zh ? '點課程旁的書籤，即可在這台裝置收藏課程。' : 'Use the bookmark beside a course to save it on this device.'}</p>
+                    ) : hits.found.length === 0 ? (
                         <p className="he-empty">{zh ? '沒有符合的課程。試試較短的關鍵字，或改用英文課名搜尋。' : 'No matching courses. Try a shorter keyword or the Chinese title.'}</p>
                     ) : (
                         <ul className="he-courses">
-                            {hits.found.slice(0, RESULT_LIMIT).map(c => (
+                            {hits.found.slice(start, start + RESULT_LIMIT).map(c => (
                                 <CourseRow key={c.u} course={c} saved={saved.includes(c.u)} onToggle={toggle} />
                             ))}
                         </ul>
                     )}
                     {hits.found.length > RESULT_LIMIT && (
-                        <p className="he-empty">{zh ? `只顯示前 ${RESULT_LIMIT} 門，輸入更多關鍵字可縮小範圍。` : `Showing the first ${RESULT_LIMIT}. Add a keyword to narrow it down.`}</p>
+                        <nav className="study-tools" aria-label={zh ? '課程分頁' : 'Course pages'}>
+                            <button disabled={page === 1} onClick={() => turn(page - 1)}>{zh ? '上一頁' : 'Previous'}</button>
+                            <span>{page} / {pages}</span>
+                            <button disabled={page === pages} onClick={() => turn(page + 1)}>{zh ? '下一頁' : 'Next'}</button>
+                        </nav>
                     )}
                 </section>
             ) : (

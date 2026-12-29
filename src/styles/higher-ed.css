@@ -420,3 +420,26 @@
 .he-main .he-book { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 44px; margin-top: 18px; padding: 8px 16px; border: 1px solid var(--primary); border-radius: 8px; color: var(--primary); font-size: .95rem; font-weight: 700; text-decoration: none; }
 .he-main .he-book:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
 .he-book small { color: var(--text-muted); font-size: .84rem; font-weight: 400; }
+
+/* 課程篩選與情境練習 */
+.study-tools { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:14px 0; }
+.study-tools select, .study-tools button, .study-box {
+    background:var(--card-bg); color:var(--text); border:1px solid var(--border);
+    border-radius:var(--radius-sm); font:inherit;
+}
+.study-tools select, .study-tools button { min-height:44px; cursor:pointer; padding:6px 12px; max-width:100%; min-width:0; }
+.he-hero .study-tools select { flex:1 1 210px; }
+.study-tools button[aria-pressed=true], .study-tools .study-primary { background:var(--primary); color:var(--bg); }
+.study-tools button:disabled { opacity:.5; cursor:default; }
+.study-tools :is(button, select):hover { border-color:var(--primary); }
+.study-tools a, .study-box small a { color:var(--primary); font-weight:600; text-underline-offset:4px; }
+.study-tools a { font-size:.91rem; padding:7px 4px; }
+.study-box { margin:20px 0; padding:clamp(16px,3vw,28px); border-radius:var(--radius-md); }
+.study-box summary { cursor:pointer; font-weight:750; }
+.study-box label { display:flex; align-items:baseline; gap:12px; padding:12px 0; border-top:1px solid var(--border-light); cursor:pointer; }
+.study-box input { accent-color:var(--primary); width:18px; height:18px; flex-shrink:0; }
+.study-box p, .study-box small { color:var(--text-secondary); margin:10px 0; }
+.study-box .study-tools:first-child { margin-top:0; justify-content:space-between; }
+.study-box progress { width:100%; height:8px; accent-color:var(--primary); margin-bottom:14px; }
+.study-box .study-tools strong { font-size:1.45rem; }
+#practice, #course-results { scroll-margin-top:130px; }

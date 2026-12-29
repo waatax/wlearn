@@ -1,3 +1,4 @@
+import Practice from '../components/polyglot/Practice';
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Search, X } from 'lucide-react';
@@ -213,6 +214,7 @@ export default function Polyglot() {
             <header className="he-hero pg-hero">
                 <h1>{zh ? '世界上哪裡說什麼語言' : 'Who speaks what, and where'}</h1>
                 {world && <Finder world={world} zh={zh} onLang={pickLang} onCountry={findCountry} />}
+                <div className="study-tools"><a href="#practice">{zh ? "練習五句日常用語" : "Practise five phrases"} ↓</a><Link to="/polyglot/methods">{zh ? "安排學習計畫" : "Plan your study"} →</Link></div>
             </header>
 
             {status === 'error' && <p className="he-notice" role="alert">{zh ? '地圖資料載入失敗。請檢查網路後重新整理頁面。' : 'The map did not load. Check your connection and refresh.'}</p>}
@@ -230,6 +232,7 @@ export default function Polyglot() {
                     </aside>
                 </section>
             )}
+            <div id="practice"><Practice key={lang} initial={LANGUAGE_MAP[lang]?.id} zh={zh} /></div>
             <SiteBoard />
 
             {world && (
