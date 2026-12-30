@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
+import { SUBJECT_MAP } from './data/higherEducation/taxonomy';
 import { LanguageProvider } from './context/LanguageContext';
 import { GamificationProvider } from './context/GamificationContext';
 import { ReadingSettingsProvider } from './context/ReadingSettingsContext';
@@ -38,6 +39,14 @@ const SchoolList = schoolPage('SchoolList');
 const SchoolDetail = schoolPage('SchoolDetail');
 const SavedCourses = schoolPage('SavedCourses');
 
+function SubjectRedirect() {
+  const { subjectId, chapter } = useParams();
+  const subject = SUBJECT_MAP[subjectId];
+  if (!subject) return <NotFound />;
+  const base = `/higher-education/${subject.dept.id}/${subjectId}`;
+  return <Navigate to={chapter ? `${base}/${chapter}` : base} replace />;
+}
+
 function AppContent() {
   const { isSearchOpen, setIsSearchOpen, isTimerOpen, setIsTimerOpen } = useReadingSettings();
 
@@ -50,6 +59,8 @@ function AppContent() {
         <Route path="/higher-education/schools" element={<SchoolList />} />
         <Route path="/higher-education/schools/:schoolId" element={<SchoolDetail />} />
         <Route path="/higher-education/saved" element={<SavedCourses />} />
+        <Route path="/higher-education/subject/:subjectId" element={<SubjectRedirect />} />
+        <Route path="/higher-education/subject/:subjectId/:chapter" element={<SubjectRedirect />} />
         <Route path="/higher-education/:deptId" element={<HigherEducationDept />} />
         <Route path="/higher-education/:deptId/:subjectId" element={<HigherEducationSubject />} />
         <Route path="/polyglot" element={<Polyglot />} />

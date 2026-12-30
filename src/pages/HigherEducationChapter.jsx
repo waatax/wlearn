@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react';
 import PageShell from '../components/higherEducation/PageShell';
 import Book from '../components/higherEducation/Book';
 import Rich from '../components/higherEducation/Rich';
@@ -11,6 +11,7 @@ import { SCHOOL_MAP } from '../data/higherEducation/schools';
 import { useOcwData } from '../lib/useOcwData';
 import { useUnitProgress } from '../lib/useUnitProgress';
 import { useLanguage } from '../context/LanguageContext';
+import { useGamification } from '../context/GamificationContext';
 
 const PRACTICE = [['p', '作業與專題', 'Assignments'], ['e', '考試題', 'Exams']];
 
@@ -34,19 +35,56 @@ const Passage = ({ lines, zh }) => {
     });
 };
 
-// 題目列表：先看題目，點開才顯示解答；解答以 // 分步
-const Questions = ({ items, zh }) => items.map(([question, answer]) => (
-    <details key={question} className="he-example">
-        <summary><Rich>{question}</Rich><small>{zh ? '看解答' : 'Show answer'}</small></summary>
-        {answer.includes('//')
-            ? <ol>{answer.split('//').map(step => <li key={step}><Rich>{step.trim()}</Rich></li>)}</ol>
-            : <p><Rich>{answer}</Rich></p>}
-    </details>
-));
+// 題目列表：先看題目，點開才顯示解答；解答以 // 分步；可選擇啟用主動提取自評紀錄
+function Questions({ items, zh, trackKey }) {
+    const [marks, setMarks] = useState(() => {
+        if (!trackKey) return {};
+        try { return JSON.parse(localStorage.getItem(trackKey)) || {}; } catch { return {}; }
+    });
+    const setMark = (idx, status) => {
+        if (!trackKey) return;
+        setMarks(prev => {
+            const next = { ...prev, [idx]: prev[idx] === status ? undefined : status };
+            try { localStorage.setItem(trackKey, JSON.stringify(next)); } catch { /* ignore */ }
+            return next;
+        });
+    };
+    const masteredCount = trackKey ? items.filter((_, i) => marks[i] === 'ok').length : 0;
+
+    return (
+        <>
+            {trackKey && (
+                <div className="he-quiz-score">
+                    <span>{zh ? `主動提取自評：已掌握 ${masteredCount} / ${items.length} 題` : `Active recall self-check: ${masteredCount} / ${items.length} mastered`}</span>
+                    <progress value={masteredCount} max={items.length} />
+                </div>
+            )}
+            {items.map(([question, answer], idx) => (
+                <details key={question} className={`he-example${marks[idx] === 'ok' ? ' is-mastered' : marks[idx] === 'retry' ? ' is-retry' : ''}`}>
+                    <summary><Rich>{question}</Rich><small>{zh ? '看解答' : 'Show answer'}</small></summary>
+                    {answer.includes('//')
+                        ? <ol>{answer.split('//').map(step => <li key={step}><Rich>{step.trim()}</Rich></li>)}</ol>
+                        : <p><Rich>{answer}</Rich></p>}
+                    {trackKey && (
+                        <div className="he-quiz-actions">
+                            <button type="button" className={marks[idx] === 'ok' ? 'is-ok' : ''} onClick={() => setMark(idx, 'ok')}>
+                                <Check size={14} aria-hidden="true" />{zh ? '已掌握' : 'Got it'}
+                            </button>
+                            <button type="button" className={marks[idx] === 'retry' ? 'is-retry' : ''} onClick={() => setMark(idx, 'retry')}>
+                                <RotateCcw size={14} aria-hidden="true" />{zh ? '標記再複習' : 'Review again'}
+                            </button>
+                        </div>
+                    )}
+                </details>
+            ))}
+        </>
+    );
+}
 
 export default function HigherEducationChapter() {
     const { deptId, subjectId, chapter } = useParams();
     const { language } = useLanguage();
+    const { addExp } = useGamification() || {};
     const zh = language === 'zh';
     const subject = SUBJECT_MAP[subjectId];
     const { data, status } = useOcwData(`subjects/${subjectId}`);
@@ -147,8 +185,8 @@ export default function HigherEducationChapter() {
                         {c.t && (
                             <section>
                                 <h2>{zh ? '學習檢核' : 'Check your understanding'}</h2>
-                                <p>{zh ? '先不看內文試著回答，再打開解答比對。答不出來的，回到對應小節重讀。' : 'Try each question before opening the answer, then revisit any section you missed.'}</p>
-                                <Questions items={c.t} zh={zh} />
+                                <p>{zh ? '先不看內文試著回答，再打開解答比對並標記掌握度。答不出來的，回到對應小節重讀。' : 'Try each question before opening the answer, mark your recall, and revisit any section you missed.'}</p>
+                                <Questions key={`${subjectId}-${chapter}`} items={c.t} zh={zh} trackKey={`wl:quiz:${subjectId}:${chapter}`} />
                             </section>
                         )}
 
@@ -196,8 +234,18 @@ export default function HigherEducationChapter() {
                             </section>
                         )}
 
-                        <button type="button" className={`he-finish${finished ? ' is-done' : ''}`} aria-pressed={finished} onClick={() => toggle(unit.t)}>
-                            <Check size={18} aria-hidden="true" />{finished ? (zh ? '已學完這一章' : 'Chapter done') : (zh ? '標記這一章為學完' : 'Mark chapter as done')}
+                        <button
+                            type="button"
+                            className={`he-finish${finished ? ' is-done' : ''}`}
+                            aria-pressed={finished}
+                            onClick={() => {
+                                if (!finished && addExp) {
+                                    addExp(25, zh ? `完成高等教育章節：${unit.t}` : `Completed chapter: ${unit.t}`);
+                                }
+                                toggle(unit.t);
+                            }}
+                        >
+                            <Check size={18} aria-hidden="true" />{finished ? (zh ? '已學完這一章' : 'Chapter done') : (zh ? '標記這一章為學完 (+25 EXP)' : 'Mark chapter as done (+25 EXP)')}
                         </button>
 
                         <nav className="he-pager" aria-label={zh ? '前後章' : 'Previous and next chapter'}>

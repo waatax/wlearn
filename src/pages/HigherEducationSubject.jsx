@@ -10,7 +10,7 @@ import Framework from '../components/higherEducation/Framework';
 import { Handouts, LectureLink } from '../components/higherEducation/Lectures';
 import NotFound from './NotFound';
 import { COLLEGE_MAP, SUBJECT_MAP } from '../data/higherEducation/taxonomy';
-import { SCHOOLS, SCHOOL_MAP, searchUrl } from '../data/higherEducation/schools';
+import { REGIONS, SCHOOLS, SCHOOL_MAP, searchUrl } from '../data/higherEducation/schools';
 import { useCourses, useCurriculum, useSavedCourses } from '../lib/useCourses';
 import { useOcwData } from '../lib/useOcwData';
 import { useUnitProgress } from '../lib/useUnitProgress';
@@ -162,8 +162,21 @@ export default function HigherEducationSubject() {
     const { saved, toggle: toggleSaved } = useSavedCourses();
     const { done, toggle: toggleUnit } = useUnitProgress(subjectId);
     const [openFor, setOpenFor] = useState(null);
+    const [regionFilter, setRegionFilter] = useState('all');
 
     const mine = useMemo(() => courses.filter(c => c.k.includes(subjectId)), [courses, subjectId]);
+    const mineRegions = useMemo(() => {
+        const counts = {};
+        mine.forEach(c => {
+            const r = SCHOOL_MAP[c.s]?.region;
+            if (r) counts[r] = (counts[r] || 0) + 1;
+        });
+        return REGIONS.filter(r => counts[r.id]).map(r => ({ ...r, count: counts[r.id] }));
+    }, [mine]);
+    const filteredMine = useMemo(
+        () => (regionFilter === 'all' ? mine : mine.filter(c => SCHOOL_MAP[c.s]?.region === regionFilter)),
+        [mine, regionFilter]
+    );
     const next = useMemo(() => (map ? Object.entries(map.subjects).filter(([, x]) => x.p?.includes(subjectId)).map(([id]) => id) : []), [map, subjectId]);
 
     if (!valid) return <NotFound />;
@@ -177,6 +190,9 @@ export default function HigherEducationSubject() {
     const following = dept.subjects[at + 1];
     const covered = new Set(mine.map(c => c.s));
     const finished = data ? data.u.filter(u => done.includes(u.t)).length : 0;
+    const nextChapterIdx = data?.u ? data.u.findIndex(u => u.c && !done.includes(u.t)) : -1;
+    const firstChapterIdx = data?.u ? data.u.findIndex(u => u.c) : -1;
+    const resumeIdx = nextChapterIdx >= 0 ? nextChapterIdx : firstChapterIdx;
     const links = (ids) => ids.filter(id => SUBJECT_MAP[id]).slice(0, 6).map(id => <Link key={id} to={subjectPath(SUBJECT_MAP[id])}>{name(SUBJECT_MAP[id])}</Link>);
 
     const hasBackground = data && (data.bg.length > 0 || (!zh && data.q.length > 0));
@@ -210,7 +226,21 @@ export default function HigherEducationSubject() {
                         {next.length > 0 && <span>{zh ? '接著學' : 'Then'} {links(next)}</span>}
                     </p>
                 )}
-                <Book subjectId={subject.id} zh={zh} />
+                <div className="he-subject-cta">
+                    {resumeIdx >= 0 && (
+                        <Link to={`${subjectPath(subject)}/${resumeIdx + 1}`} className="he-btn">
+                            <span>{finished > 0 ? (zh ? `繼續讀第 ${resumeIdx + 1} 章` : `Continue Chapter ${resumeIdx + 1}`) : (zh ? '從第 1 章開始學' : 'Start Chapter 1')}</span>
+                            <ArrowRight size={16} aria-hidden="true" />
+                        </Link>
+                    )}
+                    <Book subjectId={subject.id} zh={zh} />
+                </div>
+                {data?.u?.length > 0 && finished > 0 && (
+                    <div className="he-progress-row" aria-label={zh ? '學習進度' : 'Study progress'}>
+                        <progress value={finished} max={data.u.length} />
+                        <span>{zh ? `已完成 ${finished} / ${data.u.length} 章 (${Math.round((finished / data.u.length) * 100)}%)` : `${finished} / ${data.u.length} chapters done`}</span>
+                    </div>
+                )}
             </header>
             <StudySteps key={subject.id} id={subject.id} zh={zh} />
 
@@ -281,15 +311,27 @@ export default function HigherEducationSubject() {
                     )}
 
                     <section id="courses" className="he-block">
-                        <h2>{zh ? '完整開放課程' : 'Full open courses'}</h2>
-                        {mine.length > 0 && (
+                        <h2>{zh ? `完整開放課程（${mine.length}）` : `Full open courses (${mine.length})`}</h2>
+                        {mineRegions.length > 1 && (
+                            <div className="he-filter" role="group" aria-label={zh ? '依地區篩選課程' : 'Filter courses by region'} style={{ marginBottom: '12px' }}>
+                                <button type="button" className={regionFilter === 'all' ? 'is-active' : ''} aria-pressed={regionFilter === 'all'} onClick={() => setRegionFilter('all')}>
+                                    {zh ? '全部地區' : 'All regions'}<small>{mine.length}</small>
+                                </button>
+                                {mineRegions.map(r => (
+                                    <button key={r.id} type="button" className={regionFilter === r.id ? 'is-active' : ''} aria-pressed={regionFilter === r.id} onClick={() => setRegionFilter(r.id)}>
+                                        {zh ? r.zh : r.en}<small>{r.count}</small>
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                        {filteredMine.length > 0 && (
                             <ul className="he-courses">
-                                {(open ? mine : mine.slice(0, COURSE_PREVIEW)).map(c => <CourseRow key={c.u} course={c} saved={saved.includes(c.u)} onToggle={toggleSaved} />)}
+                                {(open ? filteredMine : filteredMine.slice(0, COURSE_PREVIEW)).map(c => <CourseRow key={c.u} course={c} saved={saved.includes(c.u)} onToggle={toggleSaved} />)}
                             </ul>
                         )}
-                        {mine.length > COURSE_PREVIEW && (
+                        {filteredMine.length > COURSE_PREVIEW && (
                             <button type="button" className="he-more" onClick={() => setOpenFor(open ? null : subjectId)} aria-expanded={open}>
-                                {open ? (zh ? '收合' : 'Show fewer') : (zh ? `顯示全部 ${mine.length} 門` : `Show all ${mine.length}`)}
+                                {open ? (zh ? '收合' : 'Show fewer') : (zh ? `顯示全部 ${filteredMine.length} 門` : `Show all ${filteredMine.length}`)}
                             </button>
                         )}
                         {courseStatus === 'ready' && mine.length === 0 && <p className="he-empty">{zh ? '目前沒有整門開放的課程，可以到各校搜尋。' : 'No full open course yet. Search the universities.'}</p>}

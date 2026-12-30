@@ -34,6 +34,7 @@ export default function HigherEducationDept() {
     const { courses, status } = useCourses();
     const { map } = useCurriculum(deptId);
     const { data } = useOcwData('subjects/index');
+    const { data: booksIndex } = useOcwData('books/index');
     const { saved, toggle } = useSavedCourses();
     const index = data || EMPTY;
 
@@ -73,10 +74,12 @@ export default function HigherEducationDept() {
                 <ul className="he-subjects">
                     {dept.subjects.map(s => {
                         const [line, units, materials] = index[s.id] || [];
+                        const bookPages = booksIndex?.[s.id]?.[0];
                         const offered = Object.keys(map?.subjects[s.id]?.c || EMPTY).length;
                         const facts = [
-                            units && (zh ? `${units} 個單元` : `${units} units`),
-                            materials && (zh ? `${materials} 份教材` : `${materials} materials`),
+                            units && (zh ? `${units} 章` : `${units} chapters`),
+                            bookPages && (zh ? `${bookPages} 頁免費教材 PDF` : `${bookPages}-page PDF textbook`),
+                            materials && (zh ? `${materials} 份原檔教材` : `${materials} materials`),
                             offered > 0 && (zh ? `${offered} 校開課` : `taught at ${offered} universities`),
                             count[s.id] && (zh ? `${count[s.id]} 門開放課程` : `${count[s.id]} open courses`),
                         ].filter(Boolean);

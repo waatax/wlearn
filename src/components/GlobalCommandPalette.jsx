@@ -1,14 +1,15 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, X, BookOpen, Brain, ArrowRight, Compass, GraduationCap } from 'lucide-react';
+import { Search, X, BookOpen, Brain, ArrowRight, Compass, GraduationCap, School } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { NAV_SECTIONS, label } from '../lib/navigation';
 import { DEPARTMENTS } from '../data/higherEducation/taxonomy';
+import { SCHOOLS } from '../data/higherEducation/schools';
 import { KNOWLEDGE_DOMAINS, LEARNING_ROADMAPS } from '../data/knowledgeTaxonomy';
 
 export default function GlobalCommandPalette({ isOpen, onOpen, onClose }) {
     const navigate = useNavigate();
-    const { language, t } = useLanguage();
+    const { language } = useLanguage();
     const [query, setQuery] = useState('');
     const [books, setBooks] = useState([]);
     const [selectedIndex, setSelectedIndex] = useState(0);
@@ -25,11 +26,12 @@ export default function GlobalCommandPalette({ isOpen, onOpen, onClose }) {
     // Focus input on open
     useEffect(() => {
         if (isOpen) {
-            setQuery('');
-            setSelectedIndex(0);
-            setTimeout(() => {
+            const id = setTimeout(() => {
+                setQuery('');
+                setSelectedIndex(0);
                 inputRef.current?.focus();
-            }, 50);
+            }, 30);
+            return () => clearTimeout(id);
         }
     }, [isOpen]);
 
@@ -93,12 +95,24 @@ export default function GlobalCommandPalette({ isOpen, onOpen, onClose }) {
 
         const items = [];
 
-        // 0. 高等教育：系所與科目（最多 6 筆）
+        // 0. 高等教育：大學、系所與科目
         const zhName = language === 'zh';
+        const normQ = q.replaceAll('臺', '台');
+        SCHOOLS.filter(s => `${s.zh} ${s.short} ${s.en} ${s.enShort}`.toLowerCase().replaceAll('臺', '台').includes(normQ)).slice(0, 4).forEach(s => {
+            items.push({
+                title: zhName ? `${s.zh} (${s.short})` : s.en,
+                subtitle: zhName ? `${s.en} · 開放課程與系所總覽` : `${s.zh} · Open courses & departments`,
+                path: `/higher-education/schools/${s.id}`,
+                icon: School,
+                type: 'school',
+                category: zhName ? '高等教育 · 世界名校' : 'Higher Ed · Universities'
+            });
+        });
+
         DEPARTMENTS.flatMap(dept => [
             { item: dept, path: `/higher-education/${dept.id}`, sub: '' },
             ...dept.subjects.map(s => ({ item: s, path: `/higher-education/${dept.id}/${s.id}`, sub: zhName ? dept.zh : dept.en })),
-        ]).filter(({ item }) => `${item.zh} ${item.en}`.toLowerCase().includes(q)).slice(0, 6).forEach(({ item, path, sub }) => {
+        ]).filter(({ item }) => `${item.zh} ${item.en}`.toLowerCase().replaceAll('臺', '台').includes(normQ)).slice(0, 6).forEach(({ item, path, sub }) => {
             items.push({
                 title: zhName ? item.zh : item.en,
                 subtitle: sub || (zhName ? '系所' : 'Department'),

@@ -4,13 +4,15 @@ import { Search, X } from 'lucide-react';
 import PageShell from '../components/higherEducation/PageShell';
 import CourseRow from '../components/higherEducation/CourseRow';
 import { COLLEGES, DEPARTMENTS, DEPARTMENT_MAP, SUBJECT_MAP } from '../data/higherEducation/taxonomy';
-import { SCHOOL_MAP } from '../data/higherEducation/schools';
+import { REGIONS, SCHOOLS, SCHOOL_MAP } from '../data/higherEducation/schools';
 import { useCourses, useSavedCourses } from '../lib/useCourses';
+import { useOcwData } from '../lib/useOcwData';
 import { useLanguage } from '../context/LanguageContext';
 
 const RESULT_LIMIT = 30;
 const normalize = text => text.normalize('NFKC').toLowerCase().replaceAll('臺', '台');
 const terms = item => item ? item.zh + ' ' + item.en : '';
+const FEATURED_SUBJECTS = ['cheme-2', 'math-1', 'math-2', 'cs-3', 'physics-1', 'chemistry-2', 'cs-12', 'economics-1'];
 
 
 export default function HigherEducation() {
@@ -19,8 +21,10 @@ export default function HigherEducation() {
     const name = (x) => (zh ? x.zh : x.en);
     const { courses, status } = useCourses();
     const { saved, toggle } = useSavedCourses();
+    const { data: booksIndex } = useOcwData('books/index');
     const [params, setParams] = useSearchParams();
     const query = params.get('q') || '';
+    const region = params.get('region') || '';
     const school = params.get('school') || '';
     const dept = params.get('dept') || '';
     const onlySaved = params.get('saved') === '1';
@@ -47,7 +51,7 @@ export default function HigherEducation() {
     }, [courses]);
 
     const q = normalize(query.trim());
-    const filtered = school || dept || onlySaved;
+    const filtered = region || school || dept || onlySaved;
     const hits = useMemo(() => {
         if (!q && !filtered) return null;
         const words = q.split(/\s+/);
@@ -56,10 +60,11 @@ export default function HigherEducation() {
             .filter(s => has(normalize(terms(s))))
             .map(s => ({ ...s, dept })));
         const departments = filtered ? [] : DEPARTMENTS.filter(d => has(normalize(terms(d))));
-        const found = courses.filter((c, i) => (!school || c.s === school)
+        const found = courses.filter((c, i) => (!region || SCHOOL_MAP[c.s]?.region === region)
+            && (!school || c.s === school)
             && (!dept || c.d.includes(dept)) && (!onlySaved || saved.includes(c.u)) && has(index[i]));
         return { subjects, departments, found };
-    }, [q, courses, index, filtered, school, dept, onlySaved, saved]);
+    }, [q, courses, index, filtered, region, school, dept, onlySaved, saved]);
 
     const pages = Math.ceil((hits?.found.length || 0) / RESULT_LIMIT);
     const page = Math.max(1, Math.min(pages, parseInt(params.get('page'), 10) || 1));
@@ -70,6 +75,14 @@ export default function HigherEducation() {
     }
 
     const subjectTotal = DEPARTMENTS.reduce((n, d) => n + d.subjects.length, 0);
+    const bookStats = useMemo(() => {
+        if (!booksIndex) return null;
+        const entries = Object.values(booksIndex);
+        return {
+            books: entries.length,
+            pages: entries.reduce((sum, item) => sum + (item?.[0] || 0), 0),
+        };
+    }, [booksIndex]);
 
     return (
         <PageShell title={zh ? '高等教育' : 'Higher Education'}>
@@ -80,13 +93,20 @@ export default function HigherEducation() {
                         ? `${DEPARTMENTS.length} 個系所、${subjectTotal} 個科目：先看各校實際怎麼開課、該先修什麼，再挑一門開放課程開始學${courses.length ? `，目前收錄 ${courses.length.toLocaleString()} 門` : ''}。`
                         : `${DEPARTMENTS.length} departments and ${subjectTotal} subjects. See how universities actually teach each one and what to take first, then pick an open course${courses.length ? ` from ${courses.length.toLocaleString()} listed here` : ''}.`}
                 </p>
+                <div className="he-stats" aria-label={zh ? '收錄統計' : 'Coverage stats'}>
+                    <Link to="/higher-education/schools"><strong>{SCHOOLS.length}</strong><span>{zh ? '所世界與台灣頂大' : 'Universities'}</span></Link>
+                    <div><strong>{DEPARTMENTS.length}</strong><span>{zh ? '個大學系所' : 'Departments'}</span></div>
+                    <div><strong>{bookStats ? `${bookStats.books} / ${subjectTotal}` : subjectTotal}</strong><span>{zh ? '本完整教材與檢核' : 'Full Textbooks'}</span></div>
+                    {bookStats && <div><strong>{bookStats.pages.toLocaleString()}</strong><span>{zh ? '頁免費 PDF 講義' : 'PDF Pages'}</span></div>}
+                    {courses.length > 0 && <div><strong>{courses.length.toLocaleString()}</strong><span>{zh ? '門跨校開放課程' : 'Open Courses'}</span></div>}
+                </div>
                 <div className="he-search">
                     <Search size={18} aria-hidden="true" />
                     <input
                         type="search"
                         value={query}
                         onChange={e => setQuery(e.target.value)}
-                        placeholder={zh ? '搜尋科目、課名或教師，例如：熱力學' : 'Search subjects, courses or instructors, e.g. thermodynamics'}
+                        placeholder={zh ? '搜尋科目、課名、學校或教師，例如：熱力學、MIT、柏克萊、台大' : 'Search subjects, courses, schools or instructors, e.g. thermodynamics, MIT, Berkeley'}
                         aria-label={zh ? '搜尋開放課程' : 'Search open courses'}
                     />
                     {query && (
@@ -94,9 +114,13 @@ export default function HigherEducation() {
                     )}
                 </div>
                 <div className="study-tools">
+                    <select aria-label={zh ? '地區' : 'Region'} value={region} onChange={e => update('region', e.target.value)}>
+                        <option value="">{zh ? '所有地區' : 'All regions'}</option>
+                        {REGIONS.map(r => <option key={r.id} value={r.id}>{name(r)}</option>)}
+                    </select>
                     <select aria-label={zh ? '學校' : 'School'} value={school} onChange={e => update('school', e.target.value)}>
                         <option value="">{zh ? '所有學校' : 'All schools'}</option>
-                        {schools.map(id => <option key={id} value={id}>{name(SCHOOL_MAP[id])}</option>)}
+                        {schools.filter(id => !region || SCHOOL_MAP[id]?.region === region).map(id => <option key={id} value={id}>{name(SCHOOL_MAP[id])}</option>)}
                     </select>
                     <select aria-label={zh ? '系所' : 'Department'} value={dept} onChange={e => update('dept', e.target.value)}>
                         <option value="">{zh ? '所有系所' : 'All departments'}</option>
@@ -105,7 +129,21 @@ export default function HigherEducation() {
                     <button aria-pressed={onlySaved} onClick={() => update('saved', onlySaved ? '' : '1')}>{zh ? '已收藏' : 'Saved'} · {saved.length}</button>
                     {hits && <button onClick={() => setParams({})}>{zh ? '清除全部' : 'Reset all'}</button>}
                 </div>
-                {!hits && <div className="study-tools">{COLLEGES.map(c => <a key={c.id} href={'#' + c.id}>{name(c)}</a>)}</div>}
+                {!hits && (
+                    <>
+                        <div className="he-quickbar">
+                            <span>{zh ? '跨校對照精選' : 'Popular comparisons'}</span>
+                            <div className="he-chips">
+                                {FEATURED_SUBJECTS.map(id => SUBJECT_MAP[id]).filter(Boolean).map(s => (
+                                    <Link key={s.id} to={`/higher-education/${s.dept.id}/${s.id}`} className="he-chip">
+                                        {name(s)}<small>{name(s.dept)}</small>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                        <div className="study-tools">{COLLEGES.map(c => <a key={c.id} href={'#' + c.id}>{name(c)}</a>)}</div>
+                    </>
+                )}
             </header>
 
             {status === 'error' && (

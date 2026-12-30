@@ -443,3 +443,113 @@
 .study-box progress { width:100%; height:8px; accent-color:var(--primary); margin-bottom:14px; }
 .study-box .study-tools strong { font-size:1.45rem; }
 #practice, #course-results { scroll-margin-top:130px; }
+
+/* 全站收錄統計條與快速對照 */
+.he-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+}
+.he-stats > * {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: border-color .15s;
+}
+.he-stats a:hover { border-color: var(--primary); }
+.he-stats strong {
+    font-size: 1.2rem;
+    font-weight: 850;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+.he-stats span { font-size: .78rem; color: var(--text-muted); }
+
+.he-quickbar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 14px 0 6px;
+}
+.he-quickbar > span {
+    font-size: .82rem;
+    font-weight: 750;
+    color: var(--text-muted);
+}
+
+/* 科目頁 CTA 與進度條 */
+.he-subject-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+.he-subject-cta .he-book { margin-top: 0; }
+.he-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    font-size: .84rem;
+    color: var(--text-secondary);
+}
+.he-progress-row progress {
+    width: 180px;
+    height: 7px;
+    accent-color: var(--primary);
+}
+
+/* 主動提取自評工具 */
+.he-quiz-score {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-size: .86rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+.he-quiz-score progress { width: 160px; height: 7px; accent-color: var(--primary); }
+.he-example.is-mastered { border-color: var(--primary); }
+.he-example.is-retry { border-color: var(--accent); }
+.he-quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-light);
+}
+.he-quiz-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 34px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.he-quiz-actions button:hover { border-color: var(--primary); color: var(--primary); }
+.he-quiz-actions button.is-ok { background: var(--primary); border-color: var(--primary); color: var(--bg); }
+.he-quiz-actions button.is-retry { background: var(--accent); border-color: var(--accent); color: #fff; }
+
