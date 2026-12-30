@@ -1,14 +1,11 @@
 import React from 'react';
 import {
     X,
-    Sun,
-    Moon,
-    BookOpen,
     Type,
     AlignLeft,
     Check,
+    Maximize2,
     RotateCcw,
-    Sparkles,
     Eye
 } from 'lucide-react';
 import { useReadingSettings, THEME_MODES, FONT_SIZES } from '../context/ReadingSettingsContext';
@@ -19,10 +16,9 @@ export default function ReadingSettingsModal() {
         settings,
         setTheme,
         setFontSize,
-        increaseFontSize,
-        decreaseFontSize,
         toggleLineSpacing,
         toggleFontFamily,
+        toggleContentWidth,
         resetSettings,
         isSettingsOpen,
         setIsSettingsOpen
@@ -220,20 +216,21 @@ export default function ReadingSettingsModal() {
                     </div>
                 </div>
 
-                {/* Section 3: Typography & Spacing */}
+                {/* Section 3: Typography, Spacing & Width */}
                 <div style={{ marginBottom: '22px' }}>
                     <label style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-secondary)', display: 'block', marginBottom: '10px' }}>
-                        {isZh ? '📐 字型風格與排版行距' : 'Font Style & Line Spacing'}
+                        {isZh ? '📐 字型風格、行距與版面寬度' : 'Typography, Spacing & Width'}
                     </label>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: '10px' }}>
                         {/* Font Family Toggle */}
                         <button
+                            type="button"
                             onClick={toggleFontFamily}
                             style={{
                                 padding: '12px 14px',
                                 borderRadius: '12px',
                                 border: '1px solid var(--border)',
-                                background: 'transparent',
+                                background: 'var(--surface-subtle)',
                                 color: 'var(--text)',
                                 cursor: 'pointer',
                                 display: 'flex',
@@ -245,7 +242,7 @@ export default function ReadingSettingsModal() {
                         >
                             <Type size={16} color="var(--primary)" />
                             <div>
-                                <div style={{ fontWeight: '600' }}>
+                                <div style={{ fontWeight: '700' }}>
                                     {settings.fontFamily === 'serif' ? (isZh ? '雅緻宋體' : 'Serif') : (isZh ? '清晰黑體' : 'Sans-Serif')}
                                 </div>
                                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
@@ -256,12 +253,13 @@ export default function ReadingSettingsModal() {
 
                         {/* Line Spacing Toggle */}
                         <button
+                            type="button"
                             onClick={toggleLineSpacing}
                             style={{
                                 padding: '12px 14px',
                                 borderRadius: '12px',
                                 border: '1px solid var(--border)',
-                                background: 'transparent',
+                                background: 'var(--surface-subtle)',
                                 color: 'var(--text)',
                                 cursor: 'pointer',
                                 display: 'flex',
@@ -273,11 +271,40 @@ export default function ReadingSettingsModal() {
                         >
                             <AlignLeft size={16} color="var(--primary)" />
                             <div>
-                                <div style={{ fontWeight: '600' }}>
+                                <div style={{ fontWeight: '700' }}>
                                     {settings.lineSpacing === 'relaxed' ? (isZh ? '舒適寬行距' : 'Relaxed') : (isZh ? '標準行距' : 'Normal')}
                                 </div>
                                 <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                                     {settings.lineSpacing === 'relaxed' ? '1.9x 呼吸感' : '1.68x 緊實'}
+                                </div>
+                            </div>
+                        </button>
+
+                        {/* Content Width Toggle */}
+                        <button
+                            type="button"
+                            onClick={toggleContentWidth}
+                            style={{
+                                padding: '12px 14px',
+                                borderRadius: '12px',
+                                border: '1px solid var(--border)',
+                                background: 'var(--surface-subtle)',
+                                color: 'var(--text)',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '8px',
+                                fontSize: '13px',
+                                textAlign: 'left'
+                            }}
+                        >
+                            <Maximize2 size={16} color="var(--primary)" />
+                            <div>
+                                <div style={{ fontWeight: '700' }}>
+                                    {settings.contentWidth === 'wide' ? (isZh ? '寬銀幕全景' : 'Wide Canvas') : (isZh ? '專注書頁寬' : 'Focused')}
+                                </div>
+                                <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                                    {settings.contentWidth === 'wide' ? (isZh ? '1380px 展開' : '1380px max') : (isZh ? '1180px 護眼' : '1180px max')}
                                 </div>
                             </div>
                         </button>
@@ -305,15 +332,16 @@ export default function ReadingSettingsModal() {
                         {isZh ? '恢復預設' : 'Reset'}
                     </button>
                     <button
+                        type="button"
                         onClick={() => setIsSettingsOpen(false)}
                         style={{
                             background: 'var(--primary)',
-                            color: '#ffffff',
+                            color: 'var(--on-primary)',
                             border: 'none',
                             borderRadius: '12px',
                             padding: '8px 20px',
                             fontSize: '13px',
-                            fontWeight: '600',
+                            fontWeight: '750',
                             cursor: 'pointer',
                             boxShadow: '0 2px 8px var(--primary-glow)'
                         }}

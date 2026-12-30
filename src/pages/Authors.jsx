@@ -3,13 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Search, Users, BookOpen, Award, ChevronRight, Globe, Compass, Sparkles, Brain, Landmark, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import GlobalHeader from '../components/GlobalHeader';
-import GamificationHUD from '../components/GamificationHUD';
 import BottomNavbar from '../components/BottomNavbar';
-import ReadingComfortControls from '../components/ReadingComfortControls';
+import SiteFooter from '../components/SiteFooter';
 
 export default function Authors() {
     const navigate = useNavigate();
-    const { language, t, toggleLanguage } = useLanguage();
+    const { language, t } = useLanguage();
     const [authors, setAuthors] = useState([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState('');
@@ -57,33 +56,27 @@ export default function Authors() {
     );
 
     return (
-        <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
+        <div className="wl-theme-surface" style={{ minHeight: '100vh' }}>
             <GlobalHeader />
 
             {/* Sub Bar */}
             <div style={{
                 padding: '10px 24px',
                 borderBottom: '1px solid var(--border-light)',
-                background: 'rgba(255, 255, 255, 0.88)',
+                background: 'var(--surface-glass)',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: '12px',
-                position: 'sticky',
-                top: 0,
-                zIndex: 40,
                 flexWrap: 'wrap'
             }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <button
+                        type="button"
                         onClick={() => navigate('/library')}
-                        style={{
-                            display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 14px',
-                            borderRadius: '8px', border: '1px solid var(--border)', background: 'white',
-                            cursor: 'pointer', fontSize: '13px', color: 'var(--text)', fontWeight: '650'
-                        }}
+                        className="wl-tool-btn"
                     >
                         <ArrowLeft size={14} />
                         <span>{t('back')}</span>
@@ -93,8 +86,6 @@ export default function Authors() {
                         <span>{t('authorsList')}</span>
                     </span>
                 </div>
-
-                <ReadingComfortControls compact />
             </div>
 
             <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '48px 32px' }}>
@@ -406,6 +397,7 @@ export default function Authors() {
                     </div>
                 )}
             </div>
+            <SiteFooter />
             <BottomNavbar />
         </div>
     );

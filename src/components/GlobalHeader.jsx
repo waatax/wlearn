@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Globe, Search, Clock, Menu, X } from 'lucide-react';
+import { Clock, Compass, Globe, Menu, Search, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import GamificationHUD from './GamificationHUD';
 import ReadingComfortControls from './ReadingComfortControls';
@@ -13,111 +13,57 @@ export default function GlobalHeader({ onToggleSidebar }) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const { setIsSearchOpen, setIsTimerOpen } = useReadingSettings();
-    const onOpenSearch = () => setIsSearchOpen(true);
-    const onOpenTimer = () => setIsTimerOpen(true);
-
     const { pathname } = location;
     const currentSection = NAV_SECTIONS.find(section => isSectionActive(section, pathname));
+    const zh = language === 'zh';
 
     return (
-        <header style={{
-            position: 'sticky',
-            top: 0,
-            zIndex: 100,
-            background: 'var(--sidebar-bg)',
-            backdropFilter: 'blur(var(--sidebar-blur))',
-            WebkitBackdropFilter: 'blur(var(--sidebar-blur))',
-            borderBottom: '1px solid var(--border-light)',
-            boxShadow: '0 2px 12px rgba(0, 0, 0, 0.03)',
-            transition: 'all var(--transition-fast)'
-        }}>
-            <div style={{
-                maxWidth: '1500px',
-                margin: '0 auto',
-                padding: '10px 20px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '12px'
-            }}>
-                {/* Left Brand + Sidebar toggle */}
+        <header className="wl-header">
+            <div className="wl-header__bar">
+                {/* 左側品牌徽章 + 選用分類側欄開關 */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     {onToggleSidebar && (
                         <button
+                            type="button"
                             onClick={onToggleSidebar}
-                            style={{
-                                width: '38px',
-                                height: '38px',
-                                borderRadius: '10px',
-                                border: '1px solid var(--border)',
-                                background: 'var(--card-bg)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                cursor: 'pointer',
-                                color: 'var(--text)'
-                            }}
-                            title={language === 'zh' ? '展開分類側邊欄' : 'Toggle Categories'}
+                            className="mobile-menu-btn wl-tool-btn"
+                            style={{ width: '36px', padding: 0, justifyContent: 'center' }}
+                            title={zh ? '展開分類篩選側欄' : 'Toggle Categories'}
+                            aria-label={zh ? '展開分類篩選側欄' : 'Toggle Categories'}
                         >
-                            <Menu size={18} />
+                            <Menu size={17} />
                         </button>
                     )}
 
-                    <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none', color: 'inherit' }}>
-                        <div style={{
-                            width: '36px',
-                            height: '36px',
-                            borderRadius: '10px',
-                            background: 'linear-gradient(135deg, #2d6648, #1b452e)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontSize: '18px',
-                            boxShadow: '0 4px 10px rgba(45, 102, 72, 0.25)',
-                            flexShrink: 0
-                        }}>
-                            🌌
+                    <Link to="/" className="wl-brand">
+                        <div className="wl-brand__emblem" aria-hidden="true">
+                            <Compass size={19} strokeWidth={2.2} />
                         </div>
                         <div className="brand-text" style={{ whiteSpace: 'nowrap' }}>
-                            <div style={{ fontWeight: '850', fontSize: '16px', lineHeight: 1.1, letterSpacing: '-0.02em', color: 'var(--text)' }}>
-                                {t('siteTitle')}
-                            </div>
-                            <div style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: '600' }}>
-                                知識宇宙 · 深度研讀
-                            </div>
+                            <div className="wl-brand__title">{t('siteTitle')}</div>
+                            <div className="wl-brand__sub">{zh ? '博雅星象館 · 545 門教材與說書宇宙' : 'Scholarly Observatory · 545 Textbooks & Codex'}</div>
                         </div>
                     </Link>
                 </div>
 
-                {/* Right Action Tools: Search, Timer, HUD, Comfort, Language */}
+                {/* 右側工具列：星際檢索、心流鐘、修行 HUD、護眼閱讀與語系 */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    {/* Command Palette Trigger */}
                     <button
-                        onClick={onOpenSearch}
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            padding: '6px 12px',
-                            borderRadius: '10px',
-                            border: '1px solid var(--border)',
-                            background: 'var(--card-bg)',
-                            color: 'var(--text-muted)',
-                            cursor: 'pointer',
-                            fontSize: '13px',
-                            fontWeight: '600',
-                            transition: 'all 0.15s ease'
-                        }}
-                        title={language === 'zh' ? '全站搜尋 (Ctrl+K)' : 'Search (Ctrl+K)'}
+                        type="button"
+                        onClick={() => setIsSearchOpen(true)}
+                        className="wl-tool-btn wl-tool-btn--search"
+                        title={zh ? '全站星際檢索 (Ctrl/⌘ + K)' : 'Universal Search (Ctrl/⌘ + K)'}
                     >
-                        <Search size={14} color="var(--primary)" />
-                        <span className="search-pill-text" style={{ fontSize: '12px' }}>
-                            {language === 'zh' ? '搜尋...' : 'Search...'}
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+                            <Search size={14} color="var(--primary)" />
+                            <span className="search-pill-text" style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>
+                                {zh ? '搜尋教材、名校、書籍...' : 'Search courses, books...'}
+                            </span>
                         </span>
                         <kbd className="search-kbd" style={{
-                            padding: '1px 5px',
-                            borderRadius: '4px',
-                            background: 'var(--bg)',
+                            padding: '1px 6px',
+                            borderRadius: '5px',
+                            background: 'var(--surface-subtle)',
                             border: '1px solid var(--border)',
                             fontSize: '10px',
                             fontWeight: '800',
@@ -127,82 +73,47 @@ export default function GlobalHeader({ onToggleSidebar }) {
                         </kbd>
                     </button>
 
-                    {/* Flow Timer Trigger */}
                     <button
-                        onClick={onOpenTimer}
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '6px',
-                            padding: '7px 12px',
-                            borderRadius: '10px',
-                            border: '1px solid rgba(139, 92, 246, 0.3)',
-                            background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(99, 102, 241, 0.08))',
-                            color: '#7c3aed',
-                            cursor: 'pointer',
-                            fontSize: '12px',
-                            fontWeight: '800',
-                            transition: 'all 0.15s ease'
-                        }}
-                        title={language === 'zh' ? '開啟沉浸專注心流番茄鐘' : 'Open Focus Flow Timer'}
+                        type="button"
+                        onClick={() => setIsTimerOpen(true)}
+                        className="wl-tool-btn wl-tool-btn--flow"
+                        title={zh ? '開啟沉浸專注心流番茄鐘' : 'Open Focus Flow Timer'}
                     >
                         <Clock size={14} />
-                        <span className="timer-pill-text">{language === 'zh' ? '心流鐘' : 'Timer'}</span>
+                        <span className="timer-pill-text">{zh ? '心流鐘' : 'Flow'}</span>
                     </button>
 
-                    {/* 等級、任務與閱讀設定：手機版收進選單 */}
                     <div className="header-extras">
                         <GamificationHUD />
                         <ReadingComfortControls compact />
                     </div>
 
-                    {/* Language Switch */}
                     <button
+                        type="button"
                         onClick={toggleLanguage}
-                        style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '5px',
-                            padding: '6px 10px',
-                            borderRadius: '10px',
-                            border: '1px solid var(--border)',
-                            background: 'var(--card-bg)',
-                            cursor: 'pointer',
-                            fontSize: '12px',
-                            fontWeight: '750',
-                            color: 'var(--text)',
-                            transition: 'all 0.15s ease'
-                        }}
+                        className="wl-tool-btn"
+                        style={{ padding: '0 10px', fontWeight: 750, color: 'var(--text)' }}
+                        title={zh ? '切換為英文介面' : 'Switch to Traditional Chinese'}
                     >
                         <Globe size={14} color="var(--primary)" />
-                        <span>{language === 'zh' ? 'EN' : '中文'}</span>
+                        <span>{zh ? 'EN' : '繁中'}</span>
                     </button>
 
-                    {/* Mobile Menu Toggle Button */}
                     <button
-                        className="mobile-menu-btn"
+                        type="button"
+                        className="mobile-menu-btn wl-tool-btn"
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                         aria-expanded={mobileMenuOpen}
-                        aria-label={language === 'zh' ? '開啟選單' : 'Open menu'}
-                        style={{
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            width: '36px',
-                            height: '36px',
-                            borderRadius: '10px',
-                            border: '1px solid var(--border)',
-                            background: 'var(--card-bg)',
-                            color: 'var(--text)',
-                            cursor: 'pointer'
-                        }}
+                        aria-label={zh ? '開啟主選單' : 'Open menu'}
+                        style={{ width: '36px', padding: 0, justifyContent: 'center' }}
                     >
                         {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
                     </button>
                 </div>
             </div>
 
-            {/* 桌面版：第二列主導覽，右側顯示目前分區的子頁面 */}
-            <nav className="desktop-nav-links site-nav" aria-label={language === 'zh' ? '主要導覽' : 'Main navigation'}>
+            {/* 桌面版：第二列主星系導覽，右側顯示當前分區子頁 */}
+            <nav className="desktop-nav-links site-nav" aria-label={zh ? '主要導覽' : 'Main navigation'}>
                 <div className="site-nav__main">
                     {NAV_SECTIONS.map(section => {
                         const active = section === currentSection;
@@ -229,9 +140,9 @@ export default function GlobalHeader({ onToggleSidebar }) {
                 )}
             </nav>
 
-            {/* 手機版：分組選單 */}
+            {/* 行動版：分組抽屜選單 */}
             {mobileMenuOpen && (
-                <nav className="site-drawer" aria-label={language === 'zh' ? '選單' : 'Menu'}>
+                <nav className="site-drawer" aria-label={zh ? '行動版選單' : 'Mobile menu'}>
                     <div className="site-drawer__tools">
                         <GamificationHUD />
                         <ReadingComfortControls compact />

@@ -1,10 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import GlobalHeader from '../components/GlobalHeader';
-import Sidebar from '../components/Sidebar';
-import GamificationHUD from '../components/GamificationHUD';
+import SiteFooter from '../components/SiteFooter';
 import BottomNavbar from '../components/BottomNavbar';
-import ReadingComfortControls from '../components/ReadingComfortControls';
 import { useLanguage } from '../context/LanguageContext';
 import { useGamification } from '../context/GamificationContext';
 import {
@@ -110,7 +108,6 @@ export default function LearningScience() {
     const { addExp } = useGamification();
     const navigate = useNavigate();
 
-    const [sidebarOpen, setSidebarOpen] = useState(false);
     const [allBooks, setAllBooks] = useState([]);
     const [loadingBooks, setLoadingBooks] = useState(true);
 
@@ -482,172 +479,87 @@ export default function LearningScience() {
     const DimensionIcon = ICON_MAP[activeDimension.icon] || Brain;
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: 'var(--bg-gradient)' }}>
+        <div className="wl-theme-surface" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
             <GlobalHeader />
 
             <div style={{ display: 'flex', flex: 1 }}>
-                {/* Sidebar integration */}
-                <Sidebar
-                    books={allBooks}
-                    filters={{ search: '', tags: [], playlist: '' }}
-                    onFiltersChange={() => {}}
-                    isOpen={sidebarOpen}
-                    onClose={() => setSidebarOpen(false)}
-                />
-
                 {/* Main Content Area */}
-                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, paddingBottom: '90px' }}>
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
 
-                    {/* Hero Presentation Banner */}
-                    <div style={{ maxWidth: '1280px', width: '100%', margin: '0 auto', padding: '32px 32px 16px 32px' }}>
-                        <div style={{
-                            background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #064e3b 100%)',
-                            borderRadius: '24px',
-                            padding: '40px 36px',
-                            color: 'white',
-                            boxShadow: '0 20px 40px rgba(15, 23, 42, 0.25)',
-                            position: 'relative',
-                            overflow: 'hidden',
-                            border: '1px solid rgba(255, 255, 255, 0.1)'
-                        }}>
-                            {/* Background glowing orbs */}
-                            <div style={{
-                                position: 'absolute', top: '-60px', right: '-40px',
-                                width: '280px', height: '280px', borderRadius: '50%',
-                                background: 'radial-gradient(circle, rgba(139, 92, 246, 0.35) 0%, transparent 70%)',
-                                filter: 'blur(30px)', pointerEvents: 'none'
-                            }} />
-                            <div style={{
-                                position: 'absolute', bottom: '-40px', left: '10%',
-                                width: '220px', height: '220px', borderRadius: '50%',
-                                background: 'radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%)',
-                                filter: 'blur(30px)', pointerEvents: 'none'
-                            }} />
+                    {/* Luminous Observatory Hero Presentation Banner */}
+                    <div style={{ maxWidth: '1280px', width: '100%', margin: '0 auto', padding: '28px 24px 12px' }}>
+                        <section className="wl-cosmos-hero" style={{ marginBottom: 0 }}>
+                            <svg className="wl-cosmos-hero__constellation" viewBox="0 0 1200 420" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <circle cx="1010" cy="200" r="165" stroke="var(--hero-orbit)" strokeWidth="1.2" strokeDasharray="4 6" />
+                                <circle cx="1010" cy="200" r="255" stroke="var(--hero-orbit)" strokeWidth="1" />
+                                <ellipse cx="1010" cy="200" rx="330" ry="125" transform="rotate(-14 1010 200)" stroke="var(--hero-orbit-accent)" strokeWidth="1.1" />
+                            </svg>
 
-                            <div style={{ position: 'relative', zIndex: 1, maxWidth: '920px' }}>
-                                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 14px', borderRadius: '20px', background: 'rgba(255, 255, 255, 0.12)', backdropFilter: 'blur(8px)', marginBottom: '16px' }}>
-                                    <Sparkles size={16} color="#c4b5fd" />
-                                    <span style={{ fontSize: '12px', fontWeight: '800', letterSpacing: '0.08em', color: '#e0e7ff', textTransform: 'uppercase' }}>
-                                        THE SCIENCE OF LEARNING & COGNITIVE ARCHITECTURE v2.0
-                                    </span>
+                            <div style={{ position: 'relative', zIndex: 2, maxWidth: '940px' }}>
+                                <div className="wl-eyebrow">
+                                    <Sparkles size={14} />
+                                    <span>THE SCIENCE OF LEARNING & COGNITIVE ARCHITECTURE</span>
                                 </div>
 
-                                <h1 style={{ fontSize: '32px', fontWeight: '900', lineHeight: 1.25, letterSpacing: '-0.02em', marginBottom: '14px', color: '#ffffff' }}>
+                                <h1>
                                     {language === 'zh'
                                         ? '學習科學與認知底層邏輯全景框架系統'
                                         : 'The Science of Learning & Cognitive Framework System'}
                                 </h1>
 
-                                <p style={{ fontSize: '15px', color: '#cbd5e1', lineHeight: 1.65, marginBottom: '28px' }}>
+                                <p className="wl-cosmos-hero__lead">
                                     {language === 'zh'
-                                        ? '從大腦神經可塑性、記憶提取編碼、刻意練習心態，到蒙格多元思維模型與 3:7 輸學合一閉環。穿透 597 本館藏經典，淬煉出頂級學者與高階決策者的終身認知進化底層邏輯。'
-                                        : 'Deconstruct neuroplasticity, retrieval mechanics, growth mindset, mental model latticework, and closed-loop mastery from 597 curated masterworks.'}
+                                        ? '從大腦神經可塑性、主動提取與間隔記憶、刻意練習心態，到查理·蒙格多元思維模型格柵與 3:7 輸學合一閉環，淬煉終身深度研讀的元能力。'
+                                        : 'Deconstruct neuroplasticity, active recall, spaced repetition, mental model latticework, and closed-loop mastery.'}
                                 </p>
 
                                 {/* Metrics pill strip */}
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginBottom: '28px' }}>
-                                    <div style={{ background: 'rgba(255, 255, 255, 0.08)', borderRadius: '12px', padding: '10px 18px', border: '1px solid rgba(255, 255, 255, 0.12)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                        <Brain size={18} color="#a78bfa" />
-                                        <div>
-                                            <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '600' }}>{language === 'zh' ? '核心科學維度' : 'Core Dimensions'}</div>
-                                            <div style={{ fontSize: '16px', fontWeight: '800', color: 'white' }}>6 大領域</div>
-                                        </div>
-                                    </div>
-                                    <div style={{ background: 'rgba(255, 255, 255, 0.08)', borderRadius: '12px', padding: '10px 18px', border: '1px solid rgba(255, 255, 255, 0.12)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                        <CompassIcon size={18} color="#4ade80" />
-                                        <div>
-                                            <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '600' }}>{language === 'zh' ? '經典心智模型' : 'Mental Models'}</div>
-                                            <div style={{ fontSize: '16px', fontWeight: '800', color: 'white' }}>24+ 框架</div>
-                                        </div>
-                                    </div>
-                                    <div style={{ background: 'rgba(255, 255, 255, 0.08)', borderRadius: '12px', padding: '10px 18px', border: '1px solid rgba(255, 255, 255, 0.12)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                        <BarChart3 size={18} color="#38bdf8" />
-                                        <div>
-                                            <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '600' }}>{language === 'zh' ? '視覺圖解組件' : 'Visual Infographs'}</div>
-                                            <div style={{ fontSize: '16px', fontWeight: '800', color: 'white' }}>17+ 互動圖解</div>
-                                        </div>
-                                    </div>
-                                    <div style={{ background: 'rgba(255, 255, 255, 0.08)', borderRadius: '12px', padding: '10px 18px', border: '1px solid rgba(255, 255, 255, 0.12)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                        <Shield size={18} color="#f43f5e" />
-                                        <div>
-                                            <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '600' }}>{language === 'zh' ? '認知偏誤防禦' : 'Bias Codex'}</div>
-                                            <div style={{ fontSize: '16px', fontWeight: '800', color: 'white' }}>12 大偏誤圖鑑</div>
-                                        </div>
-                                    </div>
-                                    <div style={{ background: 'rgba(255, 255, 255, 0.08)', borderRadius: '12px', padding: '10px 18px', border: '1px solid rgba(255, 255, 255, 0.12)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                        <Target size={18} color="#fb923c" />
-                                        <div>
-                                            <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '600' }}>{language === 'zh' ? '輸學閉環黃金律' : 'Closed-Loop Ratio'}</div>
-                                            <div style={{ fontSize: '16px', fontWeight: '800', color: 'white' }}>3:7 產出律</div>
-                                        </div>
-                                    </div>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '22px' }}>
+                                    {[
+                                        { icon: Brain, color: 'var(--primary)', label: language === 'zh' ? '核心科學維度' : 'Core Dimensions', val: '6 大領域' },
+                                        { icon: CompassIcon, color: '#0f766e', label: language === 'zh' ? '經典心智模型' : 'Mental Models', val: '24+ 框架' },
+                                        { icon: BarChart3, color: '#0284c7', label: language === 'zh' ? '視覺圖解組件' : 'Visual Infographs', val: '17+ 互動圖解' },
+                                        { icon: Shield, color: '#c47424', label: language === 'zh' ? '認知偏誤防禦' : 'Bias Codex', val: '12 大偏誤圖鑑' },
+                                        { icon: Target, color: '#6d28d9', label: language === 'zh' ? '輸學閉環黃金律' : 'Closed-Loop Ratio', val: '3:7 產出律' },
+                                    ].map(m => {
+                                        const MIcon = m.icon;
+                                        return (
+                                            <div key={m.label} style={{ background: 'var(--hero-pod-bg)', borderRadius: '12px', padding: '9px 14px', border: '1px solid var(--hero-pod-border)', display: 'flex', alignItems: 'center', gap: '9px' }}>
+                                                <MIcon size={17} color={m.color} />
+                                                <div>
+                                                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 650 }}>{m.label}</div>
+                                                    <div style={{ fontSize: '14.5px', fontWeight: 850, color: 'var(--text)' }}>{m.val}</div>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
                                 </div>
 
                                 {/* Section Navigation Tabs */}
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                                    <button
-                                        onClick={() => scrollToSection('dimensions')}
-                                        style={{
-                                            padding: '10px 20px', borderRadius: '12px', fontSize: '13px', fontWeight: '750',
-                                            cursor: 'pointer', border: 'none', transition: 'all 0.18s ease',
-                                            background: activeTab === 'dimensions' ? '#ffffff' : 'rgba(255, 255, 255, 0.15)',
-                                            color: activeTab === 'dimensions' ? '#0f172a' : '#ffffff',
-                                            boxShadow: activeTab === 'dimensions' ? '0 4px 12px rgba(0,0,0,0.15)' : 'none'
-                                        }}
-                                    >
-                                        🔬 {language === 'zh' ? '6 大核心認知維度' : '6 Core Dimensions'}
-                                    </button>
-                                    <button
-                                        onClick={() => scrollToSection('models')}
-                                        style={{
-                                            padding: '10px 20px', borderRadius: '12px', fontSize: '13px', fontWeight: '750',
-                                            cursor: 'pointer', border: 'none', transition: 'all 0.18s ease',
-                                            background: activeTab === 'models' ? '#ffffff' : 'rgba(255, 255, 255, 0.15)',
-                                            color: activeTab === 'models' ? '#0f172a' : '#ffffff',
-                                            boxShadow: activeTab === 'models' ? '0 4px 12px rgba(0,0,0,0.15)' : 'none'
-                                        }}
-                                    >
-                                        🧭 {language === 'zh' ? '24 大心智模型速查' : '24 Mental Models'}
-                                    </button>
-                                    <button
-                                        onClick={() => scrollToSection('biases')}
-                                        style={{
-                                            padding: '10px 20px', borderRadius: '12px', fontSize: '13px', fontWeight: '750',
-                                            cursor: 'pointer', border: 'none', transition: 'all 0.18s ease',
-                                            background: activeTab === 'biases' ? '#ffffff' : 'rgba(255, 255, 255, 0.15)',
-                                            color: activeTab === 'biases' ? '#0f172a' : '#ffffff',
-                                            boxShadow: activeTab === 'biases' ? '0 4px 12px rgba(0,0,0,0.15)' : 'none'
-                                        }}
-                                    >
-                                        🧠 {language === 'zh' ? '12 大認知偏誤圖鑑' : 'Cognitive Bias Codex'}
-                                    </button>
-                                    <button
-                                        onClick={() => scrollToSection('diagnostic')}
-                                        style={{
-                                            padding: '10px 20px', borderRadius: '12px', fontSize: '13px', fontWeight: '750',
-                                            cursor: 'pointer', border: 'none', transition: 'all 0.18s ease',
-                                            background: activeTab === 'diagnostic' ? '#ffffff' : 'rgba(255, 255, 255, 0.15)',
-                                            color: activeTab === 'diagnostic' ? '#0f172a' : '#ffffff',
-                                            boxShadow: activeTab === 'diagnostic' ? '0 4px 12px rgba(0,0,0,0.15)' : 'none'
-                                        }}
-                                    >
-                                        📊 {language === 'zh' ? '7 維認知成熟度體檢' : 'Cognitive Diagnostics'}
-                                    </button>
-                                    <button
-                                        onClick={() => scrollToSection('closed_loop')}
-                                        style={{
-                                            padding: '10px 20px', borderRadius: '12px', fontSize: '13px', fontWeight: '750',
-                                            cursor: 'pointer', border: 'none', transition: 'all 0.18s ease',
-                                            background: activeTab === 'closed_loop' ? '#ffffff' : 'rgba(255, 255, 255, 0.15)',
-                                            color: activeTab === 'closed_loop' ? '#0f172a' : '#ffffff',
-                                            boxShadow: activeTab === 'closed_loop' ? '0 4px 12px rgba(0,0,0,0.15)' : 'none'
-                                        }}
-                                    >
-                                        🔄 {language === 'zh' ? '3:7 輸學合一實戰實驗室' : 'Closed-Loop Labs'}
-                                    </button>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                                    {[
+                                        ['dimensions', '🔬', language === 'zh' ? '6 大核心認知維度' : '6 Core Dimensions'],
+                                        ['models', '🧭', language === 'zh' ? '24 大心智模型速查' : '24 Mental Models'],
+                                        ['biases', '🧠', language === 'zh' ? '12 大認知偏誤圖鑑' : 'Cognitive Bias Codex'],
+                                        ['diagnostic', '📊', language === 'zh' ? '7 維認知成熟度體檢' : 'Cognitive Diagnostics'],
+                                        ['closed_loop', '🔄', language === 'zh' ? '3:7 輸學合一實戰實驗室' : 'Closed-Loop Labs'],
+                                    ].map(([tabKey, emoji, tabText]) => {
+                                        const isAct = activeTab === tabKey;
+                                        return (
+                                            <button
+                                                key={tabKey}
+                                                type="button"
+                                                onClick={() => scrollToSection(tabKey)}
+                                                className={`wl-college-tab${isAct ? ' is-active' : ''}`}
+                                                style={{ height: '38px', padding: '0 16px' }}
+                                            >
+                                                <span>{emoji} {tabText}</span>
+                                            </button>
+                                        );
+                                    })}
                                 </div>
                             </div>
-                        </div>
+                        </section>
                     </div>
 
                     {/* Sub-container for Detailed Content */}
@@ -2306,6 +2218,7 @@ export default function LearningScience() {
                             </div>
                         )}
                     </div>
+                    <SiteFooter />
                 </div>
             </div>
 

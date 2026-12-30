@@ -3,10 +3,8 @@ import { useGamification } from '../context/GamificationContext';
 import { useLanguage } from '../context/LanguageContext';
 import { BADGES_CATALOG, COSMIC_REALMS } from '../lib/gamification';
 import GlobalHeader from '../components/GlobalHeader';
-import Sidebar from '../components/Sidebar';
-import GamificationHUD from '../components/GamificationHUD';
 import BottomNavbar from '../components/BottomNavbar';
-import ReadingComfortControls from '../components/ReadingComfortControls';
+import SiteFooter from '../components/SiteFooter';
 import { HabitLoopDiagram } from '../components/learning/LearningDiagrams';
 import {
     Trophy,
@@ -35,8 +33,7 @@ export default function Quests() {
         claimDailyCapsule,
         openModal
     } = useGamification();
-    const { language, t, toggleLanguage } = useLanguage();
-    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const { language, t } = useLanguage();
     const [badgeFilter, setBadgeFilter] = useState('all'); // all, learning, streak, exploration, curiosity
     const navigate = useNavigate();
 
@@ -62,98 +59,68 @@ export default function Quests() {
     };
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: 'var(--bg-gradient)' }}>
+        <div className="wl-theme-surface" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
             <GlobalHeader />
 
             <div style={{ display: 'flex', flex: 1 }}>
-                <Sidebar
-                    books={[]}
-                    filters={{ search: '', tags: [], playlist: '' }}
-                    onFiltersChange={() => {}}
-                    isOpen={sidebarOpen}
-                    onClose={() => setSidebarOpen(false)}
-                />
-
                 {/* Main Area */}
-                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, paddingBottom: '90px' }}>
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
 
-                <div style={{ padding: '20px 16px 64px 16px', maxWidth: '1280px', width: '100%', margin: '0 auto' }}>
-                    {/* Scholar Level Banner */}
-                    <div style={{
-                        background: 'linear-gradient(135deg, #1b452e 0%, #2d6648 100%)',
-                        borderRadius: '24px',
-                        padding: '28px 24px',
-                        color: 'white',
+                <div style={{ padding: '28px 24px 32px', maxWidth: '1220px', width: '100%', margin: '0 auto' }}>
+                    {/* Luminous Scholar Level Banner */}
+                    <section className="wl-cosmos-hero" style={{
                         marginBottom: '32px',
-                        boxShadow: '0 15px 35px -10px rgba(27, 69, 46, 0.4)',
                         display: 'flex',
                         flexWrap: 'wrap',
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         gap: '24px'
                     }}>
-                        <div style={{ maxWidth: '480px' }}>
-                            <div style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '6px',
-                                background: 'rgba(255, 255, 255, 0.15)',
-                                padding: '4px 12px',
-                                borderRadius: '100px',
-                                fontSize: '12px',
-                                fontWeight: '750',
-                                color: '#a7f3d0',
-                                marginBottom: '12px'
-                            }}>
-                                <span>RANK: {levelInfo.rank.toUpperCase()}</span>
+                        <div style={{ maxWidth: '520px', position: 'relative', zIndex: 2 }}>
+                            <div className="wl-eyebrow">
+                                <Sparkles size={13} />
+                                <span>SCHOLAR QUESTS · RANK: {levelInfo.rank.toUpperCase()}</span>
                             </div>
-                            <h2 style={{ fontSize: '24px', fontWeight: '900', margin: '0 0 6px 0' }}>
+                            <h1 style={{ marginBottom: '8px' }}>
                                 Lv.{levelInfo.level} {language === 'zh' ? levelInfo.title.zh : levelInfo.title.en}
-                            </h2>
-                            <p style={{ fontSize: '13px', color: '#d1fae5', margin: '0 0 16px 0', lineHeight: 1.5 }}>
+                            </h1>
+                            <p className="wl-cosmos-hero__lead" style={{ marginBottom: '16px' }}>
                                 {language === 'zh'
-                                    ? `累計累積 ${state.exp} EXP。距離下一等級還需 ${levelInfo.nextLevelExp - state.exp} EXP。`
-                                    : `Total ${state.exp} EXP earned. ${levelInfo.nextLevelExp - state.exp} EXP to next level promotion.`}
+                                    ? `累計獲得 ${state.exp} EXP，距離晉升下一階學者稱號還需 ${Math.max(0, levelInfo.nextLevelExp - state.exp)} EXP。`
+                                    : `Total ${state.exp} EXP earned. ${Math.max(0, levelInfo.nextLevelExp - state.exp)} EXP to next level promotion.`}
                             </p>
 
-                            {/* Progress bar */}
-                            <div style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.2)', borderRadius: '4px', overflow: 'hidden' }}>
-                                <div style={{
-                                    width: `${levelInfo.percentage}%`,
-                                    height: '100%',
-                                    background: 'linear-gradient(90deg, #34d399, #fde047)',
-                                    borderRadius: '4px'
-                                }} />
+                            <div className="wl-observatory-pod__bar">
+                                <i style={{ width: `${levelInfo.percentage}%` }} />
                             </div>
                         </div>
 
-                        {/* Quick Stats in Banner */}
-                        <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-                            <div style={{ background: 'rgba(255,255,255,0.1)', padding: '12px 18px', borderRadius: '14px', textAlign: 'center', minWidth: '85px' }}>
-                                <div style={{ fontSize: '11px', color: '#a7f3d0', fontWeight: '600' }}>{t('streak')}</div>
-                                <div style={{ fontSize: '20px', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
-                                    <Flame size={18} color="#fb923c" fill="#fb923c" />
+                        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
+                            <div style={{ background: 'var(--hero-pod-bg)', border: '1px solid var(--hero-pod-border)', padding: '14px 20px', borderRadius: '16px', textAlign: 'center', minWidth: '92px' }}>
+                                <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 700 }}>{t('streak')}</div>
+                                <div style={{ fontSize: '22px', fontWeight: 900, color: 'var(--text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', marginTop: '2px' }}>
+                                    <Flame size={18} color="#ea580c" fill="#ea580c" />
                                     <span>{state.streak || 0}</span>
                                 </div>
                             </div>
 
-                            <div style={{ background: 'rgba(255,255,255,0.1)', padding: '12px 18px', borderRadius: '14px', textAlign: 'center', minWidth: '85px' }}>
-                                <div style={{ fontSize: '11px', color: '#a7f3d0', fontWeight: '600' }}>{t('sparks')}</div>
-                                <div style={{ fontSize: '20px', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
-                                    <Sparkles size={18} color="#fde047" />
+                            <div style={{ background: 'var(--hero-pod-bg)', border: '1px solid var(--hero-pod-border)', padding: '14px 20px', borderRadius: '16px', textAlign: 'center', minWidth: '92px' }}>
+                                <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 700 }}>{t('sparks')}</div>
+                                <div style={{ fontSize: '22px', fontWeight: 900, color: 'var(--text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', marginTop: '2px' }}>
+                                    <Sparkles size={18} color="var(--accent)" />
                                     <span>{state.sparks || 0}</span>
                                 </div>
                             </div>
 
-                            <div style={{ background: 'rgba(255,255,255,0.1)', padding: '12px 18px', borderRadius: '14px', textAlign: 'center', minWidth: '85px' }}>
-                                <div style={{ fontSize: '11px', color: '#a7f3d0', fontWeight: '600' }}>{language === 'zh' ? '勳章' : 'Badges'}</div>
-                                <div style={{ fontSize: '20px', fontWeight: '900', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
-                                    <Trophy size={18} color="#fef08a" />
+                            <div style={{ background: 'var(--hero-pod-bg)', border: '1px solid var(--hero-pod-border)', padding: '14px 20px', borderRadius: '16px', textAlign: 'center', minWidth: '92px' }}>
+                                <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 700 }}>{language === 'zh' ? '勳章' : 'Badges'}</div>
+                                <div style={{ fontSize: '22px', fontWeight: 900, color: 'var(--text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', marginTop: '2px' }}>
+                                    <Trophy size={18} color="var(--primary)" />
                                     <span>{(state.unlockedBadges || []).length}</span>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </section>
 
                     {/* Daily Quests Section */}
                     <div style={{ marginBottom: '48px' }}>
@@ -173,10 +140,10 @@ export default function Quests() {
                                 <div
                                     key={quest.id}
                                     style={{
-                                        background: quest.isCompleted ? 'linear-gradient(135deg, #f0fdf4, #ffffff)' : 'var(--card-bg)',
+                                        background: quest.isCompleted ? 'var(--surface-tinted)' : 'var(--card-bg)',
                                         borderRadius: '16px',
                                         padding: '20px',
-                                        border: quest.isCompleted ? '1px solid #86efac' : '1px solid var(--border-light)',
+                                        border: quest.isCompleted ? '1px solid var(--primary)' : '1px solid var(--border)',
                                         boxShadow: 'var(--card-shadow)',
                                         display: 'flex',
                                         flexDirection: 'column',
@@ -463,6 +430,7 @@ export default function Quests() {
                         </div>
                     </div>
                 </div>
+                <SiteFooter />
             </div>
         </div>
 

@@ -3,10 +3,8 @@ import { useGamification } from '../context/GamificationContext';
 import { useLanguage } from '../context/LanguageContext';
 import { COSMIC_REALMS, BADGES_CATALOG } from '../lib/gamification';
 import GlobalHeader from '../components/GlobalHeader';
-import Sidebar from '../components/Sidebar';
-import GamificationHUD from '../components/GamificationHUD';
 import BottomNavbar from '../components/BottomNavbar';
-import ReadingComfortControls from '../components/ReadingComfortControls';
+import SiteFooter from '../components/SiteFooter';
 import {
     User,
     Sparkles,
@@ -42,8 +40,7 @@ export default function Profile() {
         importData,
         resetProgress
     } = useGamification();
-    const { language, t, toggleLanguage } = useLanguage();
-    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const { language, t } = useLanguage();
     const [allBooks, setAllBooks] = useState([]);
     const [activeTab, setActiveTab] = useState('notes'); // notes, bookmarks, read
     const [copied, setCopied] = useState(false);
@@ -120,123 +117,65 @@ export default function Profile() {
     };
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: 'var(--bg-gradient)' }}>
+        <div className="wl-theme-surface" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
             <GlobalHeader />
 
             <div style={{ display: 'flex', flex: 1 }}>
-                <Sidebar
-                    books={[]}
-                    filters={{ search: '', tags: [], playlist: '' }}
-                    onFiltersChange={() => {}}
-                    isOpen={sidebarOpen}
-                    onClose={() => setSidebarOpen(false)}
-                />
-
                 {/* Main Area */}
-                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, paddingBottom: '90px' }}>
+                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
 
-                <div style={{ padding: '28px 32px 64px 32px', maxWidth: '1280px', width: '100%', margin: '0 auto' }}>
-                    {/* Scholar Passport Card */}
-                    <div style={{
-                        background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #134e4a 100%)',
-                        borderRadius: '24px',
-                        padding: '36px',
-                        color: 'white',
-                        marginBottom: '32px',
-                        boxShadow: '0 20px 45px -12px rgba(15, 23, 42, 0.4)',
-                        position: 'relative',
-                        overflow: 'hidden'
-                    }}>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '24px' }}>
+                <div style={{ padding: '28px 24px 32px', maxWidth: '1220px', width: '100%', margin: '0 auto' }}>
+                    {/* Luminous Scholar Passport Card */}
+                    <section className="wl-cosmos-hero" style={{ marginBottom: '32px' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '24px', position: 'relative', zIndex: 2 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-                                <div style={{
-                                    width: '76px',
-                                    height: '76px',
-                                    borderRadius: '24px',
-                                    background: 'linear-gradient(135deg, #2dd4bf, #0f766e)',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    fontSize: '32px',
-                                    boxShadow: '0 10px 25px rgba(45, 212, 191, 0.3)'
-                                }}>
-                                    🌌
+                                <div className="wl-brand__emblem" style={{ width: '68px', height: '68px', borderRadius: '20px' }}>
+                                    <Compass size={32} />
                                 </div>
                                 <div>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                                        <span style={{
-                                            fontSize: '11px',
-                                            fontWeight: '800',
-                                            color: '#99f6e4',
-                                            background: 'rgba(20, 184, 166, 0.2)',
-                                            padding: '2px 8px',
-                                            borderRadius: '6px'
-                                        }}>
-                                            SCHOLAR PASSPORT
-                                        </span>
-                                        <span style={{ fontSize: '11px', color: '#94a3b8' }}>
-                                            RANK: {levelInfo.rank}
-                                        </span>
+                                    <div className="wl-eyebrow" style={{ marginBottom: '6px' }}>
+                                        <Sparkles size={12} />
+                                        <span>SCHOLAR PASSPORT · RANK: {levelInfo.rank}</span>
                                     </div>
-                                    <h2 style={{ fontSize: '24px', fontWeight: '900', margin: '0 0 4px 0' }}>
+                                    <h1 style={{ fontSize: '1.75rem', margin: '0 0 4px 0' }}>
                                         Lv.{levelInfo.level} {language === 'zh' ? levelInfo.title.zh : levelInfo.title.en}
-                                    </h2>
-                                    <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0 }}>
-                                        {language === 'zh' ? '跨領域知識宇宙探索者' : 'Cross-Disciplinary Cosmic Polymath'}
+                                    </h1>
+                                    <p style={{ fontSize: '13.5px', color: 'var(--hero-lead)', margin: 0 }}>
+                                        {language === 'zh' ? 'WeLearn 知識宇宙跨領域探索者護照' : 'Cross-Disciplinary Cosmic Polymath Passport'}
                                     </p>
                                 </div>
                             </div>
 
                             <button
+                                type="button"
                                 onClick={handleSharePassport}
-                                style={{
-                                    padding: '10px 20px',
-                                    borderRadius: '12px',
-                                    border: '1px solid rgba(255,255,255,0.2)',
-                                    background: 'rgba(255,255,255,0.1)',
-                                    color: 'white',
-                                    fontWeight: '700',
-                                    fontSize: '13px',
-                                    cursor: 'pointer',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: '8px',
-                                    backdropFilter: 'blur(10px)',
-                                    transition: 'all 0.2s ease'
-                                }}
+                                className="wl-hero-btn wl-hero-btn--secondary"
                             >
-                                {copied ? <Check size={16} color="#34d399" /> : <Copy size={16} />}
+                                {copied ? <Check size={16} color="var(--primary)" /> : <Copy size={16} />}
                                 <span>{copied ? t('copied') : t('sharePassport')}</span>
                             </button>
                         </div>
 
                         {/* 4 Stats Grid */}
-                        <div style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-                            gap: '16px',
-                            marginTop: '28px',
-                            borderTop: '1px solid rgba(255,255,255,0.1)',
-                            paddingTop: '24px'
-                        }}>
-                            <div>
-                                <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '600' }}>⚡ {t('exp')}</div>
-                                <div style={{ fontSize: '20px', fontWeight: '900', color: '#fef08a' }}>{state.exp}</div>
+                        <div className="wl-telemetry-strip" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
+                            <div className="wl-telemetry-item">
+                                <strong>{state.exp}</strong>
+                                <span>⚡ {t('exp')}</span>
                             </div>
-                            <div>
-                                <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '600' }}>🔥 {t('streak')}</div>
-                                <div style={{ fontSize: '20px', fontWeight: '900', color: '#fed7aa' }}>{state.streak || 0} 天</div>
+                            <div className="wl-telemetry-item">
+                                <strong>{state.streak || 0} {language === 'zh' ? '天' : 'd'}</strong>
+                                <span>🔥 {t('streak')}</span>
                             </div>
-                            <div>
-                                <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '600' }}>📖 {t('booksReadCount')}</div>
-                                <div style={{ fontSize: '20px', fontWeight: '900', color: '#99f6e4' }}>{(state.readBooks || []).length} 本</div>
+                            <div className="wl-telemetry-item">
+                                <strong>{(state.readBooks || []).length} {language === 'zh' ? '本' : ''}</strong>
+                                <span>📖 {t('booksReadCount')}</span>
                             </div>
-                            <div>
-                                <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '600' }}>🏆 解鎖勳章</div>
-                                <div style={{ fontSize: '20px', fontWeight: '900', color: '#fbcfe8' }}>{(state.unlockedBadges || []).length} 個</div>
+                            <div className="wl-telemetry-item">
+                                <strong>{(state.unlockedBadges || []).length} {language === 'zh' ? '個' : ''}</strong>
+                                <span>🏆 {language === 'zh' ? '已解鎖勳章' : 'Badges Unlocked'}</span>
                             </div>
                         </div>
-                    </div>
+                    </section>
 
                     {/* Scholar Growth & Mastery Roadmap */}
                     <div style={{
@@ -609,7 +548,7 @@ export default function Profile() {
                                 padding: '10px 18px',
                                 borderRadius: '10px',
                                 border: '1px solid var(--border)',
-                                background: 'white',
+                                background: 'var(--card-bg)',
                                 color: 'var(--text)',
                                 fontWeight: '700',
                                 fontSize: '13px',
@@ -650,6 +589,7 @@ export default function Profile() {
                         </div>
                     </div>
                 </div>
+                <SiteFooter />
             </div>
         </div>
 

@@ -3,14 +3,13 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, BookOpen, Award, Briefcase, ExternalLink, Users, ChevronRight, Globe, Brain, Sparkles, Compass, Lightbulb, CheckCircle2, AlertTriangle, BarChart2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import GlobalHeader from '../components/GlobalHeader';
-import GamificationHUD from '../components/GamificationHUD';
 import BottomNavbar from '../components/BottomNavbar';
-import ReadingComfortControls from '../components/ReadingComfortControls';
+import SiteFooter from '../components/SiteFooter';
 
 export default function AuthorDetail() {
     const { id } = useParams();
     const navigate = useNavigate();
-    const { language, translateTag, t, toggleLanguage } = useLanguage();
+    const { language, translateTag, t } = useLanguage();
     const [author, setAuthor] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -30,30 +29,6 @@ export default function AuthorDetail() {
         '#00695c', '#d84315', '#4e342e', '#37474f', '#ef6c00',
     ];
     const getColor = (name) => avatarColors[(name || '').charCodeAt(0) % avatarColors.length];
-
-    if (loading) return (
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--bg)' }}>
-            <div className="loader"></div>
-        </div>
-    );
-
-    if (!author) return (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--bg)' }}>
-            <p style={{ fontSize: '20px', color: 'var(--text-muted)', marginBottom: '24px', fontWeight: '600' }}>找不到此作者</p>
-            <button 
-                onClick={() => navigate('/authors')} 
-                style={{
-                    padding: '12px 32px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)',
-                    background: 'white', cursor: 'pointer', fontSize: '15px', fontWeight: '700',
-                    boxShadow: 'var(--card-shadow)', transition: 'all var(--transition-fast)'
-                }}
-            >
-                {t('authorsList')}
-            </button>
-        </div>
-    );
-
-    const color = getColor(author.name);
 
     // Calculate cognitive domain distribution from author's books
     const cognitiveDomains = useMemo(() => {
@@ -182,34 +157,53 @@ export default function AuthorDetail() {
         ];
     }, [author, language]);
 
+    if (loading) return (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--bg)' }}>
+            <div className="loader"></div>
+        </div>
+    );
+
+    if (!author) return (
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', background: 'var(--bg)' }}>
+            <p style={{ fontSize: '20px', color: 'var(--text-muted)', marginBottom: '24px', fontWeight: '600' }}>找不到此作者</p>
+            <button
+                type="button"
+                onClick={() => navigate('/authors')}
+                style={{
+                    padding: '12px 32px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)',
+                    background: 'var(--card-bg)', color: 'var(--text)', cursor: 'pointer', fontSize: '15px', fontWeight: '700',
+                    boxShadow: 'var(--card-shadow)', transition: 'all var(--transition-fast)'
+                }}
+            >
+                {t('authorsList')}
+            </button>
+        </div>
+    );
+
+    const color = getColor(author.name);
+
     return (
-        <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
+        <div className="wl-theme-surface" style={{ minHeight: '100vh' }}>
             <GlobalHeader />
 
             {/* Sub Bar */}
             <div style={{
                 padding: '10px 24px',
                 borderBottom: '1px solid var(--border-light)',
-                background: 'rgba(255, 255, 255, 0.88)',
+                background: 'var(--surface-glass)',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: '12px',
-                position: 'sticky',
-                top: 0,
-                zIndex: 40,
                 flexWrap: 'wrap'
             }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <button
+                        type="button"
                         onClick={() => navigate('/authors')}
-                        style={{
-                            display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 14px',
-                            borderRadius: '8px', border: '1px solid var(--border)', background: 'white',
-                            cursor: 'pointer', fontSize: '13px', color: 'var(--text)', fontWeight: '650'
-                        }}
+                        className="wl-tool-btn"
                     >
                         <ArrowLeft size={14} />
                         <span>{t('authorsList')}</span>
@@ -219,8 +213,6 @@ export default function AuthorDetail() {
                         {language === 'zh' ? (author.name_zh || author.name) : (author.name_en || author.name)}
                     </span>
                 </div>
-
-                <ReadingComfortControls compact />
             </div>
 
             {/* Main content */}
@@ -532,6 +524,7 @@ export default function AuthorDetail() {
                 </div>
             </div>
 
+            <SiteFooter />
             <BottomNavbar />
         </div>
     );

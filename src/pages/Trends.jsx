@@ -4,13 +4,12 @@ import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tool
 import { ArrowLeft, BarChart3, Play, Activity, Globe, TrendingUp, Sparkles, Brain } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import GlobalHeader from '../components/GlobalHeader';
-import GamificationHUD from '../components/GamificationHUD';
 import BottomNavbar from '../components/BottomNavbar';
-import ReadingComfortControls from '../components/ReadingComfortControls';
+import SiteFooter from '../components/SiteFooter';
 
 export default function Trends() {
     const navigate = useNavigate();
-    const { language, t, toggleLanguage } = useLanguage();
+    const { language, t } = useLanguage();
     const [data, setData] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -64,8 +63,8 @@ export default function Trends() {
     const renderChart = (key, name, color, colorEnd = color) => (
         <div style={{ 
             height: '340px', width: '100%', marginBottom: '48px', 
-            background: 'white', padding: '24px', borderRadius: 'var(--radius-lg)',
-            border: '1px solid var(--border-light)', boxShadow: 'var(--card-shadow)'
+            background: 'var(--card-bg)', padding: '24px', borderRadius: 'var(--radius-lg)',
+            border: '1px solid var(--border)', boxShadow: 'var(--card-shadow)'
         }}>
             <h3 style={{ fontSize: '15px', color: 'var(--text-muted)', marginBottom: '24px', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ width: '3px', height: '14px', background: color, borderRadius: '2px' }} />
@@ -119,53 +118,46 @@ export default function Trends() {
     );
 
     return (
-        <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
+        <div className="wl-theme-surface" style={{ minHeight: '100vh' }}>
             <GlobalHeader />
 
             {/* Sub Bar */}
             <div style={{
                 padding: '10px 24px',
                 borderBottom: '1px solid var(--border-light)',
-                background: 'rgba(255, 255, 255, 0.88)',
+                background: 'var(--surface-glass)',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: '12px',
-                position: 'sticky',
-                top: 0,
-                zIndex: 40,
                 flexWrap: 'wrap'
             }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <button
+                        type="button"
                         onClick={() => navigate('/popular')}
-                        style={{
-                            display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 14px',
-                            borderRadius: '8px', border: '1px solid var(--border)', background: 'white',
-                            cursor: 'pointer', fontSize: '13px', color: 'var(--text)', fontWeight: '650'
-                        }}
+                        className="wl-tool-btn"
                     >
                         <ArrowLeft size={14} />
                         <span>{language === 'zh' ? '返回排行' : 'Back to Rankings'}</span>
                     </button>
                     <span style={{ fontSize: '13px', fontWeight: '750', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <BarChart3 size={15} color="#6366f1" />
+                        <BarChart3 size={15} color="var(--primary)" />
                         <span>{language === 'zh' ? '全站數據趨勢' : 'Global Data Trends'}</span>
                     </span>
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <div style={{ 
-                        padding: '4px 10px', borderRadius: '999px', background: '#e8f5e9', 
-                        border: '1px solid #c8e6c9', color: '#2e7d32', fontSize: '11px', 
+                        padding: '4px 10px', borderRadius: '999px', background: 'var(--tag-bg)', 
+                        border: '1px solid var(--border)', color: 'var(--tag-text)', fontSize: '11px', 
                         fontWeight: '750', display: 'flex', alignItems: 'center', gap: '5px' 
                     }}>
-                        <Activity size={13} className="animate-pulse" />
-                        <span>{language === 'zh' ? '實時數據' : 'Live Tracking'}</span>
+                        <Activity size={13} />
+                        <span>{language === 'zh' ? '趨勢觀測' : 'Analytics'}</span>
                     </div>
-                    <ReadingComfortControls compact />
                 </div>
             </div>
 
@@ -329,6 +321,7 @@ export default function Trends() {
                     💡 {language === 'zh' ? '數據為模擬統計資料，僅用於 UI 呈現參考' : 'Data is simulated for UI presentation purposes only.'}
                 </div>
             </div>
+            <SiteFooter />
             <BottomNavbar />
         </div>
     );

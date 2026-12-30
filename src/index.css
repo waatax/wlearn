@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Noto+Serif+TC:wght@400;600;700;900&display=swap');
 @import "tailwindcss";
+@import "./styles/universe-theme.css";
 
 :root {
   --bg: #f2f7f3;

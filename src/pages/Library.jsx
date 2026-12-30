@@ -3,13 +3,11 @@ import Sidebar from '../components/Sidebar';
 import BookCard from '../components/BookCard';
 import BookListItem from '../components/BookListItem';
 import Pagination from '../components/Pagination';
-import GamificationHUD from '../components/GamificationHUD';
 import BottomNavbar from '../components/BottomNavbar';
-import ReadingComfortControls from '../components/ReadingComfortControls';
 import GlobalHeader from '../components/GlobalHeader';
+import SiteFooter from '../components/SiteFooter';
 import { useLanguage } from '../context/LanguageContext';
 import { useGamification } from '../context/GamificationContext';
-import { useReadingSettings } from '../context/ReadingSettingsContext';
 import { KNOWLEDGE_DOMAINS, LEARNING_ROADMAPS, DAILY_FLASHCARDS } from '../data/knowledgeTaxonomy';
 import {
     Globe,
@@ -43,9 +41,8 @@ import {
 import { Link } from 'react-router-dom';
 
 export default function Library() {
-    const { language, t, toggleLanguage } = useLanguage();
+    const { language, t } = useLanguage();
     const { state, openModal, claimDailyCapsule, addExp } = useGamification();
-    const { setIsSearchOpen, setIsTimerOpen } = useReadingSettings();
     const [books, setBooks] = useState([]);
     const [ytStats, setYtStats] = useState({});
     const [loading, setLoading] = useState(true);
@@ -221,141 +218,68 @@ export default function Library() {
             />
 
             {/* Main Area */}
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+            <div className="wl-theme-surface" style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                 {/* Global Unified Header */}
                 <GlobalHeader
                     onToggleSidebar={() => setSidebarOpen(true)}
                 />
 
-                {/* Hero Banner (Shown when not filtering) */}
+                {/* Luminous Observatory Hero Banner (Shown when not filtering) */}
                 {!isDeepFiltering && (
                     <div style={{ padding: '24px 32px 0 32px' }}>
-                        <div style={{
-                            background: 'linear-gradient(135deg, #1b452e 0%, #2d6648 60%, #15803d 100%)',
-                            borderRadius: '24px',
-                            padding: '32px 36px',
-                            color: 'white',
-                            position: 'relative',
-                            overflow: 'hidden',
-                            boxShadow: '0 15px 35px -10px rgba(27, 69, 46, 0.4)',
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            gap: '24px'
-                        }}>
-                            <div style={{ maxWidth: '650px', position: 'relative', zIndex: 2 }}>
-                                <div style={{
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '6px',
-                                    background: 'rgba(255, 255, 255, 0.15)',
-                                    backdropFilter: 'blur(8px)',
-                                    padding: '4px 12px',
-                                    borderRadius: '100px',
-                                    fontSize: '11px',
-                                    fontWeight: '800',
-                                    color: '#fef08a',
-                                    marginBottom: '12px'
-                                }}>
-                                    <Sparkles size={13} color="#fef08a" />
-                                    <span>WELEARN MULTIVERSE NEXUS 2.0</span>
+                        <section className="wl-cosmos-hero" style={{ marginBottom: 0 }}>
+                            <svg className="wl-cosmos-hero__constellation" viewBox="0 0 1200 360" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                                <circle cx="1020" cy="180" r="150" stroke="var(--hero-orbit)" strokeWidth="1.2" strokeDasharray="4 6" />
+                                <circle cx="1020" cy="180" r="235" stroke="var(--hero-orbit)" strokeWidth="1" />
+                                <ellipse cx="1020" cy="180" rx="310" ry="120" transform="rotate(-14 1020 180)" stroke="var(--hero-orbit-accent)" strokeWidth="1.1" />
+                            </svg>
+
+                            <div style={{ maxWidth: '720px', position: 'relative', zIndex: 2 }}>
+                                <div className="wl-eyebrow">
+                                    <Sparkles size={13} />
+                                    <span>WELEARN BOOK CODEX · 雙語說書大圖書館</span>
                                 </div>
-                                <h1 style={{ fontSize: '26px', fontWeight: '900', margin: '0 0 10px 0', lineHeight: 1.25, letterSpacing: '-0.02em' }}>
-                                    {language === 'zh' ? '探索知識宇宙 · 跨界多維修行' : 'Explore the Multiverse · Master Modern Polymathy'}
+                                <h1>
+                                    {language === 'zh' ? '近 700 本當代經典好書影音導讀與思維藍圖' : 'Explore 700+ Curated Book Summaries & Mental Models'}
                                 </h1>
-                                <p style={{ fontSize: '13px', color: '#d1fae5', margin: '0 0 20px 0', lineHeight: 1.6 }}>
+                                <p className="wl-cosmos-hero__lead">
                                     {language === 'zh'
-                                        ? `典藏 597 本經典說書影音精華，全面串聯聖經靈修、系統架構、文史哲學、越南與印尼語言學習 6 大星域。目前已研讀 ${statsCount.read} 本，持續修行獲取學者成就！`
-                                        : `Traverse 597 curated book summaries and connect seamlessly to Biblical Wisdom, Software Architecture, Chinese Classics, and ASEAN Languages.`}
+                                        ? `匯聚心理認知、商業策略、投資理財、科技趨勢與哲學人文經典，搭配中英雙語影音、金句摘錄與個人筆記。目前已研讀 ${statsCount.read} 本，持續累積學者經驗！`
+                                        : `Curated bilingual video book summaries across psychology, strategy, investing, technology, and philosophy. Currently completed: ${statsCount.read}.`}
                                 </p>
 
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                                    <Link
-                                        to="/learning-science"
-                                        style={{
-                                            padding: '10px 18px',
-                                            borderRadius: '12px',
-                                            background: 'linear-gradient(135deg, #ede9fe, #ddd6fe)',
-                                            color: '#5b21b6',
-                                            fontWeight: '800',
-                                            fontSize: '13px',
-                                            textDecoration: 'none',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: '6px',
-                                            boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-                                            border: '1px solid #c4b5fd'
-                                        }}
-                                    >
-                                        <Brain size={15} color="#6d28d9" />
-                                        <span>🧠 {language === 'zh' ? '學習科學與框架' : 'Science of Learning'}</span>
-                                    </Link>
-
-                                    <Link
-                                        to="/universe"
-                                        style={{
-                                            padding: '10px 18px',
-                                            borderRadius: '12px',
-                                            background: '#fef08a',
-                                            color: '#1b452e',
-                                            fontWeight: '800',
-                                            fontSize: '13px',
-                                            textDecoration: 'none',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: '6px',
-                                            boxShadow: '0 4px 12px rgba(0,0,0,0.15)'
-                                        }}
-                                    >
-                                        <span>🌌 {t('universePortal')} (6 大星系)</span>
+                                <div className="wl-hero-ctas">
+                                    <Link to="/popular" className="wl-hero-btn wl-hero-btn--primary">
+                                        <Flame size={15} />
+                                        <span>{language === 'zh' ? '雙語熱門觀看榜' : 'Popular Summaries'}</span>
                                         <ArrowRight size={14} />
                                     </Link>
 
+                                    <Link to="/learning-science" className="wl-hero-btn wl-hero-btn--secondary">
+                                        <Brain size={15} />
+                                        <span>{language === 'zh' ? '學習科學與閱讀框架' : 'Science of Learning'}</span>
+                                    </Link>
+
                                     <button
+                                        type="button"
                                         onClick={() => openModal('random_discovery')}
-                                        style={{
-                                            padding: '10px 16px',
-                                            borderRadius: '12px',
-                                            border: '1px solid rgba(255,255,255,0.3)',
-                                            background: 'rgba(255,255,255,0.12)',
-                                            color: 'white',
-                                            fontWeight: '750',
-                                            fontSize: '13px',
-                                            cursor: 'pointer',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: '6px',
-                                            backdropFilter: 'blur(8px)'
-                                        }}
+                                        className="wl-hero-btn wl-hero-btn--secondary"
                                     >
                                         <Sparkles size={15} />
-                                        <span>🌊 {language === 'zh' ? '滄海一粟' : 'A Drop in Ocean'}</span>
+                                        <span>{language === 'zh' ? '隨機抽書漫遊' : 'Serendipity Pick'}</span>
                                     </button>
 
                                     <button
+                                        type="button"
                                         onClick={claimDailyCapsule}
-                                        style={{
-                                            padding: '10px 16px',
-                                            borderRadius: '12px',
-                                            border: '1px solid rgba(255,255,255,0.3)',
-                                            background: 'rgba(255,255,255,0.12)',
-                                            color: 'white',
-                                            fontWeight: '750',
-                                            fontSize: '13px',
-                                            cursor: 'pointer',
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: '6px',
-                                            backdropFilter: 'blur(8px)'
-                                        }}
+                                        className="wl-hero-btn wl-hero-btn--secondary"
                                     >
                                         <Gift size={15} />
                                         <span>{t('wisdomCapsule')}</span>
                                     </button>
                                 </div>
                             </div>
-                        </div>
+                        </section>
                     </div>
                 )}
 
@@ -390,9 +314,9 @@ export default function Library() {
                                         padding: '12px 20px',
                                         borderRadius: '16px',
                                         border: active ? '2px solid var(--primary)' : '1px solid var(--border)',
-                                        background: active ? 'white' : 'rgba(255, 255, 255, 0.7)',
+                                        background: active ? 'var(--card-bg)' : 'var(--surface-tinted)',
                                         cursor: 'pointer',
-                                        boxShadow: active ? '0 8px 24px rgba(45, 102, 72, 0.12)' : 'none',
+                                        boxShadow: active ? 'var(--card-shadow)' : 'none',
                                         transition: 'all 0.15s ease',
                                         flexShrink: 0
                                     }}
@@ -411,7 +335,7 @@ export default function Library() {
                                         <Icon size={18} />
                                     </div>
                                     <div style={{ textAlign: 'left' }}>
-                                        <div style={{ fontSize: '14px', fontWeight: active ? '850' : '700', color: active ? 'var(--primary-dark)' : 'var(--text)' }}>
+                                        <div style={{ fontSize: '14px', fontWeight: active ? '850' : '700', color: active ? 'var(--primary)' : 'var(--text)' }}>
                                             {tab.label}
                                         </div>
                                         <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '500' }}>
@@ -423,82 +347,41 @@ export default function Library() {
                         })}
                     </div>
 
-                    {/* Scientific Reading Guide Banner */}
-                    <div style={{
+                    {/* Luminous Scientific Reading Guide Banner */}
+                    <div className="wl-surface-card" style={{
                         marginBottom: '24px',
-                        background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #311042 100%)',
-                        borderRadius: '20px',
-                        padding: '24px 28px',
-                        color: 'white',
-                        boxShadow: '0 12px 30px rgba(15, 23, 42, 0.25)',
-                        border: '1px solid rgba(255, 255, 255, 0.12)',
+                        padding: '22px 26px',
                         position: 'relative',
                         overflow: 'hidden'
                     }}>
-                        {/* Background glow circle */}
-                        <div style={{
-                            position: 'absolute',
-                            right: '-40px',
-                            top: '-40px',
-                            width: '200px',
-                            height: '200px',
-                            borderRadius: '50%',
-                            background: 'radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(139, 92, 246, 0) 70%)',
-                            pointerEvents: 'none'
-                        }} />
-
-                        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px', marginBottom: '20px' }}>
-                            <div style={{ maxWidth: '640px' }}>
-                                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '4px 12px', borderRadius: '999px', background: 'rgba(255, 255, 255, 0.1)', border: '1px solid rgba(255, 255, 255, 0.15)', fontSize: '11px', fontWeight: '800', letterSpacing: '0.05em', color: '#c4b5fd', marginBottom: '8px' }}>
-                                    <Sparkles size={13} color="#a78bfa" />
+                        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px', marginBottom: '18px' }}>
+                            <div style={{ maxWidth: '660px' }}>
+                                <div className="wl-eyebrow" style={{ marginBottom: '8px' }}>
+                                    <Sparkles size={12} />
                                     <span>{language === 'zh' ? '認知科學驅動 · 研讀方法論' : 'Cognitive Science Driven Reading Method'}</span>
                                 </div>
-                                <h2 style={{ fontSize: '20px', fontWeight: '850', margin: '0 0 6px 0', letterSpacing: '-0.02em', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                    <span>🚀 {language === 'zh' ? '輸學合一 · 高效研讀 3 步躍遷指南' : 'The 3-Step Scientific Mastery Engine'}</span>
+                                <h2 style={{ fontSize: '19px', fontWeight: '850', margin: '0 0 6px 0', color: 'var(--text)', letterSpacing: '-0.02em' }}>
+                                    {language === 'zh' ? '輸學合一 · 高效研讀 3 步躍遷指南' : 'The 3-Step Scientific Mastery Engine'}
                                 </h2>
-                                <p style={{ fontSize: '13px', margin: 0, opacity: 0.85, lineHeight: 1.6, color: '#cbd5e1' }}>
-                                    {language === 'zh' 
-                                        ? '拒絕「看過就忘」的假勤奮！善用大腦雙重編碼、艾賓浩斯間隔提取與費曼輸出協議，將書本精華 100% 化為行動實踐能力。' 
+                                <p style={{ fontSize: '13px', margin: 0, lineHeight: 1.65, color: 'var(--text-secondary)' }}>
+                                    {language === 'zh'
+                                        ? '拒絕「看過就忘」的被動輸入：善用大腦雙重編碼、艾賓浩斯間隔提取與費曼輸出協議，將書本精華化為長期心智資產。'
                                         : 'Replace passive reading with active neural retrieval, dual-coding mental models, and Feynman action protocols.'}
                                 </p>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                                 <button
+                                    type="button"
                                     onClick={() => setShowGuideDetails(!showGuideDetails)}
-                                    style={{
-                                        display: 'inline-flex',
-                                        alignItems: 'center',
-                                        gap: '6px',
-                                        padding: '9px 15px',
-                                        borderRadius: '10px',
-                                        background: showGuideDetails ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0.12)',
-                                        border: '1px solid rgba(255, 255, 255, 0.25)',
-                                        color: 'white',
-                                        fontSize: '12px',
-                                        fontWeight: '750',
-                                        cursor: 'pointer',
-                                        transition: 'all 0.2s ease'
-                                    }}
+                                    className="wl-tool-btn"
                                 >
                                     <span>{showGuideDetails ? (language === 'zh' ? '收合效能對照表' : 'Hide Matrix') : (language === 'zh' ? '查看讀法效能對照表' : 'View Reading Matrix')}</span>
                                     {showGuideDetails ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                                 </button>
                                 <Link
                                     to="/learning-science"
-                                    style={{
-                                        display: 'inline-flex',
-                                        alignItems: 'center',
-                                        gap: '6px',
-                                        padding: '9px 16px',
-                                        borderRadius: '10px',
-                                        background: 'linear-gradient(135deg, #a855f7, #6366f1)',
-                                        color: 'white',
-                                        fontSize: '12px',
-                                        fontWeight: '800',
-                                        textDecoration: 'none',
-                                        boxShadow: '0 4px 14px rgba(168, 85, 247, 0.35)',
-                                        border: '1px solid rgba(255, 255, 255, 0.2)'
-                                    }}
+                                    className="wl-galaxy-pill wl-galaxy-pill--primary"
+                                    style={{ padding: '8px 14px' }}
                                 >
                                     <Brain size={14} />
                                     <span>{language === 'zh' ? '探索學習科學中心' : 'Learning Science Hub'}</span>
@@ -513,68 +396,50 @@ export default function Library() {
                             gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
                             gap: '12px'
                         }}>
-                            {/* Step 1 */}
-                            <div style={{
-                                background: 'rgba(255, 255, 255, 0.06)',
-                                border: '1px solid rgba(255, 255, 255, 0.12)',
-                                borderRadius: '14px',
-                                padding: '14px 16px',
-                                backdropFilter: 'blur(8px)'
-                            }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                                    <div style={{ width: '24px', height: '24px', borderRadius: '6px', background: 'rgba(56, 189, 248, 0.2)', border: '1px solid #38bdf8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#38bdf8', fontSize: '11px', fontWeight: '900' }}>
-                                        01
+                            {[
+                                {
+                                    no: '01',
+                                    color: '#0284c7',
+                                    zh: '課前錨定 · SQ3R 提問',
+                                    en: 'Step 1: Anchor & SQ3R',
+                                    descZh: '開卷前先寫下 3 個最迫切的現實疑問，喚醒前額葉專注網絡，把被動翻頁變成主動求解。',
+                                    descEn: 'Ask 3 core questions before reading to prime prefrontal attention networks.'
+                                },
+                                {
+                                    no: '02',
+                                    color: 'var(--accent)',
+                                    zh: '雙重編碼 · 主動提取',
+                                    en: 'Step 2: Dual Coding & Retrieval',
+                                    descZh: '將文字概念轉換為視覺節點與因果脈絡，闔上書本在腦中主動檢索核心架構。',
+                                    descEn: 'Encode words into visual concept maps and actively retrieve structural insights.'
+                                },
+                                {
+                                    no: '03',
+                                    color: 'var(--primary)',
+                                    zh: '費曼輸出 · 7 天行動協議',
+                                    en: 'Step 3: Feynman & Action',
+                                    descZh: '以教代學！在研讀筆記記下白話解釋，並立下 1 個本週可立即驗證的微行動協議。',
+                                    descEn: 'Teach to master. Formulate a 7-day action protocol to lock in gains.'
+                                },
+                            ].map(st => (
+                                <div key={st.no} style={{
+                                    background: 'var(--surface-tinted)',
+                                    border: '1px solid var(--border)',
+                                    borderTop: `3px solid ${st.color}`,
+                                    borderRadius: '14px',
+                                    padding: '14px 16px'
+                                }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                                        <span style={{ fontSize: '11px', fontWeight: 900, color: st.color }}>{st.no}</span>
+                                        <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--text)' }}>
+                                            {language === 'zh' ? st.zh : st.en}
+                                        </div>
                                     </div>
-                                    <div style={{ fontSize: '13px', fontWeight: '800', color: '#7dd3fc' }}>
-                                        {language === 'zh' ? '課前錨定 · SQ3R 痛點' : 'Step 1: Anchor & SQ3R'}
-                                    </div>
+                                    <p style={{ fontSize: '12.5px', margin: 0, color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                                        {language === 'zh' ? st.descZh : st.descEn}
+                                    </p>
                                 </div>
-                                <p style={{ fontSize: '12px', margin: 0, color: '#e2e8f0', lineHeight: 1.5 }}>
-                                    {language === 'zh' ? '開卷前先寫下 3 個最迫切的現實疑問，喚醒前額葉專注網絡，把被動翻頁變成精準打擊。' : 'Ask 3 core questions before reading to prime prefrontal attention networks.'}
-                                </p>
-                            </div>
-
-                            {/* Step 2 */}
-                            <div style={{
-                                background: 'rgba(255, 255, 255, 0.06)',
-                                border: '1px solid rgba(255, 255, 255, 0.12)',
-                                borderRadius: '14px',
-                                padding: '14px 16px',
-                                backdropFilter: 'blur(8px)'
-                            }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                                    <div style={{ width: '24px', height: '24px', borderRadius: '6px', background: 'rgba(251, 191, 36, 0.2)', border: '1px solid #fbbf24', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fbbf24', fontSize: '11px', fontWeight: '900' }}>
-                                        02
-                                    </div>
-                                    <div style={{ fontSize: '13px', fontWeight: '800', color: '#fde047' }}>
-                                        {language === 'zh' ? '雙重編碼 · 主動提取' : 'Step 2: Dual Coding & Retrieval'}
-                                    </div>
-                                </div>
-                                <p style={{ fontSize: '12px', margin: 0, color: '#e2e8f0', lineHeight: 1.5 }}>
-                                    {language === 'zh' ? '不劃無效重點！將文字概念轉換為視覺節點與脈絡，合上書本在腦中主動檢索結構。' : 'Encode words into visual concept maps and actively retrieve structural insights.'}
-                                </p>
-                            </div>
-
-                            {/* Step 3 */}
-                            <div style={{
-                                background: 'rgba(255, 255, 255, 0.06)',
-                                border: '1px solid rgba(255, 255, 255, 0.12)',
-                                borderRadius: '14px',
-                                padding: '14px 16px',
-                                backdropFilter: 'blur(8px)'
-                            }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                                    <div style={{ width: '24px', height: '24px', borderRadius: '6px', background: 'rgba(52, 211, 153, 0.2)', border: '1px solid #34d178', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#34d178', fontSize: '11px', fontWeight: '900' }}>
-                                        03
-                                    </div>
-                                    <div style={{ fontSize: '13px', fontWeight: '800', color: '#86efac' }}>
-                                        {language === 'zh' ? '費曼輸出 · 7天行動協議' : 'Step 3: Feynman & Action'}
-                                    </div>
-                                </div>
-                                <p style={{ fontSize: '12px', margin: 0, color: '#e2e8f0', lineHeight: 1.5 }}>
-                                    {language === 'zh' ? '以教代學！在下方研讀筆記記下白話解釋，並立下 1 個可在本週執行的微習慣協議。' : 'Teach to master. Formulate a 7-day action protocol and micro-habit to lock gains.'}
-                                </p>
-                            </div>
+                            ))}
                         </div>
 
                         {/* Collapsible Comparison Table */}
@@ -582,47 +447,36 @@ export default function Library() {
                             <div style={{
                                 marginTop: '18px',
                                 paddingTop: '18px',
-                                borderTop: '1px solid rgba(255, 255, 255, 0.15)',
-                                animation: 'fadeInUp 0.3s ease'
+                                borderTop: '1px solid var(--border-light)',
+                                animation: 'fadeInUp 0.25s ease'
                             }}>
-                                <div style={{ fontSize: '13px', fontWeight: '800', color: '#f8fafc', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <span>📊 {language === 'zh' ? '兩種研讀範式效能對照矩陣' : 'Comparison Matrix: Intuitive vs. Scientific Reading'}</span>
+                                <div style={{ fontSize: '13px', fontWeight: '800', color: 'var(--text)', marginBottom: '10px' }}>
+                                    📊 {language === 'zh' ? '兩種研讀範式效能對照矩陣' : 'Comparison Matrix: Intuitive vs. Scientific Reading'}
                                 </div>
-                                <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)' }}>
-                                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left', minWidth: '580px' }}>
+                                <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', borderRadius: '12px', border: '1px solid var(--border)' }}>
+                                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12.5px', textAlign: 'left', minWidth: '580px' }}>
                                         <thead>
-                                            <tr style={{ background: 'rgba(255, 255, 255, 0.08)', color: '#94a3b8' }}>
-                                                <th style={{ padding: '8px 12px', fontWeight: '750' }}>{language === 'zh' ? '評估維度' : 'Dimension'}</th>
-                                                <th style={{ padding: '8px 12px', fontWeight: '750', color: '#f87171' }}>{language === 'zh' ? '直覺閱讀 (直覺傳統)' : 'Intuitive Reading'}</th>
-                                                <th style={{ padding: '8px 12px', fontWeight: '750', color: '#4ade80' }}>{language === 'zh' ? '科學研讀 (輸學合一)' : 'Scientific Reading'}</th>
-                                                <th style={{ padding: '8px 12px', fontWeight: '750' }}>{language === 'zh' ? '30天留存率' : '30-Day Retention'}</th>
+                                            <tr style={{ background: 'var(--surface-subtle)', color: 'var(--text)' }}>
+                                                <th style={{ padding: '9px 12px', fontWeight: '800' }}>{language === 'zh' ? '評估維度' : 'Dimension'}</th>
+                                                <th style={{ padding: '9px 12px', fontWeight: '800', color: '#dc2626' }}>{language === 'zh' ? '直覺被動閱讀' : 'Intuitive Reading'}</th>
+                                                <th style={{ padding: '9px 12px', fontWeight: '800', color: 'var(--primary)' }}>{language === 'zh' ? '科學輸學合一' : 'Scientific Reading'}</th>
+                                                <th style={{ padding: '9px 12px', fontWeight: '800' }}>{language === 'zh' ? '30 天留存率' : '30-Day Retention'}</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                                                <td style={{ padding: '8px 12px', fontWeight: '700', color: '#cbd5e1' }}>{language === 'zh' ? '心智狀態' : 'Mindset'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#cbd5e1' }}>{language === 'zh' ? '被動接收、逐字閱讀' : 'Passive reception, word-by-word'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#86efac', fontWeight: '600' }}>{language === 'zh' ? '問題導向、預測提問、前額葉啟用' : 'Problem-driven, hypothesis testing'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#f87171' }}>5% vs <strong style={{ color: '#4ade80' }}>50%+</strong></td>
-                                            </tr>
-                                            <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                                                <td style={{ padding: '8px 12px', fontWeight: '700', color: '#cbd5e1' }}>{language === 'zh' ? '標記與筆記' : 'Notes Strategy'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#cbd5e1' }}>{language === 'zh' ? '大量劃螢光筆、抄寫佳句' : 'Highlighting text, copying quotes'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#86efac', fontWeight: '600' }}>{language === 'zh' ? '雙重編碼視覺圖譜、白話轉譯' : 'Dual-coding concept graphs'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#f87171' }}>10% vs <strong style={{ color: '#4ade80' }}>75%+</strong></td>
-                                            </tr>
-                                            <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                                                <td style={{ padding: '8px 12px', fontWeight: '700', color: '#cbd5e1' }}>{language === 'zh' ? '記憶複習' : 'Spaced Review'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#cbd5e1' }}>{language === 'zh' ? '重複翻閱同一段（虛假熟悉感）' : 'Rereading (illusion of competence)'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#86efac', fontWeight: '600' }}>{language === 'zh' ? '艾賓浩斯間隔提取（Day 1, 3, 7, 15）' : 'Spaced active retrieval'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#f87171' }}>15% vs <strong style={{ color: '#4ade80' }}>85%+</strong></td>
-                                            </tr>
-                                            <tr>
-                                                <td style={{ padding: '8px 12px', fontWeight: '700', color: '#cbd5e1' }}>{language === 'zh' ? '成果交付' : 'Outcome'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#cbd5e1' }}>{language === 'zh' ? '自我感動「我讀完了」但無法實踐' : 'Book finished, zero action'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#86efac', fontWeight: '600' }}>{language === 'zh' ? '產出費曼教學摘要 + 7天行為改變' : 'Feynman synthesis + 7-Day Protocol'}</td>
-                                                <td style={{ padding: '8px 12px', color: '#f87171' }}>0 轉化 vs <strong style={{ color: '#4ade80' }}>落地融入工作生活</strong></td>
-                                            </tr>
+                                            {[
+                                                [language === 'zh' ? '心智狀態' : 'Mindset', language === 'zh' ? '被動接收、逐字閱讀' : 'Passive reception', language === 'zh' ? '問題導向、預測提問' : 'Problem-driven', '5% vs 50%+'],
+                                                [language === 'zh' ? '標記與筆記' : 'Notes', language === 'zh' ? '大量劃重點、原句抄寫' : 'Highlighting text', language === 'zh' ? '雙重編碼圖譜、白話轉譯' : 'Concept graphs', '10% vs 75%+'],
+                                                [language === 'zh' ? '記憶複習' : 'Review', language === 'zh' ? '重複翻閱（虛假熟悉感）' : 'Passive rereading', language === 'zh' ? '間隔主動提取（Day 1, 3, 7, 15）' : 'Spaced active recall', '15% vs 85%+'],
+                                                [language === 'zh' ? '成果交付' : 'Outcome', language === 'zh' ? '讀完即忘、缺乏行動' : 'Zero action', language === 'zh' ? '費曼摘要 + 7 天微習慣協議' : 'Feynman + 7-Day Protocol', language === 'zh' ? '落地融入實踐' : 'Real-world mastery'],
+                                            ].map(([dim, bad, good, ret], idx) => (
+                                                <tr key={dim} style={{ borderTop: '1px solid var(--border-light)', background: idx % 2 === 0 ? 'var(--card-bg)' : 'var(--surface-tinted)' }}>
+                                                    <td style={{ padding: '9px 12px', fontWeight: 750, color: 'var(--text)' }}>{dim}</td>
+                                                    <td style={{ padding: '9px 12px', color: 'var(--text-secondary)' }}>{bad}</td>
+                                                    <td style={{ padding: '9px 12px', color: 'var(--primary)', fontWeight: 700 }}>{good}</td>
+                                                    <td style={{ padding: '9px 12px', color: 'var(--accent)', fontWeight: 800 }}>{ret}</td>
+                                                </tr>
+                                            ))}
                                         </tbody>
                                     </table>
                                 </div>
@@ -1329,6 +1183,7 @@ export default function Library() {
                 </>
             )}
         </main>
+                <SiteFooter />
             </div>
 
             {/* Floating Back to Top Button */}

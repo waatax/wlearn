@@ -1,42 +1,145 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import {
+    ArrowRight,
+    ArrowUpRight,
+    BookMarked,
+    BookOpen,
+    Brain,
+    Compass,
+    Globe,
+    GraduationCap,
+    Languages,
+    Layers,
+    Palmtree,
+    Scroll,
+    Sparkles,
+} from 'lucide-react';
+import PageShell from '../components/higherEducation/PageShell';
 import { COSMIC_REALMS } from '../lib/gamification';
 import { useGamification } from '../context/GamificationContext';
 import { useLanguage } from '../context/LanguageContext';
-import GlobalHeader from '../components/GlobalHeader';
-import Sidebar from '../components/Sidebar';
-import GamificationHUD from '../components/GamificationHUD';
-import BottomNavbar from '../components/BottomNavbar';
-import ReadingComfortControls from '../components/ReadingComfortControls';
-import {
-    ExternalLink,
-    Sparkles,
-    BookOpen,
+import { DEPARTMENTS } from '../data/higherEducation/taxonomy';
+import { SCHOOLS } from '../data/higherEducation/schools';
+
+const REALM_ICONS = {
+    BookMarked,
     Layers,
     Scroll,
     Compass,
     Palmtree,
-    BookMarked,
-    Globe,
-    ArrowUpRight,
-    Shield,
-    Menu,
-    Brain
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
-
-const REALM_ICONS = {
-    BookMarked: BookMarked,
-    Layers: Layers,
-    Scroll: Scroll,
-    Compass: Compass,
-    Palmtree: Palmtree,
-    BookOpen: BookOpen
+    BookOpen,
 };
+
+const POLYMATH_TRACKS = [
+    {
+        id: 'ai-compute',
+        badge: 'TRACK 01 · 數理與智能',
+        color: '#235d40',
+        zh: 'AI 與計算科學底層通才星軌',
+        en: 'AI & Computational Foundations Track',
+        descZh: '從微積分與線性代數的幾何直覺出發，貫通演算法複雜度、機器學習統計推論與第一性原理思維。',
+        descEn: 'From calculus and linear algebra to algorithmic complexity, statistical ML, and first-principles thinking.',
+        steps: [
+            { zh: '1. 微積分', en: '1. Calculus', to: '/higher-education/math/math-1' },
+            { zh: '2. 線性代數', en: '2. Linear Algebra', to: '/higher-education/math/math-2' },
+            { zh: '3. 演算法', en: '3. Algorithms', to: '/higher-education/cs/cs-3' },
+            { zh: '4. 機器學習', en: '4. Machine Learning', to: '/higher-education/cs/cs-12' },
+            { zh: '5. 認知學習科學', en: '5. Learning Science', to: '/learning-science' },
+        ],
+    },
+    {
+        id: 'biomed-clinical',
+        badge: 'TRACK 02 · 生命與醫藥',
+        color: '#0f766e',
+        zh: '生醫分子與臨床實證決策星軌',
+        en: 'Biomedical & Evidence-Based Medicine Track',
+        descZh: '串聯生化代謝、藥理機制、藥物分析確效與臨床貝氏診斷推理，建立嚴謹的生命科學決策觀。',
+        descEn: 'Connect biochemistry, pharmacology, pharmaceutical analysis, and Bayesian clinical reasoning.',
+        steps: [
+            { zh: '1. 生物化學', en: '1. Biochemistry', to: '/higher-education/biochem/biochem-1' },
+            { zh: '2. 結構生物學', en: '2. Structural Biology', to: '/higher-education/biochem/biochem-5' },
+            { zh: '3. 臨床藥學與調劑', en: '3. Clinical Pharmacy', to: '/higher-education/pharmacy/pharmacy-3' },
+            { zh: '4. 藥物分析', en: '4. Pharmaceutical Analysis', to: '/higher-education/pharmacy/pharmacy-6' },
+            { zh: '5. 內科與臨床推理', en: '5. Internal Medicine', to: '/higher-education/medicine/medicine-6' },
+        ],
+    },
+    {
+        id: 'econ-strategy',
+        badge: 'TRACK 03 · 經濟與決策',
+        color: '#b45309',
+        zh: '經濟、財務審計與商業戰略星軌',
+        en: 'Economics, Finance & Strategic Decision Track',
+        descZh: '以個體／總體經濟學為骨幹，結合中級會計、審計風險模型與說書庫百本商業行為決策經典。',
+        descEn: 'Pair economic theory and financial auditing with behavioral decision classics from the Book Codex.',
+        steps: [
+            { zh: '1. 經濟學原理', en: '1. Economics', to: '/higher-education/economics/economics-1' },
+            { zh: '2. 中級會計學', en: '2. Intermediate Accounting', to: '/higher-education/accounting/accounting-3' },
+            { zh: '3. 審計學', en: '3. Auditing', to: '/higher-education/accounting/accounting-6' },
+            { zh: '4. 說書商業經典', en: '4. Business Codex', to: '/library' },
+            { zh: '5. 熱門思想榜單', en: '5. Top Summaries', to: '/popular' },
+        ],
+    },
+    {
+        id: 'energy-earth',
+        badge: 'TRACK 04 · 物理與永續',
+        color: '#6d28d9',
+        zh: '熱力學、半導體製程與永續建築星軌',
+        en: 'Thermodynamics, Semiconductors & Sustainability Track',
+        descZh: '由物理與化工熱力學定律出發，延伸至奈米半導體製程、環境控制綠建築與宇宙學宏觀尺度。',
+        descEn: 'Bridge thermodynamics, semiconductor manufacturing, sustainable architecture, and cosmology.',
+        steps: [
+            { zh: '1. 化工熱力學', en: '1. Thermodynamics', to: '/higher-education/cheme/cheme-2' },
+            { zh: '2. 半導體製程', en: '2. Semiconductor Mfg', to: '/higher-education/cheme/cheme-14' },
+            { zh: '3. 環境控制與綠建築', en: '3. Green Architecture', to: '/higher-education/architecture/architecture-6' },
+            { zh: '4. 宇宙學與重力', en: '4. Cosmology', to: '/higher-education/astronomy/astronomy-3' },
+            { zh: '5. 多語世界文化', en: '5. World Languages', to: '/polyglot' },
+        ],
+    },
+];
+
+const EVOLUTION_STAGES = [
+    {
+        step: 'STAGE 01',
+        title: { zh: '單點深耕（T 型豎軸）', en: 'Singular Depth' },
+        desc: { zh: '在單一大學系所或專業領域建立紮實根基，掌握第一性原理、數學推導與底層技術細節。', en: 'Master single-domain fundamentals, derivations, and vertical competence.' },
+        color: '#0284c7',
+    },
+    {
+        step: 'STAGE 02',
+        title: { zh: '雙域穿透（結構類比）', en: 'Dual Penetration' },
+        desc: { zh: '跨足相鄰或互補學科（如熱力學遇上資訊熵、醫學遇上貝氏統計），觸發高階結構遷移。', en: 'Bridge adjacent disciplines to recognize deep structural isomorphisms.' },
+        color: '#235d40',
+    },
+    {
+        step: 'STAGE 03',
+        title: { zh: '格柵成網（多元模型）', en: 'Latticework Mesh' },
+        desc: { zh: '融合自然科學、工程系統、心理經濟、語言學與古典文史的 100+ 核心模型，構築蒙格心智格柵。', en: 'Weave 100+ multidisciplinary mental models into an interlocking decision mesh.' },
+        color: '#6d28d9',
+    },
+    {
+        step: 'STAGE 04',
+        title: { zh: '全息融通（博雅通才）', en: 'Holistic Polymath' },
+        desc: { zh: '破除學科藩籬，面對真實世界高度不確定問題時，能自由調度跨文明智慧推導出高槓桿解方。', en: 'Synthesize civilizational wisdom effortlessly to navigate complex real-world problems.' },
+        color: '#c47424',
+    },
+];
+
+const MATRIX_ROWS = [
+    { name: '高等教育教材館 (545 門)', civil: '全球百大現代學術體系', model: '公理推導、量化建模、實證檢驗與系統設計', app: '科學研發、臨床醫藥、工程實作與專業深造', score: '★★★★★ (5.0)' },
+    { name: 'WeLearn 說書大圖書館', civil: '現代商業與個體認知成長', model: '費曼學習閉環、不對稱風險、刻意練習與習慣迴路', app: '商業決策、職場進階、投資思維與認知升級', score: '★★★★★ (5.0)' },
+    { name: '多語世界與語言科學', civil: '跨國界人類語言演化圖譜', model: '可理解輸入、語系同源遷移、語序與音韻對比', app: '跨國協作、原典直讀、多語旅遊與文化同理', score: '★★★★★ (4.9)' },
+    { name: '聖經靈修 (Bibilia)', civil: '希伯來信仰與千年倫理根基', model: '盟約精神、恩典意識、謙卑自省與終極關懷', app: '心靈安頓、倫理錨定、逆境韌性與僕人領導', score: '★★★★★ (5.0)' },
+    { name: '系統架構 (Arch Citadel)', civil: '數位分散式系統與工程公理', model: '高內聚低耦合、抽象屏障、狀態機與容錯解耦', app: '大型軟體架構、組織治理、複雜流程自動化', score: '★★★★☆ (4.8)' },
+    { name: '古典文史 (LitC) & 東協語文', civil: '華夏三千年文史與東南亞脈動', model: '歷史興衰週期、經世致用、跨文化高語境協作', app: '戰略格局判斷、人文素養、新南向跨國拓展', score: '★★★★☆ (4.7)' },
+];
 
 export default function Universe() {
     const { state, trackExternalVisit } = useGamification();
-    const { language, t, toggleLanguage } = useLanguage();
-    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const { language } = useLanguage();
+    const zh = language === 'zh';
+
+    const subjectTotal = DEPARTMENTS.reduce((sum, d) => sum + d.subjects.length, 0);
 
     const handleVisitRealm = (realm) => {
         if (realm.url && realm.url !== '#') {
@@ -46,173 +149,166 @@ export default function Universe() {
     };
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: 'var(--bg-gradient)' }}>
-            <GlobalHeader />
+        <PageShell
+            title={zh ? '知識宇宙星圖' : 'Knowledge Multiverse'}
+            crumbs={[{ to: '/', label: zh ? '首頁' : 'Home' }]}
+        >
+            {/* 1. 亮色清透星象主視覺 */}
+            <section className="wl-cosmos-hero" aria-labelledby="universe-hero-title">
+                <svg className="wl-cosmos-hero__constellation" viewBox="0 0 1200 420" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <circle cx="980" cy="210" r="165" stroke="var(--hero-orbit)" strokeWidth="1.2" strokeDasharray="4 6" />
+                    <circle cx="980" cy="210" r="260" stroke="var(--hero-orbit)" strokeWidth="1" />
+                    <ellipse cx="980" cy="210" rx="340" ry="130" transform="rotate(-14 980 210)" stroke="var(--hero-orbit-accent)" strokeWidth="1.1" />
+                    <circle cx="840" cy="135" r="3.5" fill="var(--accent)" opacity="0.55" />
+                    <circle cx="1090" cy="115" r="4" fill="var(--primary)" opacity="0.45" />
+                </svg>
 
-            <div style={{ display: 'flex', flex: 1 }}>
-                <Sidebar
-                    books={[]}
-                    filters={{ search: '', tags: [], playlist: '' }}
-                    onFiltersChange={() => {}}
-                    isOpen={sidebarOpen}
-                    onClose={() => setSidebarOpen(false)}
-                />
+                <div style={{ position: 'relative', zIndex: 2, maxWidth: '780px' }}>
+                    <div className="wl-eyebrow">
+                        <Sparkles size={13} aria-hidden="true" />
+                        <span>{zh ? 'THE WELEARN MULTIVERSE ATLAS · 跨學科與跨文明星圖' : 'THE WELEARN MULTIVERSE ATLAS'}</span>
+                    </div>
+                    <h1 id="universe-hero-title">
+                        {zh ? '跨越學科藩籬與文明維度的知識宇宙星系' : 'The Cross-Disciplinary & Cross-Civilization Knowledge Universe'}
+                    </h1>
+                    <p className="wl-cosmos-hero__lead">
+                        {zh
+                            ? `真正的博雅學習不是孤立背誦單一課本，而是將 ${SCHOOLS.length} 所名校的 ${subjectTotal} 門硬核科學教材、700+ 本當代思維好書、20 國世界語言與六大文明智慧星域交織成一張立體心智格柵。`
+                            : `Weave ${subjectTotal} university textbooks across ${SCHOOLS.length} top institutions, 700+ book summaries, 20 world languages, and 6 civilizational realms into one living mental latticework.`}
+                    </p>
+                    <div className="wl-hero-ctas">
+                        <Link to="/learning-science" className="wl-hero-btn wl-hero-btn--primary">
+                            <Brain size={16} aria-hidden="true" />
+                            <span>{zh ? '先掌握學習科學與思維格柵' : 'Explore Science of Learning'}</span>
+                            <ArrowRight size={15} aria-hidden="true" />
+                        </Link>
+                        <Link to="/higher-education" className="wl-hero-btn wl-hero-btn--secondary">
+                            <GraduationCap size={16} aria-hidden="true" />
+                            <span>{zh ? `瀏覽 ${subjectTotal} 門大學教材` : `Browse ${subjectTotal} Textbooks`}</span>
+                        </Link>
+                        <Link to="/polyglot" className="wl-hero-btn wl-hero-btn--secondary">
+                            <Languages size={16} aria-hidden="true" />
+                            <span>{zh ? '開啟 20 國語言地圖' : 'World Language Map'}</span>
+                        </Link>
+                    </div>
+                </div>
+            </section>
 
-                {/* Main Area */}
-                <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, paddingBottom: '90px' }}>
-
-                {/* Hero Multiverse Banner */}
-                <div style={{ padding: '32px 32px 16px 32px', maxWidth: '1280px', width: '100%', margin: '0 auto' }}>
-                    <div style={{
-                        background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #064e3b 100%)',
-                        borderRadius: '24px',
-                        padding: '40px 36px',
-                        color: 'white',
-                        position: 'relative',
-                        overflow: 'hidden',
-                        boxShadow: '0 20px 40px -15px rgba(15, 23, 42, 0.4)'
-                    }}>
-                        <div style={{ position: 'relative', zIndex: 2, maxWidth: '750px' }}>
-                            <div style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '8px',
-                                background: 'rgba(255, 255, 255, 0.15)',
-                                backdropFilter: 'blur(10px)',
-                                padding: '6px 14px',
-                                borderRadius: '100px',
-                                fontSize: '12px',
-                                fontWeight: '750',
-                                color: '#fef08a',
-                                marginBottom: '16px'
-                            }}>
-                                <Sparkles size={14} color="#fef08a" />
-                                <span>THE 6 COSMIC KNOWLEDGE REALMS</span>
-                            </div>
-                            <h1 style={{ fontSize: '28px', fontWeight: '900', lineHeight: 1.2, margin: '0 0 12px 0' }}>
-                                {language === 'zh' ? '跨越文明維度的知識宇宙星系' : 'The Cross-Civilization Knowledge Multiverse'}
-                            </h1>
-                            <p style={{ fontSize: '14px', color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 20px 0' }}>
-                                {language === 'zh'
-                                    ? '學習不只是單一書本的記憶，而是多維文明脈絡的交融。在此探索 6 大智慧星域：聖經靈修、軟體架構、古典文史、越南與印尼語言文化，以及 WeLearn 說書大圖書館。每次跨界探索皆可累積經驗值與學者成就！'
-                                    : 'Learning is multidimensional. Traverse the 6 cosmic domains—Biblical Wisdom, System Architecture, Chinese Classics, Vietnamese & Indonesian Languages, and the WeLearn YouTube Codex—to master modern polymathy.'}
-                            </p>
-
-                            {/* Learning Science Portal Banner */}
-                            <Link to="/learning-science" style={{
-                                display: 'inline-flex', alignItems: 'center', gap: '10px',
-                                background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)',
-                                padding: '12px 22px', borderRadius: '14px', color: 'white',
-                                textDecoration: 'none', fontWeight: '800', fontSize: '14px',
-                                boxShadow: '0 6px 20px rgba(139, 92, 246, 0.4)',
-                                border: '1px solid rgba(255, 255, 255, 0.2)'
-                            }}>
-                                <Brain size={18} />
-                                <span>{language === 'zh' ? '探索全新旗艦：學習科學與底層邏輯全景框架 ➔' : 'Explore Science of Learning Framework ➔'}</span>
-                            </Link>
-                        </div>
+            {/* 2. 四條跨學科博雅通關星軌 */}
+            <section className="wl-section" aria-labelledby="tracks-heading">
+                <div className="wl-section__head">
+                    <div>
+                        <div className="wl-section__kicker">{zh ? 'INTERDISCIPLINARY LEARNING TRACKS' : 'CURATED TRACKS'}</div>
+                        <h2 id="tracks-heading" className="wl-section__title">
+                            {zh ? '四條跨學科主題星軌：把大學教材與經典說書串成體系' : 'Four Cross-Disciplinary Mastery Tracks'}
+                        </h2>
+                        <p className="wl-section__desc">
+                            {zh ? '點擊任一節點即可直接進入對應的完整繁中大學教材或主題館。' : 'Click any node to jump straight into the full textbook or domain hub.'}
+                        </p>
                     </div>
                 </div>
 
-                {/* 6 Cosmic Realms Grid */}
+                <div className="wl-bento">
+                    {POLYMATH_TRACKS.map(track => (
+                        <article key={track.id} className="wl-galaxy-card" style={{ '--galaxy-accent': track.color }}>
+                            <div>
+                                <div className="wl-galaxy-card__head">
+                                    <span className="wl-galaxy-card__badge" style={{ color: track.color, fontWeight: 800 }}>
+                                        {track.badge}
+                                    </span>
+                                    <span style={{ fontSize: '11.5px', color: 'var(--text-muted)', fontWeight: 650 }}>
+                                        {track.steps.length} {zh ? '站貫通' : 'Milestones'}
+                                    </span>
+                                </div>
+                                <h3>{zh ? track.zh : track.en}</h3>
+                                <p>{zh ? track.descZh : track.descEn}</p>
+                            </div>
+                            <div className="wl-galaxy-card__links">
+                                {track.steps.map(step => (
+                                    <Link key={step.to + step.zh} to={step.to} className="wl-galaxy-pill">
+                                        <span>{zh ? step.zh : step.en}</span>
+                                    </Link>
+                                ))}
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            {/* 3. 六大跨文明智慧星域 */}
+            <section className="wl-section" aria-labelledby="cosmic-realms-heading">
+                <div className="wl-section__head">
+                    <div>
+                        <div className="wl-section__kicker">{zh ? 'THE 6 CIVILIZATIONAL REALMS' : '6 COSMIC REALMS'}</div>
+                        <h2 id="cosmic-realms-heading" className="wl-section__title">
+                            {zh ? '六大跨文明智慧星域：靈性、工程、文史、東協與當代思維' : 'Six Civilizational Knowledge Realms'}
+                        </h2>
+                        <p className="wl-section__desc">
+                            {zh ? '每次跨星域探索皆會記錄於你的學者護照並累積經驗值。' : 'Every cross-realm exploration is logged in your Scholar Passport with EXP rewards.'}
+                        </p>
+                    </div>
+                </div>
+
                 <div style={{
-                    padding: '16px 20px 64px 20px',
-                    maxWidth: '1280px',
-                    width: '100%',
-                    margin: '0 auto',
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))',
-                    gap: '20px'
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 330px), 1fr))',
+                    gap: '18px'
                 }}>
                     {COSMIC_REALMS.map((realm) => {
                         const IconComponent = REALM_ICONS[realm.icon] || Globe;
-                        const visitCount = realm.id === 'welearn' ? (state.readBooks || []).length : (state.externalVisits?.[realm.id] || 0);
+                        const visitCount = realm.id === 'welearn'
+                            ? (state.readBooks || []).length
+                            : (state.externalVisits?.[realm.id] || 0);
                         const isInternal = realm.id === 'welearn';
 
                         return (
-                            <div
+                            <article
                                 key={realm.id}
-                                style={{
-                                    background: 'var(--card-bg)',
-                                    borderRadius: '20px',
-                                    padding: '28px',
-                                    border: '1px solid var(--border-light)',
-                                    boxShadow: 'var(--card-shadow)',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    justifyContent: 'space-between',
-                                    position: 'relative',
-                                    transition: 'all 0.3s ease',
-                                    overflow: 'hidden'
-                                }}
+                                className="wl-galaxy-card"
+                                style={{ '--galaxy-accent': realm.color }}
                             >
-                                {/* Top Accent Bar */}
-                                <div style={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    height: '5px',
-                                    background: realm.gradient
-                                }} />
-
                                 <div>
-                                    {/* Header info */}
-                                    <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '16px' }}>
+                                    <div className="wl-galaxy-card__head" style={{ marginBottom: '8px' }}>
                                         <div style={{
-                                            width: '54px',
-                                            height: '54px',
-                                            borderRadius: '16px',
+                                            width: '50px',
+                                            height: '50px',
+                                            borderRadius: '15px',
                                             background: realm.gradient,
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'center',
-                                            color: 'white',
-                                            boxShadow: `0 8px 20px ${realm.color}40`
+                                            display: 'grid',
+                                            placeItems: 'center',
+                                            color: '#ffffff',
+                                            boxShadow: `0 8px 18px -6px ${realm.color}55`
                                         }}>
-                                            <IconComponent size={28} />
+                                            <IconComponent size={25} />
                                         </div>
                                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px' }}>
-                                            <span style={{
-                                                fontSize: '11px',
-                                                fontWeight: '800',
-                                                color: realm.color,
-                                                background: realm.accentBg,
-                                                padding: '3px 8px',
-                                                borderRadius: '8px',
-                                                border: `1px solid ${realm.color}20`
-                                            }}>
+                                            <span className="wl-galaxy-card__badge" style={{ color: realm.color }}>
                                                 {realm.badge}
                                             </span>
-                                            <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '600' }}>
-                                                {language === 'zh' ? `已探索 ${visitCount} 次` : `Explored ${visitCount} times`}
+                                            <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 650 }}>
+                                                {zh ? `已探索 ${visitCount} 次` : `Explored ${visitCount}×`}
                                             </span>
                                         </div>
                                     </div>
 
-                                    {/* Realm Name & Subtitle */}
-                                    <h3 style={{ fontSize: '18px', fontWeight: '800', color: 'var(--text)', margin: '0 0 4px 0' }}>
-                                        {language === 'zh' ? realm.name.zh : realm.name.en}
-                                    </h3>
-                                    <div style={{ fontSize: '12px', fontWeight: '600', color: realm.color, marginBottom: '12px' }}>
-                                        {language === 'zh' ? realm.subtitle.zh : realm.subtitle.en}
+                                    <h3 style={{ marginBottom: '4px' }}>{zh ? realm.name.zh : realm.name.en}</h3>
+                                    <div style={{ fontSize: '12px', fontWeight: 700, color: realm.color, marginBottom: '10px' }}>
+                                        {zh ? realm.subtitle.zh : realm.subtitle.en}
                                     </div>
-
-                                    {/* Description */}
-                                    <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 16px 0' }}>
-                                        {language === 'zh' ? realm.description.zh : realm.description.en}
+                                    <p style={{ marginBottom: '14px' }}>
+                                        {zh ? realm.description.zh : realm.description.en}
                                     </p>
 
-                                    {/* Tags */}
-                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '20px' }}>
-                                        {realm.tags.slice(0, 4).map((tag, idx) => (
-                                            <span key={idx} style={{
+                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                                        {realm.tags.slice(0, 4).map((tag) => (
+                                            <span key={tag} style={{
                                                 fontSize: '11px',
                                                 color: 'var(--text-secondary)',
-                                                background: 'var(--bg)',
-                                                padding: '3px 8px',
+                                                background: 'var(--surface-tinted)',
+                                                border: '1px solid var(--border-light)',
+                                                padding: '2px 8px',
                                                 borderRadius: '6px',
-                                                fontWeight: '500'
+                                                fontWeight: 600
                                             }}>
                                                 #{tag}
                                             </span>
@@ -220,163 +316,129 @@ export default function Universe() {
                                     </div>
                                 </div>
 
-                                {/* Action Buttons */}
                                 <div>
                                     {isInternal ? (
                                         <Link
                                             to="/library"
-                                            style={{
-                                                width: '100%',
-                                                padding: '12px 16px',
-                                                borderRadius: '12px',
-                                                background: 'linear-gradient(135deg, #2d6648, #1b452e)',
-                                                color: 'white',
-                                                fontWeight: '750',
-                                                fontSize: '13px',
-                                                textDecoration: 'none',
-                                                display: 'flex',
-                                                alignItems: 'center',
-                                                justifyContent: 'center',
-                                                gap: '8px',
-                                                boxShadow: '0 4px 12px rgba(45, 102, 72, 0.25)'
-                                            }}
+                                            className="wl-hero-btn wl-hero-btn--primary"
+                                            style={{ width: '100%', justifyContent: 'center' }}
                                         >
                                             <BookOpen size={16} />
-                                            <span>{language === 'zh' ? '進入說書大圖書館 (700+ 書籍)' : 'Browse 700+ Book Library'}</span>
+                                            <span>{zh ? '進入說書大圖書館 (700+ 典籍)' : 'Open 700+ Book Library'}</span>
                                         </Link>
                                     ) : (
                                         <button
+                                            type="button"
                                             onClick={() => handleVisitRealm(realm)}
+                                            className="wl-hero-btn"
                                             style={{
                                                 width: '100%',
-                                                padding: '12px 16px',
-                                                borderRadius: '12px',
-                                                border: 'none',
-                                                background: realm.gradient,
-                                                color: 'white',
-                                                fontWeight: '750',
-                                                fontSize: '13px',
-                                                cursor: 'pointer',
-                                                display: 'flex',
-                                                alignItems: 'center',
                                                 justifyContent: 'center',
-                                                gap: '8px',
-                                                boxShadow: `0 4px 14px ${realm.color}40`,
-                                                transition: 'all 0.2s ease'
+                                                background: realm.gradient,
+                                                color: '#ffffff',
+                                                boxShadow: `0 6px 16px -6px ${realm.color}66`,
                                             }}
                                         >
-                                            <span>{language === 'zh' ? `前往探索站點 (+${realm.expReward} EXP)` : `Visit Site (+${realm.expReward} EXP)`}</span>
+                                            <span>{zh ? `前往探索站點 (+${realm.expReward} EXP)` : `Visit Sanctuary (+${realm.expReward} EXP)`}</span>
                                             <ArrowUpRight size={16} />
                                         </button>
                                     )}
                                 </div>
-                            </div>
+                            </article>
                         );
                     })}
                 </div>
+            </section>
 
-                {/* 1. Polymath Evolution Roadmap Diagram */}
-                <div style={{ padding: '0 20px 32px 20px', maxWidth: '1280px', width: '100%', margin: '0 auto' }}>
-                    <div style={{
-                        background: 'white',
-                        borderRadius: '20px',
-                        padding: '28px',
-                        border: '1px solid var(--border-light)',
-                        boxShadow: 'var(--card-shadow)'
-                    }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '8px' }}>
-                            <div>
-                                <h3 style={{ fontSize: '18px', fontWeight: '850', color: 'var(--text)', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <Sparkles size={18} color="#8b5cf6" />
-                                    <span>{language === 'zh' ? '跨界通才 4 階段演化天梯 (Polymath Progression Roadmap)' : 'Polymath Progression Roadmap'}</span>
-                                </h3>
-                                <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: 0 }}>
-                                    {language === 'zh' ? '從單一領域專業，升維為查理·蒙格多元思維模型格柵的現代博雅通才' : 'From singular specialization to multidisciplinary latticework mastery'}
-                                </p>
-                            </div>
-                            <span style={{ fontSize: '11px', color: '#6d28d9', background: '#f5f3ff', padding: '4px 10px', borderRadius: '8px', fontWeight: '800' }}>
-                                EVOLUTION PATH
-                            </span>
+            {/* 4. 跨界通才 4 階段演化天梯 */}
+            <section className="wl-section" aria-labelledby="polymath-ladder-heading">
+                <div className="wl-surface-card" style={{ padding: '28px' }}>
+                    <div className="wl-section__head" style={{ marginBottom: '20px' }}>
+                        <div>
+                            <div className="wl-section__kicker">EVOLUTION ROADMAP</div>
+                            <h2 id="polymath-ladder-heading" className="wl-section__title">
+                                {zh ? '跨界通才 4 階段演化天梯' : 'Polymath 4-Stage Progression Roadmap'}
+                            </h2>
+                            <p className="wl-section__desc">
+                                {zh ? '從單一科系的專業深度，升維至查理·蒙格多元思維模型格柵的博雅境界。' : 'Ascend from single-major specialization to multidisciplinary latticework mastery.'}
+                            </p>
                         </div>
+                    </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
-                            {[
-                                { step: 'STAGE 01', title: { zh: '單點深耕 (T型豎軸)', en: 'Singular Depth' }, desc: { zh: '在單一專業領域建立不可替代的深度，掌握行業第一性原理與底層技術細節。', en: 'Master single-domain fundamentals and vertical competence.' }, color: '#0284c7', bg: '#f0f9ff', border: '#bae6fd' },
-                                { step: 'STAGE 02', title: { zh: '雙域穿透 (概念移轉)', en: 'Dual Penetration' }, desc: { zh: '跨足相鄰或對立學科（如商業遇上心理學），發現底層結構同構性，觸發跨界類比。', en: 'Bridge adjacent fields to recognize structural isomorphisms.' }, color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' },
-                                { step: 'STAGE 03', title: { zh: '格柵成網 (多元模型)', en: 'Latticework Mesh' }, desc: { zh: '吸收數學、生物學、物理學、神學與人文的 100+ 核心模型，構築查理·蒙格心智格柵。', en: 'Weave 100+ multidisciplinary mental models into an interlocking mesh.' }, color: '#8b5cf6', bg: '#f5f3ff', border: '#ddd6fe' },
-                                { step: 'STAGE 04', title: { zh: '全息融通 (跨界通才)', en: 'Holistic Polymath' }, desc: { zh: '破除學科藩籬，面對任何全新複雜局勢皆能由底層邏輯推導出前瞻性槓桿解。', en: 'Effortlessly synthesize disparate civilizational wisdom to solve complex reality.' }, color: '#ea580c', bg: '#fff7ed', border: '#fed7aa' }
-                            ].map((st, i) => (
-                                <div key={i} style={{ background: st.bg, borderRadius: '14px', padding: '18px', border: `1.5px solid ${st.border}` }}>
-                                    <div style={{ fontSize: '10px', fontWeight: '850', color: st.color, letterSpacing: '0.05em', marginBottom: '6px' }}>{st.step}</div>
-                                    <h4 style={{ fontSize: '15px', fontWeight: '850', color: '#1e293b', margin: '0 0 8px 0' }}>{st.title[language]}</h4>
-                                    <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.55, margin: 0 }}>{st.desc[language]}</p>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '14px' }}>
+                        {EVOLUTION_STAGES.map((st) => (
+                            <div
+                                key={st.step}
+                                style={{
+                                    background: 'var(--surface-tinted)',
+                                    borderRadius: '14px',
+                                    padding: '18px',
+                                    border: '1px solid var(--border)',
+                                    borderTop: `3px solid ${st.color}`,
+                                }}
+                            >
+                                <div style={{ fontSize: '10.5px', fontWeight: 850, color: st.color, letterSpacing: '0.06em', marginBottom: '6px' }}>
+                                    {st.step}
                                 </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-
-                {/* 2. Cosmic Realms Comparative Matrix Table */}
-                <div style={{ padding: '0 20px 48px 20px', maxWidth: '1280px', width: '100%', margin: '0 auto' }}>
-                    <div style={{
-                        background: 'white',
-                        borderRadius: '20px',
-                        padding: '28px',
-                        border: '1px solid var(--border-light)',
-                        boxShadow: 'var(--card-shadow)'
-                    }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '8px' }}>
-                            <div>
-                                <h3 style={{ fontSize: '18px', fontWeight: '850', color: 'var(--text)', margin: '0 0 4px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <span>🌌</span>
-                                    <span>{language === 'zh' ? '六大宇宙星域文明底蘊與跨界綜效矩陣表' : '6 Cosmic Realms Civilizational Matrix'}</span>
+                                <h3 style={{ fontSize: '1rem', fontWeight: 850, color: 'var(--text)', margin: '0 0 8px' }}>
+                                    {st.title[language] || st.title.zh}
                                 </h3>
-                                <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: 0 }}>
-                                    {language === 'zh' ? '多元文明的交匯點：心靈、科技、文史與地緣語言的穿透綜效' : 'Comparative analysis of the 6 civilization learning domains'}
+                                <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
+                                    {st.desc[language] || st.desc.zh}
                                 </p>
                             </div>
-                            <span style={{ fontSize: '11px', color: '#0369a1', background: '#e0f2fe', padding: '4px 10px', borderRadius: '8px', fontWeight: '800' }}>
-                                MULTIVERSE MATRIX
-                            </span>
-                        </div>
-
-                        <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-                            <table style={{ width: '100%', minWidth: '760px', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
-                                <thead>
-                                    <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e2e8f0' }}>
-                                        <th style={{ padding: '12px 14px', fontWeight: '800', color: '#334155' }}>星域領域</th>
-                                        <th style={{ padding: '12px 14px', fontWeight: '800', color: '#334155' }}>文明維度</th>
-                                        <th style={{ padding: '12px 14px', fontWeight: '800', color: '#0284c7' }}>核心心智模型</th>
-                                        <th style={{ padding: '12px 14px', fontWeight: '800', color: '#334155' }}>實戰應用場景</th>
-                                        <th style={{ padding: '12px 14px', fontWeight: '800', color: '#16a34a' }}>跨界穿透指數</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {[
-                                        { name: 'WeLearn 說書大圖書館', civil: '現代商業與個體成長', model: '費曼學習閉環、不對稱風險、刻意練習', app: '商業投資、職場進階、自我認知升級', score: '★★★★★ (5.0)' },
-                                        { name: '聖經靈修 (Bible Insights)', civil: '希伯來信仰與靈性根基', model: '盟約精神、恩典意識、終極審判與謙卑', app: '心靈安頓、道德錨定、逆境韌性與僕人領導', score: '★★★★★ (5.0)' },
-                                        { name: '軟體架構 (System Architecture)', civil: '數位系統論與工程公理', model: '高內聚低耦合、抽象屏障、狀態機與解耦', app: '組織管理、流程自動化、複雜系統治理', score: '★★★★☆ (4.8)' },
-                                        { name: '古典文史 (Chinese Classics)', civil: '華夏三千年歷史興衰演化', model: '興衰週期律、王霸之道、經世致用與資治通鑑', app: '地緣政治、戰略大勢判斷、人性與權力博弈', score: '★★★★☆ (4.7)' },
-                                        { name: '印尼文化 (Bahasa Indonesia)', civil: '南島語系與東南亞最大經濟體', model: '高語境人際和諧 (Gotong Royong)、地緣文化穿透', app: '新南向商務考察、跨文化協作、區域貿易出海', score: '★★★★☆ (4.5)' },
-                                        { name: '越南文化 (Tiếng Việt)', civil: '東亞漢文化圈與東南亞製造重鎮', model: '文化韌性 (Dẻo dai)、快速工業化與雙重身分認同', app: '供應鏈轉移、東協新興市場投資、跨國人際拓展', score: '★★★★☆ (4.6)' },
-                                    ].map((row, idx) => (
-                                        <tr key={idx} style={{ borderBottom: '1px solid #f1f5f9', background: idx % 2 === 0 ? 'white' : '#fcfcfc' }}>
-                                            <td style={{ padding: '12px 14px', fontWeight: '850', color: '#1e293b' }}>{row.name}</td>
-                                            <td style={{ padding: '12px 14px', color: '#64748b' }}>{row.civil}</td>
-                                            <td style={{ padding: '12px 14px', color: '#0369a1', fontWeight: '700' }}>{row.model}</td>
-                                            <td style={{ padding: '12px 14px', color: '#334155' }}>{row.app}</td>
-                                            <td style={{ padding: '12px 14px', color: '#16a34a', fontWeight: '800' }}>{row.score}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
+                        ))}
                     </div>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <BottomNavbar />
-    </div>
-);
+            {/* 5. 知識宇宙星域文明底蘊與跨界綜效矩陣表 */}
+            <section className="wl-section" aria-labelledby="matrix-heading">
+                <div className="wl-surface-card wl-theme-surface" style={{ padding: '28px' }}>
+                    <div className="wl-section__head" style={{ marginBottom: '18px' }}>
+                        <div>
+                            <div className="wl-section__kicker">CIVILIZATIONAL SYNERGY MATRIX</div>
+                            <h2 id="matrix-heading" className="wl-section__title">
+                                {zh ? '知識宇宙星域底蘊與跨界綜效矩陣' : 'Multiverse Domains & Synergy Matrix'}
+                            </h2>
+                            <p className="wl-section__desc">
+                                {zh ? '科學實證、工程架構、商業認知、語言文化與人文靈性的交匯總覽。' : 'Comparative overview across academic science, engineering, literature, languages, and philosophy.'}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+                        <table style={{ width: '100%', minWidth: '740px', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
+                            <thead>
+                                <tr style={{ background: 'var(--surface-subtle)', borderBottom: '2px solid var(--border)' }}>
+                                    <th style={{ padding: '12px 14px', fontWeight: 800, color: 'var(--text)' }}>{zh ? '星域領域' : 'Domain'}</th>
+                                    <th style={{ padding: '12px 14px', fontWeight: 800, color: 'var(--text)' }}>{zh ? '文明維度' : 'Dimension'}</th>
+                                    <th style={{ padding: '12px 14px', fontWeight: 800, color: 'var(--primary)' }}>{zh ? '核心心智模型' : 'Core Models'}</th>
+                                    <th style={{ padding: '12px 14px', fontWeight: 800, color: 'var(--text)' }}>{zh ? '實戰應用場景' : 'Applications'}</th>
+                                    <th style={{ padding: '12px 14px', fontWeight: 800, color: 'var(--accent)' }}>{zh ? '跨界穿透力' : 'Synergy'}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {MATRIX_ROWS.map((row, idx) => (
+                                    <tr
+                                        key={row.name}
+                                        style={{
+                                            borderBottom: '1px solid var(--border-light)',
+                                            background: idx % 2 === 0 ? 'var(--card-bg)' : 'var(--surface-tinted)',
+                                        }}
+                                    >
+                                        <td style={{ padding: '12px 14px', fontWeight: 800, color: 'var(--text)' }}>{row.name}</td>
+                                        <td style={{ padding: '12px 14px', color: 'var(--text-secondary)' }}>{row.civil}</td>
+                                        <td style={{ padding: '12px 14px', color: 'var(--primary)', fontWeight: 700 }}>{row.model}</td>
+                                        <td style={{ padding: '12px 14px', color: 'var(--text-secondary)' }}>{row.app}</td>
+                                        <td style={{ padding: '12px 14px', color: 'var(--accent)', fontWeight: 800, whiteSpace: 'nowrap' }}>{row.score}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </PageShell>
+    );
 }

@@ -37,9 +37,9 @@ import { useGamification } from '../context/GamificationContext';
 import { useReadingSettings } from '../context/ReadingSettingsContext';
 import { getCrossUniverseSynapses } from '../lib/gamification';
 import GlobalHeader from '../components/GlobalHeader';
-import GamificationHUD from '../components/GamificationHUD';
 import BottomNavbar from '../components/BottomNavbar';
 import ReadingComfortControls from '../components/ReadingComfortControls';
+import SiteFooter from '../components/SiteFooter';
 import { BookCognitiveRadar } from '../components/learning/LearningDiagrams';
 import { SCIENTIFIC_READING_FRAMEWORK } from '../data/learningFrameworkData';
 import { KNOWLEDGE_DOMAINS } from '../data/knowledgeTaxonomy';
@@ -47,8 +47,8 @@ import { KNOWLEDGE_DOMAINS } from '../data/knowledgeTaxonomy';
 export default function BookDetail() {
     const { id } = useParams();
     const navigate = useNavigate();
-    const { language, t, toggleLanguage } = useLanguage();
-    const { setIsTimerOpen, setIsSearchOpen } = useReadingSettings();
+    const { language, t } = useLanguage();
+    const { setIsTimerOpen } = useReadingSettings();
     const {
         state,
         toggleReadBook,
@@ -359,7 +359,12 @@ export default function BookDetail() {
     const koboUsUrl = `https://www.kobo.com/us/en/Search?Query=${encodeURIComponent(book.title_en || book.title_cn)}`;
 
     return (
-        <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
+        <div className="wl-theme-surface" style={{ minHeight: '100vh' }}>
+            {/* Top viewport reading progress hairline */}
+            <div className="wl-reading-progress" aria-hidden="true">
+                <div className="wl-reading-progress__bar" style={{ width: `${scrollProgress}%` }} />
+            </div>
+
             {/* Global Modern Unified Header */}
             <GlobalHeader />
 
@@ -367,28 +372,15 @@ export default function BookDetail() {
             <div style={{
                 padding: '10px 24px',
                 borderBottom: '1px solid var(--border-light)',
-                background: 'var(--sidebar-bg)',
+                background: 'var(--surface-glass)',
                 backdropFilter: 'blur(16px)',
                 WebkitBackdropFilter: 'blur(16px)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                position: 'sticky',
-                top: 0,
-                zIndex: 40,
                 gap: '12px',
                 flexWrap: 'wrap'
             }}>
-                {/* Real-time Reading Progress Line */}
-                <div style={{
-                    position: 'absolute',
-                    bottom: 0,
-                    left: 0,
-                    width: `${scrollProgress}%`,
-                    height: '2.5px',
-                    background: 'linear-gradient(90deg, var(--primary), var(--accent))',
-                    transition: 'width 0.1s ease-out'
-                }} />
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <button
@@ -1646,6 +1638,7 @@ export default function BookDetail() {
                 </div>
             )}
 
+            <SiteFooter />
             <BottomNavbar />
         </div>
     );

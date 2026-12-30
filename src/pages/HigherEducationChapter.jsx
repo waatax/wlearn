@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronUp, Copy, RotateCcw } from 'lucide-react';
 import PageShell from '../components/higherEducation/PageShell';
 import Book from '../components/higherEducation/Book';
 import Rich from '../components/higherEducation/Rich';
@@ -15,6 +15,29 @@ import { useGamification } from '../context/GamificationContext';
 
 const PRACTICE = [['p', '作業與專題', 'Assignments'], ['e', '考試題', 'Exams']];
 
+// 可一鍵複製的 Python 量化實跑程式碼區塊
+function CodeBlock({ code, zh }) {
+    const [copied, setCopied] = useState(false);
+    const handleCopy = () => {
+        navigator.clipboard?.writeText(code).then(() => {
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1800);
+        });
+    };
+    return (
+        <div className="wl-code-wrap">
+            <div className="wl-code-bar">
+                <span>Python 3 · {zh ? '量化驗證模型' : 'Verified Model'}</span>
+                <button type="button" onClick={handleCopy} className="wl-code-copy">
+                    {copied ? <Check size={13} /> : <Copy size={13} />}
+                    <span>{copied ? (zh ? '已複製' : 'Copied') : (zh ? '複製程式' : 'Copy')}</span>
+                </button>
+            </div>
+            <pre className="he-sections__code"><code>{code}</code></pre>
+        </div>
+    );
+}
+
 // 一章的完整內容：概念、小節、公式、例題、常見誤解與各校影片講義
 // 小節詳解：「= 」開頭為獨立公式，「- 」開頭為條列，「> 」開頭為程式碼，「~ 」開頭為執行結果，其餘為段落
 const Passage = ({ lines, zh }) => {
@@ -25,22 +48,24 @@ const Passage = ({ lines, zh }) => {
         if (['li', 'code', 'out'].includes(kind) && blocks.at(-1)?.kind === kind) blocks.at(-1).items.push(text);
         else blocks.push({ kind, items: [text] });
     });
-    return blocks.map(({ kind, items }) => {
-        if (kind === 'li') return <ul key={items[0]}>{items.map(t => <li key={t}><Rich>{t}</Rich></li>)}</ul>;
-        if (kind === 'code') return <pre key={items[0]} className="he-sections__code"><code>{items.join('\n')}</code></pre>;
-        if (kind === 'out') return <pre key={`out-${items[0]}`} className="he-sections__out"><b>{zh ? '執行結果' : 'Output'}</b><code>{items.join('\n')}</code></pre>;
+    return blocks.map(({ kind, items }, idx) => {
+        if (kind === 'li') return <ul key={`li-${idx}-${items[0]}`}>{items.map((t, j) => <li key={`${j}-${t.slice(0, 24)}`}><Rich>{t}</Rich></li>)}</ul>;
+        if (kind === 'code') return <CodeBlock key={`code-${idx}`} code={items.join('\n')} zh={zh} />;
+        if (kind === 'out') return <pre key={`out-${idx}`} className="he-sections__out"><b>{zh ? '實跑執行結果' : 'Verified Output'}</b><code>{items.join('\n')}</code></pre>;
         return kind === 'eq'
-            ? <p key={items[0]} className="he-sections__eq"><Rich>{items[0]}</Rich></p>
-            : <p key={items[0]}><Rich>{items[0]}</Rich></p>;
+            ? <p key={`eq-${idx}`} className="he-sections__eq"><Rich>{items[0]}</Rich></p>
+            : <p key={`p-${idx}`}><Rich>{items[0]}</Rich></p>;
     });
 };
 
-// 題目列表：先看題目，點開才顯示解答；解答以 // 分步；可選擇啟用主動提取自評紀錄
+// 題目列表：先看題目，點開才顯示解答；支援一鍵全部展開／收合與主動提取自評紀錄
 function Questions({ items, zh, trackKey }) {
     const [marks, setMarks] = useState(() => {
         if (!trackKey) return {};
         try { return JSON.parse(localStorage.getItem(trackKey)) || {}; } catch { return {}; }
     });
+    const [openMap, setOpenMap] = useState({});
+
     const setMark = (idx, status) => {
         if (!trackKey) return;
         setMarks(prev => {
@@ -49,21 +74,54 @@ function Questions({ items, zh, trackKey }) {
             return next;
         });
     };
+
+    const allOpen = items.length > 0 && items.every((_, i) => openMap[i]);
+    const toggleAll = () => {
+        const nextState = !allOpen;
+        const next = {};
+        items.forEach((_, i) => { next[i] = nextState; });
+        setOpenMap(next);
+    };
+
     const masteredCount = trackKey ? items.filter((_, i) => marks[i] === 'ok').length : 0;
 
     return (
         <>
-            {trackKey && (
-                <div className="he-quiz-score">
-                    <span>{zh ? `主動提取自評：已掌握 ${masteredCount} / ${items.length} 題` : `Active recall self-check: ${masteredCount} / ${items.length} mastered`}</span>
-                    <progress value={masteredCount} max={items.length} />
-                </div>
-            )}
+            <div className="he-quiz-score">
+                {trackKey ? (
+                    <>
+                        <span>{zh ? `主動提取自評：已掌握 ${masteredCount} / ${items.length} 題` : `Active recall: ${masteredCount} / ${items.length} mastered`}</span>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                            <progress value={masteredCount} max={items.length} />
+                            <button type="button" className="wl-expand-btn" onClick={toggleAll}>
+                                {allOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                                <span>{allOpen ? (zh ? '全部收合' : 'Collapse all') : (zh ? '展開全部解答' : 'Expand all')}</span>
+                            </button>
+                        </div>
+                    </>
+                ) : (
+                    <>
+                        <span>{zh ? `共 ${items.length} 道分步推導例題（建議先自行思考再展開對照）` : `${items.length} worked examples`}</span>
+                        <button type="button" className="wl-expand-btn" onClick={toggleAll}>
+                            {allOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                            <span>{allOpen ? (zh ? '全部收合' : 'Collapse all') : (zh ? '展開全部解答' : 'Expand all')}</span>
+                        </button>
+                    </>
+                )}
+            </div>
             {items.map(([question, answer], idx) => (
-                <details key={question} className={`he-example${marks[idx] === 'ok' ? ' is-mastered' : marks[idx] === 'retry' ? ' is-retry' : ''}`}>
+                <details
+                    key={question}
+                    open={!!openMap[idx]}
+                    onToggle={e => {
+                        const isOpen = e.currentTarget.open;
+                        setOpenMap(prev => (prev[idx] === isOpen ? prev : { ...prev, [idx]: isOpen }));
+                    }}
+                    className={`he-example${marks[idx] === 'ok' ? ' is-mastered' : marks[idx] === 'retry' ? ' is-retry' : ''}`}
+                >
                     <summary><Rich>{question}</Rich><small>{zh ? '看解答' : 'Show answer'}</small></summary>
                     {answer.includes('//')
-                        ? <ol>{answer.split('//').map(step => <li key={step}><Rich>{step.trim()}</Rich></li>)}</ol>
+                        ? <ol>{answer.split('//').map((step, sIdx) => <li key={sIdx}><Rich>{step.trim()}</Rich></li>)}</ol>
                         : <p><Rich>{answer}</Rich></p>}
                     {trackKey && (
                         <div className="he-quiz-actions">
@@ -89,11 +147,25 @@ export default function HigherEducationChapter() {
     const subject = SUBJECT_MAP[subjectId];
     const { data, status } = useOcwData(`subjects/${subjectId}`);
     const { done, toggle } = useUnitProgress(subjectId);
+    const [scrollPct, setScrollPct] = useState(0);
+
     const at = Number(chapter) - 1;
     const unit = data?.u[at];
     const c = unit?.c;
+    const hasContent = Boolean(c);
 
     useEffect(() => { window.scrollTo(0, 0); }, [chapter]);
+
+    useEffect(() => {
+        const onScroll = () => {
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - doc.clientHeight;
+            setScrollPct(max > 80 ? (window.scrollY / max) * 100 : 0);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        return () => window.removeEventListener('scroll', onScroll);
+    }, [subjectId, chapter, hasContent]);
 
     if (subject?.dept.id !== deptId || (data && !c)) return <NotFound />;
     const name = (x) => (zh ? x.zh : x.en);
@@ -106,11 +178,15 @@ export default function HigherEducationChapter() {
     const after = data?.u[at + 1];
 
     return (
-        <PageShell title={unit?.t || name(subject)} crumbs={[
-            { to: '/higher-education', label: zh ? '高等教育' : 'Higher Education' },
-            { to: `/higher-education/${deptId}`, label: name(subject.dept) },
-            { to: base, label: name(subject) },
-        ]}>
+        <PageShell
+            title={unit?.t || name(subject)}
+            progress={scrollPct}
+            crumbs={[
+                { to: '/higher-education', label: zh ? '高等教育' : 'Higher Education' },
+                { to: `/higher-education/${deptId}`, label: name(subject.dept) },
+                { to: base, label: name(subject) },
+            ]}
+        >
             {status === 'error' && <p className="he-notice" role="alert">{zh ? '章節內容載入失敗。請檢查網路後重新整理頁面。' : 'The chapter did not load. Check your connection and refresh.'}</p>}
             {c && (
                 <div className="he-learn is-chapter">
@@ -123,10 +199,25 @@ export default function HigherEducationChapter() {
                     </nav>
                     <article className="he-learn__main he-chapter" lang="zh-Hant">
                         <header>
-                            <p className="he-chapter__no">{zh ? `第 ${at + 1} 章，共 ${data.u.length} 章` : `Chapter ${at + 1} of ${data.u.length}`}</p>
+                            <p className="he-chapter__no">
+                                {zh ? `${subject.zh} · 第 ${at + 1} 章（共 ${data.u.length} 章）` : `${subject.en} · Chapter ${at + 1} of ${data.u.length}`}
+                            </p>
                             <h1>{unit.t}</h1>
                             <p className="he-chapter__question"><Rich>{c.q}</Rich></p>
                             <Book subjectId={subjectId} chapter={at} zh={zh} />
+
+                            {/* 本章小節與學習模組快速跳轉導覽 */}
+                            <nav className="wl-chapter-jumps" aria-label={zh ? '本章快速跳轉' : 'Section jumps'}>
+                                {c.s.map(([title], i) => (
+                                    <a key={title} href={`#sec-${i + 1}`} className="wl-jump-chip">
+                                        <span>{at + 1}.{i + 1}</span>
+                                        <span>{title.length > 16 ? `${title.slice(0, 16)}…` : title}</span>
+                                    </a>
+                                ))}
+                                {c.e?.length > 0 && <a href="#sec-formulas" className="wl-jump-chip is-accent">{zh ? '公式架構' : 'Formulas'}</a>}
+                                {c.x?.length > 0 && <a href="#sec-examples" className="wl-jump-chip is-accent">{zh ? `例題 (${c.x.length})` : `Examples (${c.x.length})`}</a>}
+                                {c.t?.length > 0 && <a href="#sec-quiz" className="wl-jump-chip is-accent">{zh ? `學習檢核 (${c.t.length})` : `Quiz (${c.t.length})`}</a>}
+                            </nav>
                         </header>
 
                         <section>
@@ -137,7 +228,7 @@ export default function HigherEducationChapter() {
                             <h2>{zh ? '本章內容' : 'Outline'}</h2>
                             <ol className="he-sections">
                                 {c.s.map(([title, text, more, from, web], i) => (
-                                    <li key={title}>
+                                    <li key={title} id={`sec-${i + 1}`} style={{ scrollMarginTop: '124px' }}>
                                         <h3><span>{at + 1}.{i + 1}</span>{title}</h3>
                                         <p className={more ? 'he-sections__lead' : undefined}><Rich>{text}</Rich></p>
                                         {more && <Passage lines={more} zh={zh} />}
@@ -155,7 +246,7 @@ export default function HigherEducationChapter() {
                         </section>
 
                         {c.e.length > 0 && (
-                            <section>
+                            <section id="sec-formulas" style={{ scrollMarginTop: '124px' }}>
                                 <h2>{c.e.some(([f]) => /[=≈≤≥∝<>]/.test(f) && /[A-Za-zΑ-ω]/.test(f)) ? (zh ? '關鍵公式' : 'Key equations') : (zh ? '重點架構' : 'Key structure')}</h2>
                                 <dl className="he-formulas">
                                     {c.e.map(([formula, note]) => <div key={formula}><dt><Rich>{formula}</Rich></dt><dd><Rich>{note}</Rich></dd></div>)}
@@ -164,9 +255,9 @@ export default function HigherEducationChapter() {
                         )}
 
                         {c.x.length > 0 && (
-                            <section>
-                                <h2>{zh ? '例題' : 'Worked example'}</h2>
-                                <Questions items={c.x} zh={zh} />
+                            <section id="sec-examples" style={{ scrollMarginTop: '124px' }}>
+                                <h2>{zh ? '例題' : 'Worked examples'}</h2>
+                                <Questions key={`ex-${subjectId}-${chapter}`} items={c.x} zh={zh} />
                             </section>
                         )}
 
@@ -183,7 +274,7 @@ export default function HigherEducationChapter() {
                         )}
 
                         {c.t && (
-                            <section>
+                            <section id="sec-quiz" style={{ scrollMarginTop: '124px' }}>
                                 <h2>{zh ? '學習檢核' : 'Check your understanding'}</h2>
                                 <p>{zh ? '先不看內文試著回答，再打開解答比對並標記掌握度。答不出來的，回到對應小節重讀。' : 'Try each question before opening the answer, mark your recall, and revisit any section you missed.'}</p>
                                 <Questions key={`${subjectId}-${chapter}`} items={c.t} zh={zh} trackKey={`wl:quiz:${subjectId}:${chapter}`} />

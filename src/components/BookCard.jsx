@@ -37,11 +37,11 @@ export default function BookCard({ book, index = 0 }) {
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             style={{
-                background: 'white',
+                background: 'var(--card-bg)',
                 borderRadius: 'var(--radius-md)',
                 overflow: 'hidden',
                 cursor: 'pointer',
-                border: isRead ? '1px solid #86efac' : '1px solid var(--border-light)',
+                border: isRead ? '1px solid var(--primary)' : '1px solid var(--border)',
                 display: 'flex',
                 flexDirection: 'column',
                 transition: 'all var(--transition-med)',

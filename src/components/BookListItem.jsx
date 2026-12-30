@@ -33,10 +33,10 @@ export default function BookListItem({ book, index = 0 }) {
         <div
             onClick={() => navigate(`/book/${book.id}`)}
             style={{
-                background: 'white',
+                background: 'var(--card-bg)',
                 borderRadius: 'var(--radius-md)',
                 padding: '12px 16px',
-                border: isRead ? '1px solid #86efac' : '1px solid var(--border-light)',
+                border: isRead ? '1px solid var(--primary)' : '1px solid var(--border)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -138,9 +138,9 @@ export default function BookListItem({ book, index = 0 }) {
                     style={{
                         padding: '6px 10px',
                         borderRadius: '8px',
-                        border: isRead ? '1px solid #86efac' : '1px solid var(--border-light)',
-                        background: isRead ? '#f0fdf4' : '#f8fafc',
-                        color: isRead ? '#16a34a' : 'var(--text-muted)',
+                        border: isRead ? '1px solid var(--primary)' : '1px solid var(--border)',
+                        background: isRead ? 'var(--sidebar-active)' : 'var(--surface-tinted)',
+                        color: isRead ? 'var(--primary)' : 'var(--text-muted)',
                         cursor: 'pointer',
                         fontSize: '11px',
                         fontWeight: '750',
@@ -161,9 +161,9 @@ export default function BookListItem({ book, index = 0 }) {
                         width: '32px',
                         height: '32px',
                         borderRadius: '8px',
-                        border: '1px solid var(--border-light)',
-                        background: isBookmarked ? '#fff7ed' : 'white',
-                        color: isBookmarked ? '#ea580c' : 'var(--text-muted)',
+                        border: '1px solid var(--border)',
+                        background: isBookmarked ? 'var(--surface-subtle)' : 'var(--card-bg)',
+                        color: isBookmarked ? 'var(--accent)' : 'var(--text-muted)',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',

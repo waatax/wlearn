@@ -3,9 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, TrendingUp, Play, Globe, BarChart3, Eye, Trophy, Flame, ChevronRight, Sparkles, Brain, AlertCircle, CheckCircle2, ShieldCheck, Zap, ChevronDown, ChevronUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import GlobalHeader from '../components/GlobalHeader';
-import GamificationHUD from '../components/GamificationHUD';
 import BottomNavbar from '../components/BottomNavbar';
-import ReadingComfortControls from '../components/ReadingComfortControls';
+import SiteFooter from '../components/SiteFooter';
 
 function formatViews(n) {
     if (!n || n === 0) return '—';
@@ -54,7 +53,7 @@ function ViewBar({ cnViews, enViews, maxViews, language }) {
 
 export default function Popular() {
     const navigate = useNavigate();
-    const { language, t, toggleLanguage, translateTag } = useLanguage();
+    const { language, t, translateTag } = useLanguage();
     const [stats, setStats] = useState([]);
     const [loading, setLoading] = useState(true);
     const [sortBy, setSortBy] = useState('total');
@@ -101,56 +100,47 @@ export default function Popular() {
     );
 
     return (
-        <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
+        <div className="wl-theme-surface" style={{ minHeight: '100vh' }}>
             <GlobalHeader />
 
             {/* Sub Bar */}
             <div style={{
                 padding: '10px 24px',
                 borderBottom: '1px solid var(--border-light)',
-                background: 'rgba(255, 255, 255, 0.88)',
+                background: 'var(--surface-glass)',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: '12px',
-                position: 'sticky',
-                top: 0,
-                zIndex: 40,
                 flexWrap: 'wrap'
             }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <button
+                        type="button"
                         onClick={() => navigate('/library')}
-                        style={{
-                            display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 14px',
-                            borderRadius: '8px', border: '1px solid var(--border)', background: 'white',
-                            cursor: 'pointer', fontSize: '13px', color: 'var(--text)', fontWeight: '650'
-                        }}
+                        className="wl-tool-btn"
                     >
                         <ArrowLeft size={14} />
                         <span>{t('back')}</span>
                     </button>
                     <span style={{ fontSize: '13px', fontWeight: '750', color: 'var(--text)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <Flame size={15} color="var(--accent)" />
-                        <span>{language === 'zh' ? '熱門排行榜' : 'Popular Rankings'}</span>
+                        <span>{language === 'zh' ? '雙語熱門觀看排行榜' : 'Popular Rankings'}</span>
                     </span>
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <button 
+                    <button
+                        type="button"
                         onClick={() => navigate('/trends')}
-                        style={{
-                            display: 'flex', alignItems: 'center', gap: '6px', padding: '6px 14px',
-                            borderRadius: '8px', border: '1px solid #c7d2fe', background: '#eef2ff',
-                            cursor: 'pointer', fontSize: '12px', color: '#4338ca', fontWeight: '750'
-                        }}
+                        className="wl-tool-btn"
+                        style={{ color: 'var(--primary)', fontWeight: 750 }}
                     >
                         <BarChart3 size={14} />
                         <span>{language === 'zh' ? '前往深度趨勢分析' : 'Explore Trends'}</span>
                     </button>
-                    <ReadingComfortControls compact />
                 </div>
             </div>
 
@@ -529,6 +519,7 @@ export default function Popular() {
                     </div>
                 </div>
             </div>
+            <SiteFooter />
             <BottomNavbar />
         </div>
     );

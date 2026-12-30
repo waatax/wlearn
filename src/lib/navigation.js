@@ -14,7 +14,7 @@ export const NAV_SECTIONS = [
         ],
     },
     {
-        id: 'polyglot', path: '/polyglot', icon: Languages, zh: 'Polyglot', en: 'Polyglot',
+        id: 'polyglot', path: '/polyglot', icon: Languages, zh: '多語世界', en: 'Polyglot',
         children: [
             { path: '/polyglot', icon: Map, zh: '語言地圖', en: 'Language map', exact: true },
             { path: '/polyglot/methods', icon: Lightbulb, zh: '學習方法', en: 'Methods' },

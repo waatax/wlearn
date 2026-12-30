@@ -7,19 +7,19 @@ const STORAGE_KEY = 'welearn_reading_settings_v2';
 export const THEME_MODES = {
     forest: {
         id: 'forest',
-        nameZh: '自然墨綠 (經典)',
-        nameEn: 'Sage Forest',
-        bg: '#f2f7f3',
-        bgGradient: 'linear-gradient(to bottom, #f3f8f4 0%, #e5ede7 100%)',
+        nameZh: '晨曦松綠 (預設亮色)',
+        nameEn: 'Luminous Sage',
+        bg: '#f5f9f6',
+        bgGradient: 'linear-gradient(180deg, #f8fbf9 0%, #edf4ef 100%)',
         cardBg: '#ffffff',
-        text: '#1f2923',
-        textSecondary: '#48544d',
-        textMuted: '#728277',
-        border: '#d2ded5',
-        primary: '#2d6648',
-        primaryLight: '#42825d',
-        accent: '#ca7a2c',
-        previewColor: '#2d6648'
+        text: '#16241c',
+        textSecondary: '#3f5146',
+        textMuted: '#687b6f',
+        border: '#d6e3da',
+        primary: '#235d40',
+        primaryLight: '#367a57',
+        accent: '#c47424',
+        previewColor: '#235d40'
     },
     warm: {
         id: 'warm',
