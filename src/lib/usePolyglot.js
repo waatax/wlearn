@@ -4,7 +4,7 @@ import { SPEAKERS } from '../data/polyglot/speakers';
 // 世界語言資料（國界＋各國語言）：只在進入 Polyglot 時下載一次，失敗後可重試
 let cache = null;
 const load = () => {
-    cache ||= fetch(`${import.meta.env.BASE_URL}polyglot/world.json`)
+    cache ||= fetch(`${import.meta.env.BASE_URL}polyglot/world.json?v=mercator1`)
         .then(r => {
             if (!r.ok) throw new Error(`world.json ${r.status}`);
             return r.json();

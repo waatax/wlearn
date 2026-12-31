@@ -211,6 +211,7 @@ export default function WorldMap({ world, lang, usage, country, onPick, focus })
                     </div>
                 )}
             </div>
+            <small className="pg-note">{zh ? 'Web Mercator 投影 · 高緯度地區的面積會被放大。' : 'Web Mercator · Areas appear larger at high latitudes.'}</small>
             <div className="pg-foot">
                 {highlight && (
                     <p className="pg-key">

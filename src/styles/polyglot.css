@@ -21,7 +21,7 @@
 .pg-finder__list .he-empty { padding: 4px 12px; }
 
 .pg-atlas { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 22px; align-items: start; }
-.pg-wait { display: grid; place-items: center; aspect-ratio: 1000 / 451; color: var(--text-muted); }
+.pg-wait { display: grid; place-items: center; aspect-ratio: 1000 / 692.8; color: var(--text-muted); }
 .pg-map { min-width: 0; }
 .pg-regions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .pg-regions button { min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--card-bg); color: var(--text-secondary); font: inherit; font-size: .85rem; white-space: nowrap; cursor: pointer; }
